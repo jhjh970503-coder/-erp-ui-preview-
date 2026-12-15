@@ -373,7 +373,7 @@ function renderOrderTable() {
       <td>${order.company_code ? `<span class="badge badge--code">${escapeHtml(order.company_code)}</span> ` : ""}${escapeHtml(order.company_name)}</td>
       <td class="cell-center">${escapeHtml(order.doc_date || "-")}</td>
       <td class="cell-center">${escapeHtml(order.request_date)}</td>
-      ${isOrder ? `<td class="cell-center">${escapeHtml(order.work_order_no || "-")}</td>` : ""}
+      ${isOrder ? `<td class="cell-center">${order.work_order_no ? `<button type="button" class="btn-wo-link" title="클릭 시 작업지시서전표 바로 열기">${escapeHtml(order.work_order_no)}</button>` : "-"}</td>` : ""}
       <td>${escapeHtml(order.memo || "-")}</td>
       ${isOrder ? `<td class="cell-center">${escapeHtml(order.special_note || "-")}</td>` : ""}
       <td class="cell-center">${order.item_count}건</td>
@@ -381,6 +381,18 @@ function renderOrderTable() {
       <td class="cell-center"><span class="badge ${statusBadgeClass}">${escapeHtml(order.status)}</span></td>
       <td class="cell-center"><button type="button" class="btn btn-outline btn-xs btn-open-detail">상세보기</button></td>
     `;
+
+    const woBtn = tr.querySelector(".btn-wo-link");
+    if (woBtn) {
+      woBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const res = await apiFetch(`/api/orders/${order.id}`);
+        state.selectedOrder = await res.json();
+        if (typeof openWorkOrderPrintModal === "function") {
+          openWorkOrderPrintModal();
+        }
+      });
+    }
 
     tr.addEventListener("click", () => {
       if (state.dirty && state.selectedOrder && state.selectedOrder.id !== order.id) {
@@ -1413,4 +1425,72 @@ function openWorkOrderPrintModal(order) {
   updateModuleUI();
   await loadSettings();
   await loadOrders();
+})();
+
+// ==================== 피클 v10 X-ERP 셸(사이드바 · MDI 탭 · 메인 포털) ====================
+(function initXerpShell() {
+  const portalView = document.getElementById("portalView");
+  const erpMain = document.getElementById("erpWorkspaceMain");
+  const mdiPortal = document.getElementById("mdiTabPortal");
+  const mdiOrder = document.getElementById("mdiTabOrder");
+  const mdiQuote = document.getElementById("mdiTabQuote");
+  const sidePortal = document.getElementById("sideMenuPortal");
+  const sideOrder = document.getElementById("sideMenuOrder");
+  const sideQuote = document.getElementById("sideMenuQuote");
+
+  function syncPortalKpi() {
+    const oc = document.getElementById("portalOrderCount");
+    const uc = document.getElementById("portalUnconfirmedCount");
+    const wc = document.getElementById("portalWoCount");
+    if (!oc || !Array.isArray(state.orders)) return;
+    oc.textContent = state.orders.length;
+    uc.textContent = state.orders.filter((o) => o.status !== "확정").length;
+    wc.textContent = state.orders.filter((o) => !!o.work_order_no).length;
+  }
+
+  function setShellView(mode) {
+    [mdiPortal, mdiOrder, mdiQuote].forEach((b) => b && b.classList.remove("active"));
+    [sidePortal, sideOrder, sideQuote].forEach((b) => b && b.classList.remove("active"));
+    if (mode === "portal") {
+      syncPortalKpi();
+      portalView && portalView.classList.remove("hidden");
+      erpMain && erpMain.classList.add("hidden");
+      mdiPortal && mdiPortal.classList.add("active");
+      sidePortal && sidePortal.classList.add("active");
+    } else {
+      portalView && portalView.classList.add("hidden");
+      erpMain && erpMain.classList.remove("hidden");
+      if (mode === "quote") {
+        mdiQuote && mdiQuote.classList.add("active");
+        sideQuote && sideQuote.classList.add("active");
+        document.getElementById("tabQuoteManage")?.click();
+      } else {
+        mdiOrder && mdiOrder.classList.add("active");
+        sideOrder && sideOrder.classList.add("active");
+        document.getElementById("tabOrderStatus")?.click();
+      }
+    }
+  }
+
+  mdiPortal?.addEventListener("click", () => setShellView("portal"));
+  sidePortal?.addEventListener("click", () => setShellView("portal"));
+  mdiOrder?.addEventListener("click", () => setShellView("order"));
+  sideOrder?.addEventListener("click", () => setShellView("order"));
+  mdiQuote?.addEventListener("click", () => setShellView("quote"));
+  sideQuote?.addEventListener("click", () => setShellView("quote"));
+
+  document.querySelectorAll(".xerp-side-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".xerp-side-tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  const origRender = window.renderOrderTable;
+  if (typeof origRender === "function") {
+    window.renderOrderTable = function () {
+      origRender.apply(this, arguments);
+      syncPortalKpi();
+    };
+  }
 })();

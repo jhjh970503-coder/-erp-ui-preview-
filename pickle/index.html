@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>샘플 X-ERP UI 미리보기 | 업체별 수주현황 · 견적서관리</title>
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <div class="app-shell">
@@ -131,8 +131,75 @@
       </div>
     </div>
 
-    <!-- X-ERP 상하 2단 고밀도 그리드 레이아웃: 상단 전표 목록(마스터) / 하단 상세 검수(디테일) -->
-    <main class="erp-workspace">
+    <!-- X-ERP 셸: 좌측 사이드바 + 우측 MDI 탭 + 메인포털 / 업무화면 -->
+    <div class="xerp-shell">
+      <aside class="xerp-sidebar" aria-label="X-ERP 좌측 메뉴">
+        <div class="xerp-side-tabs">
+          <button class="xerp-side-tab" type="button" data-side="my">My</button>
+          <button class="xerp-side-tab" type="button" data-side="office">Office</button>
+          <button class="xerp-side-tab active" type="button" data-side="erp">ERP</button>
+          <button class="xerp-side-tab" type="button" data-side="fav">Favorite</button>
+        </div>
+        <nav class="xerp-side-tree">
+          <div class="xerp-side-group">E · 영업/생산</div>
+          <button id="sideMenuPortal" class="xerp-side-item" type="button">🏠 메인 포털</button>
+          <button id="sideMenuOrder" class="xerp-side-item active" type="button">📦 업체별수주현황</button>
+          <button id="sideMenuQuote" class="xerp-side-item" type="button">📝 견적서관리</button>
+          <button class="xerp-side-item" type="button" onclick="document.getElementById('sideMenuOrder').click()">🖨 작업지시서</button>
+          <button class="xerp-side-item" type="button">📄 거래명세서</button>
+          <button class="xerp-side-item" type="button">🔩 품번현황</button>
+          <div class="xerp-side-group" style="margin-top:10px;">O · Office</div>
+          <button class="xerp-side-item" type="button" onclick="document.getElementById('sideMenuPortal').click()">🍱 오늘의식단</button>
+          <button class="xerp-side-item" type="button" onclick="document.getElementById('sideMenuPortal').click()">📥 메일박스</button>
+        </nav>
+      </aside>
+
+      <div class="xerp-main-col">
+        <div class="xerp-mdi-bar" role="tablist" aria-label="열린 화면 탭">
+          <button id="mdiTabPortal" class="xerp-mdi-tab" type="button">🏠 메인 포털</button>
+          <button id="mdiTabOrder" class="xerp-mdi-tab active" type="button">업체별수주현황 ×</button>
+          <button id="mdiTabQuote" class="xerp-mdi-tab" type="button">견적서관리 ×</button>
+        </div>
+
+        <section id="portalView" class="xerp-portal-view hidden" aria-label="X-ERP 메인 포털">
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>👤 내 정보</span><span>HELLO! 이진표 !</span></div>
+            <div class="xerp-portal-card-body">
+              <strong>(주)동진금속 2공장</strong> · 생산관리 / 이진표<br />
+              접속 모드: 로컬 AI X-ERP 프로토타입 (피클 v10)
+            </div>
+          </div>
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>📊 오늘 전표 현황 (실시간 연동)</span><span>LIVE</span></div>
+            <div class="xerp-portal-card-body">
+              전체 전표: <strong id="portalOrderCount">-</strong>건 ·
+              미확정: <strong id="portalUnconfirmedCount">-</strong>건 ·
+              작지 발급: <strong id="portalWoCount">-</strong>건
+            </div>
+          </div>
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>🍱 오늘의 식단</span><span>구내식당</span></div>
+            <div class="xerp-portal-card-body">중식: 백미밥 · 된장찌개 · 제육볶음 · 계란말이 · 배추김치</div>
+          </div>
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>📥 메일박스 &amp; 결재함</span><span>3건</span></div>
+            <div class="xerp-portal-card-body">
+              • [발주서] 대원정공(주) DW-PR-261215-10 접수<br />
+              • [의뢰서] (주)지성큐앤텍 의뢰서 12_11.pdf
+            </div>
+          </div>
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>📢 커뮤니티 &amp; 공지</span><span>사내</span></div>
+            <div class="xerp-portal-card-body">• AI 발주서 자동 입력 프로토타입 디자인 대회 진행 중</div>
+          </div>
+          <div class="xerp-portal-card">
+            <div class="xerp-portal-card-head"><span>📅 캘린더 &amp; 일정</span><span>2026-12-15</span></div>
+            <div class="xerp-portal-card-body">오늘 마감 납기 전표 및 바코드 작업지시서 출력 점검</div>
+          </div>
+        </section>
+
+        <!-- X-ERP 상하 2단 고밀도 그리드 레이아웃: 상단 전표 목록(마스터) / 하단 상세 검수(디테일) -->
+        <main id="erpWorkspaceMain" class="erp-workspace">
       <!-- 상단 마스터 목록 그리드 (기본 풀화면) -->
       <section id="masterPane" class="master-pane card erp-sheet-box" aria-label="전표 목록 그리드">
         <div class="erp-sheet-titlebar">
@@ -317,6 +384,8 @@
         </div>
       </section>
     </main>
+      </div>
+    </div>
   </div>
 
   <!-- API 설정 모달 -->
@@ -473,6 +542,6 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="../mock-api.js"></script>
-  <script src="./app.js?v=9"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>

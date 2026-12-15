@@ -1065,3 +1065,143 @@ html, body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ==================== 피클 v10 X-ERP 클론 셸 (사이드바 + MDI 탭 + 포털 + 작지링크) ==================== */
+.xerp-shell {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 54px);
+  background: #e9eef5;
+}
+.xerp-sidebar {
+  width: 196px;
+  flex: 0 0 196px;
+  background: #172b4d;
+  color: #dbeafe;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #0f1f3d;
+  user-select: none;
+}
+.xerp-side-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #0f1f3d;
+  border-bottom: 1px solid #263d66;
+}
+.xerp-side-tab {
+  border: 0;
+  background: transparent;
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+.xerp-side-tab.active {
+  background: #1b3668;
+  color: #fff;
+  border-bottom: 2px solid #60a5fa;
+}
+.xerp-side-tree {
+  padding: 10px 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.xerp-side-group {
+  font-size: 11px;
+  font-weight: 700;
+  color: #60a5fa;
+  padding: 6px 8px 4px;
+  letter-spacing: 0.04em;
+}
+.xerp-side-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xerp-side-item:hover { background: rgba(255,255,255,0.08); }
+.xerp-side-item.active { background: #2563eb; color: #fff; font-weight: 700; }
+.xerp-main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.xerp-mdi-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #dde5f0;
+  border-bottom: 1px solid #bfd0e6;
+  padding: 5px 12px 0;
+}
+.xerp-mdi-tab {
+  border: 1px solid #bfd0e6;
+  border-bottom: 0;
+  background: #eef3f9;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+}
+.xerp-mdi-tab.active {
+  background: #ffffff;
+  color: #1b3668;
+  font-weight: 700;
+  border-top: 2px solid #1b3668;
+}
+.xerp-portal-view {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.xerp-portal-card {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.05);
+}
+.xerp-portal-card-head {
+  background: #1b3668;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.xerp-portal-card-body {
+  padding: 12px;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+.btn-wo-link {
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-wo-link:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
