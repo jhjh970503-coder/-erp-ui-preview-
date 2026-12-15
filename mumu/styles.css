@@ -280,3 +280,54 @@ body.detail-open .detail-pane{display:block;position:fixed;inset:0;z-index:200;o
 body.detail-open{overflow:hidden}
 .btn-back-list{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;margin-right:10px}
 .btn-back-list:hover{border-color:var(--coral);color:var(--coral-dark)}
+
+/* ===== v4: 실제 X-ERP 4장 구조 (메인 포털/업체별수주현황/상세보기/작업지시서전표) ===== */
+body{padding-left:216px;background:#eef1f6}
+.app-shell{max-width:none;margin:0;padding:0 16px 32px}
+.topbar{background:#16294d;color:#fff;margin:0 -16px;padding:10px 20px;border-bottom:3px solid var(--coral);backdrop-filter:none}
+.brand-title{color:#fff}.brand-sub{color:#b9c6de}
+.module-tabs{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+.module-tab{color:#d7e0f0}.module-tab.active{background:#fff;color:#16294d}
+.topbar .btn-secondary{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.xerp-side{position:fixed;left:0;top:0;bottom:0;width:216px;background:#1d335c;color:#dbe4f3;z-index:80;display:flex;flex-direction:column}
+.xerp-side-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#12233f}
+.xerp-side-tab{border:0;background:transparent;color:#9fb2cf;padding:11px 0;font-size:12.5px;font-weight:700;cursor:pointer}
+.xerp-side-tab.active{background:#1d335c;color:#fff;box-shadow:inset 0 -3px 0 var(--coral)}
+.xerp-user{display:flex;gap:10px;align-items:center;padding:16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.xerp-avatar{width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.xerp-user strong{display:block;color:#fff;font-size:14px}.xerp-user span{font-size:12px;color:#9fb2cf}
+.xerp-tree{padding:10px 8px;overflow:auto;flex:1}
+.xerp-tree-head{margin:14px 8px 6px;font-size:12px;font-weight:800;color:#8fa5c6}
+.xerp-menu{display:block;width:100%;text-align:left;border:0;background:transparent;color:#dbe4f3;padding:9px 12px 9px 24px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.xerp-menu:hover{background:rgba(255,255,255,.08)}
+.xerp-menu.active{background:#fff;color:#16294d;font-weight:800}
+.xerp-side-foot{padding:14px 16px;font-size:11.5px;color:#8fa5c6;border-top:1px solid rgba(255,255,255,.14)}
+.xerp-mdi{display:flex;gap:4px;margin:12px 0 0;background:#d9e0ec;border:1px solid var(--line-2);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 8px 0}
+.xerp-mdi-tab{border:1px solid var(--line-2);border-bottom:0;background:#c7d2e4;color:#33465f;padding:8px 16px;border-radius:8px 8px 0 0;font-size:13px;font-weight:700;cursor:pointer}
+.xerp-mdi-tab.active{background:var(--surface);color:#16294d;box-shadow:inset 0 3px 0 var(--coral)}
+.erp-workspace{margin-top:0}
+.master-pane,.xerp-portal{border-radius:0 0 var(--radius-l) var(--radius-l)}
+.xerp-portal{background:#eef1f6;padding:18px 0}
+.xerp-portal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.xerp-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid #2b4a7d;border-radius:12px;padding:18px;min-height:132px}
+.xerp-card--wide{grid-column:span 2}
+.xerp-card h3{margin:0 0 10px;font-size:15px;color:#16294d}
+.xerp-card p{margin:4px 0;color:var(--muted);font-size:13px}
+.xerp-big{font-size:30px !important;font-weight:800;color:#16294d !important}
+.xerp-filter2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f4f6fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}
+.xerp-filter2 label{display:flex;align-items:center;gap:6px}
+.xerp-filter2 input{height:34px;padding:0 9px;border:1px solid var(--line-2);border-radius:7px;background:#fff;font-size:13px;width:130px}
+.xerp-filter2 .xerp-f-date{width:138px}.xerp-filter2 .xerp-f-company{width:170px}.xerp-filter2 .xerp-f-ho{width:84px}
+.xerp-filter-btns{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
+.master-grid{min-width:1480px}
+.master-grid thead th:nth-child(6){width:300px !important}
+.xerp-row-btns{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.xerp-row-btn{border:1px solid #b9c6de;background:#eef3fb;color:#1d335c;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.xerp-row-btn:hover{background:#1d335c;color:#fff}
+.xerp-header-form,.xerp-detail-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:14px 18px;background:#f4f6fb;border-top:1px solid var(--line-2)}
+.xerp-hf-title{color:#16294d;font-size:13.5px;padding-bottom:9px}
+.xerp-header-form label,.xerp-detail-form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.xerp-header-form input,.xerp-header-form select,.xerp-detail-form input{height:36px;padding:0 10px;border:1px solid var(--line-2);border-radius:7px;background:#fff;font-size:13px;width:140px}
+.xerp-hf-btns{display:flex;gap:7px;margin-left:auto}
+body.detail-open .detail-pane{left:216px;z-index:70}
+@media (max-width:900px){body{padding-left:0}.xerp-side{display:none}body.detail-open .detail-pane{left:0}.xerp-portal-grid{grid-template-columns:1fr 1fr}}

@@ -1,5 +1,5 @@
 /* =========================================================
-   동진금속 X-ERP 프로토타입 — 본뮤 시안 v3
+   동진금속 X-ERP 프로토타입 — 본뮤 시안 v4
    v2: 피클 미리보기 피드백 반영 — 상세 요청일 한 줄 고정,
    삭제 열 잘림 해소, 전표번호·날짜 열 너비 확보, 단가 0 행 강조
    Steel & Copper · 모던 B2B SaaS · X-ERP 2단 시트
@@ -315,3 +315,109 @@ body.detail-open .table-wrap{flex:1;max-height:none;min-height:0}
 .btn-back-to-list:hover{background:rgba(255,255,255,.3)}
 .btn-back-to-list:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 @media print{body.detail-open .detail-pane{display:flex}}
+
+/* =========================================================
+   v4 실제 X-ERP 4장 구조 복붙
+   1/4 메인포털: 다크 네이비 상단바 + 좌측 [My|Office|ERP|Favorite]
+       메뉴 트리 + MDI 탭바 + 대시보드(내정보/식단/결재/커뮤니티/
+       KPI/메일박스/캘린더/일정)
+   2/4 업체별수주현황: 2줄 검색필터 + [검색/작업지시서생성/
+       바코드(인쇄)/바코드(자동)] + 행별 [작지번호][상세보기]
+       [작업내역] + 하단 수주 헤더 입력폼 [저장/신규/삭제]
+   3/4 상세보기 창: 대형 모달, 품목 그리드(SEQ/요청일/거래선/
+       품번/품명/규격/수량/단가/공정/특기사항/특기사항2) 위,
+       입력 폼 아래 [저장/신규/삭제]
+   4/4 작업지시서전표: 기존 A4 인쇄창(Code 39 바코드 +
+       9개 컬럼 10행 + 서명란) 그대로, [작지번호]로 바로 오픈
+   app.js·기존 id 108개 무변경
+   ========================================================= */
+.xerp-body{flex:1;display:flex;min-height:0;align-items:stretch}
+.xerp-side{flex:0 0 208px;display:flex;flex-direction:column;background:linear-gradient(180deg,#0e1e38,#122540);
+  color:#dbe7f7;border-right:1px solid var(--topbar-border)}
+.side-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(255,255,255,.14)}
+.side-tab{padding:10px 2px;border:0;background:transparent;color:#9db4d0;font-weight:800;font-size:12px;cursor:pointer}
+.side-tab:hover{color:#fff}
+.side-tab.active{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 -3px 0 var(--copper)}
+.menu-tree{flex:1;overflow:auto;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.tree-group{margin:10px 6px 4px;font-size:11.5px;font-weight:900;color:#9db4d0;letter-spacing:.4px}
+.tree-item{padding:7px 10px 7px 20px;border:0;border-radius:7px;background:transparent;color:#dbe7f7;
+  text-align:left;font-weight:600;cursor:pointer;white-space:nowrap}
+.tree-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.tree-item.active{background:var(--accent);color:#fff;font-weight:800;box-shadow:inset 3px 0 0 var(--copper)}
+.side-user{display:flex;flex-direction:column;gap:1px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.14)}
+.side-user span{font-size:11.5px;color:#9db4d0}
+.xerp-content{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.mdi-tabs{display:flex;gap:3px;align-items:flex-end;padding:8px 14px 0;background:var(--bg-subtle);
+  border-bottom:1px solid var(--border-strong)}
+.mdi-tab{padding:8px 18px;border:1px solid var(--border-strong);border-bottom:0;border-radius:9px 9px 0 0;
+  background:var(--bg-hover);color:var(--text-secondary);font-weight:700;cursor:pointer;white-space:nowrap}
+.mdi-tab:hover{color:var(--text-primary)}
+.mdi-tab.active{background:var(--bg-surface);color:var(--accent-text);font-weight:900;box-shadow:inset 0 3px 0 var(--copper)}
+.portal-pane{flex:1;overflow:auto;padding:18px}
+.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.portal-card{padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.portal-card h3{margin:0 0 8px;font-size:13px;font-weight:900;color:var(--accent-text);
+  padding-bottom:7px;border-bottom:2px solid var(--copper-soft)}
+.portal-card p{margin:0;color:var(--text-secondary)}
+.portal-big{font-size:21px;font-weight:900;color:var(--text-primary)!important;letter-spacing:-.4px}
+.portal-note{margin:14px 2px 0;color:var(--text-muted);font-size:12px}
+
+/* 2/4 업체별수주현황 */
+.master-toolbar{row-gap:8px}
+.master-filters--row2{flex-basis:100%;margin-left:0;padding-top:8px;border-top:1px dashed var(--border)}
+.filter-label{font-size:11.5px;font-weight:800;color:var(--text-secondary)}
+.filter-tilde{color:var(--text-muted)}
+.btn-xerp-barcode-auto.active{background:var(--copper);border-color:var(--copper);color:#fff8ef}
+.master-grid{min-width:1610px}
+.row-actions{white-space:nowrap}
+.btn-row-action{margin-right:4px;border:1px solid var(--border-strong);background:var(--bg-surface);
+  color:var(--accent-text);font-weight:800}
+.btn-row-action:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.master-header-form{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;
+  border-top:2px solid var(--copper);background:var(--bg-subtle)}
+.mhf-label{font-weight:900;color:var(--copper-text);white-space:nowrap}
+.mhf-summary{flex:1;min-width:260px;color:var(--text-secondary)}
+.mhf-actions{display:flex;gap:7px;margin-left:auto}
+.xerp-flash{outline:3px solid var(--copper)!important;outline-offset:2px}
+.history-panel{position:fixed;right:22px;top:110px;z-index:70;width:min(380px,92vw);padding:16px 18px;
+  background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg)}
+.history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.history-panel dl{display:grid;grid-template-columns:130px 1fr;gap:7px 12px;margin:0}
+.history-panel dt{font-weight:800;color:var(--text-secondary)}
+.history-panel dd{margin:0;word-break:break-all}
+.history-note{margin:12px 0 0;font-size:12px;color:var(--text-muted)}
+
+/* 3/4 상세보기 창: 목록 위 대형 모달, 그리드 위 + 입력 폼 아래 */
+body.detail-open .master-pane{display:flex}
+body.detail-open .detail-pane{display:flex;position:fixed;inset:3vh 2vw;z-index:55;flex:none;
+  border-radius:var(--radius-lg);box-shadow:0 0 0 100vmax rgba(8,16,30,.55),var(--shadow-lg)}
+body.detail-open .detail-content{overflow:auto}
+.detail-content .detail-topbar{order:1}
+.detail-content .table-toolbar{order:2}
+.detail-content .table-wrap{order:3;flex:none;max-height:44vh}
+.detail-content .erp-header-grid{order:4;margin:12px 14px 14px;padding:14px;
+  border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg-subtle)}
+.detail-content .summary-bar{order:5}
+.items-table{min-width:1780px}
+.items-table th:nth-child(3),.items-table td:nth-child(3){min-width:150px;white-space:nowrap}
+.items-table th:nth-child(12),.items-table td:nth-child(12){min-width:220px}
+.items-table th:nth-child(13),.items-table td:nth-child(13){min-width:150px;white-space:nowrap}
+.items-table th:nth-child(14),.items-table td:nth-child(14){width:64px;min-width:64px;white-space:nowrap;text-align:center}
+.cell-company{font-weight:700;color:var(--accent-text)}
+.cell-note2{font-weight:800;color:var(--copper-text)}
+
+@media (max-width:1100px){
+  .xerp-side{flex-basis:168px}
+  .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .xerp-side{display:none}
+  .portal-grid{grid-template-columns:1fr}
+  body.detail-open .detail-pane{inset:0;border-radius:0}
+}
+@media print{
+  .xerp-side,.mdi-tabs,.portal-pane,.master-header-form,.history-panel,.row-actions{display:none!important}
+  body.detail-open .detail-pane{position:static;box-shadow:none}
+}

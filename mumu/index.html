@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>샘플 X-ERP UI 미리보기 | 업체별 수주현황 · 견적서관리</title>
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <title>동진금속 X-ERP | 업체별 수주현황 · 견적서관리</title>
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <div class="app-shell">
@@ -13,7 +13,7 @@
       <div class="brand">
         <div class="brand-logo">DJ</div>
         <div>
-          <h1 class="brand-title">샘플 X-ERP UI 미리보기 전산 프로토타입</h1>
+          <h1 class="brand-title">동진금속 X-ERP 전산 프로토타입</h1>
           <p class="brand-sub">로컬 DB · <span id="activeModelSubtitle">gemini-3.5-flash-lite</span> 발주서 자동 분석</p>
         </div>
       </div>
@@ -132,12 +132,49 @@
     </div>
 
     <!-- X-ERP 상하 2단 고밀도 그리드 레이아웃: 상단 전표 목록(마스터) / 하단 상세 검수(디테일) -->
+
+    <!-- v4: 실제 X-ERP 메인 포털 셸 (좌측 메뉴 트리 + MDI 탭) -->
+    <aside class="xerp-side" aria-label="X-ERP 메뉴">
+      <div class="xerp-side-tabs"><button type="button" class="xerp-side-tab">My</button><button type="button" class="xerp-side-tab">Office</button><button type="button" class="xerp-side-tab active">ERP</button><button type="button" class="xerp-side-tab">Favorite</button></div>
+      <div class="xerp-user"><div class="xerp-avatar">DJ</div><div><strong>동진금속</strong><span>2공장 · 표면처리</span></div></div>
+      <nav class="xerp-tree">
+        <p class="xerp-tree-head">▾ 영업관리</p>
+        <button type="button" class="xerp-menu" data-view="portal">메인 포털</button>
+        <button type="button" class="xerp-menu active" data-view="list">업체별수주현황</button>
+        <button type="button" class="xerp-menu" data-view="quote">견적서관리</button>
+        <p class="xerp-tree-head">▾ 생산관리</p>
+        <button type="button" class="xerp-menu" data-view="work">작업지시서전표</button>
+        <button type="button" class="xerp-menu" data-view="history">작업내역 조회</button>
+        <p class="xerp-tree-head">▾ 기준정보</p>
+        <button type="button" class="xerp-menu">거래선관리</button>
+        <button type="button" class="xerp-menu">품목·공정관리</button>
+      </nav>
+      <div class="xerp-side-foot">X-ERP Prototype<br>뮤뮤 v4 시안</div>
+    </aside>
+    <div class="xerp-mdi" role="tablist" aria-label="열린 화면">
+      <button type="button" class="xerp-mdi-tab" data-view="portal">메인 포털</button>
+      <button type="button" class="xerp-mdi-tab active" data-view="list">업체별수주현황 <span>×</span></button>
+      <button type="button" class="xerp-mdi-tab" data-view="detail">상세보기 <span>×</span></button>
+      <button type="button" class="xerp-mdi-tab" data-view="work">작업지시서전표 <span>×</span></button>
+    </div>
+    <section class="xerp-portal hidden" aria-label="메인 포털 대시보드">
+      <div class="xerp-portal-grid">
+        <article class="xerp-card xerp-card--wide"><h3>내정보</h3><p><strong>동진금속 · 2공장</strong></p><p>오늘의 수주·견적·작업지시를 한곳에서 확인합니다.</p><button type="button" class="btn btn-primary btn-sm" data-view="list">업체별수주현황 열기</button></article>
+        <article class="xerp-card"><h3>결재</h3><p class="xerp-big">0</p><p>대기 중인 결재</p></article>
+        <article class="xerp-card"><h3>KPI</h3><p class="xerp-big">수주</p><p>미확정 전표 검수 후 확정</p></article>
+        <article class="xerp-card"><h3>식단</h3><p>오늘 식단표가 여기에 표시됩니다.</p></article>
+        <article class="xerp-card"><h3>커뮤니티</h3><p>공지사항·게시판</p></article>
+        <article class="xerp-card"><h3>메일박스</h3><p>읽지 않은 메일 0건</p></article>
+        <article class="xerp-card"><h3>캘린더</h3><p>2026년 12월</p></article>
+        <article class="xerp-card xerp-card--wide"><h3>일정</h3><p>납기·요청일 기준 일정이 표시됩니다.</p></article>
+      </div>
+    </section>
     <main class="erp-workspace">
       <!-- 상단 마스터 목록 그리드 -->
       <section class="master-pane card erp-sheet-box" aria-label="전표 목록 그리드">
         <div class="erp-sheet-titlebar">
           <span class="sheet-tag">SHEET 1</span>
-          <span class="sheet-title-text">전표 목록 (마스터 시트)</span>
+          <span class="sheet-title-text">업체별수주현황</span>
         </div>
         <div class="master-toolbar">
           <div class="master-title-group">
@@ -162,6 +199,20 @@
           </div>
         </div>
 
+
+        <div class="xerp-filter2" aria-label="검색 조건">
+          <label>수주일자 <input type="date" class="xerp-f-date"></label><span class="xerp-tilde">~</span><input type="date" class="xerp-f-date" aria-label="수주일자 종료">
+          <label>거래선 <input type="text" class="xerp-f-company" placeholder="코드 / 업체명"></label>
+          <label>품번 <input type="text" placeholder="품번 검색"></label>
+          <label>처리공정 <input type="text" placeholder="공정명"></label>
+          <label>호기 <input type="text" class="xerp-f-ho" placeholder="RU11"></label>
+          <div class="xerp-filter-btns">
+            <button type="button" class="btn btn-primary btn-sm" data-act="search">검색</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-act="work-create">작업지시서생성</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-act="barcode">바코드(인쇄)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-act="barcode">바코드(자동)</button>
+          </div>
+        </div>
         <div class="master-table-wrap">
           <table class="erp-grid master-grid">
             <thead>
@@ -184,13 +235,24 @@
             </tbody>
           </table>
         </div>
+
+        <div class="xerp-header-form" aria-label="수주 헤더 입력">
+          <strong class="xerp-hf-title">수주 헤더</strong>
+          <label>공장 <select><option>2공장</option><option>1공장</option></select></label>
+          <label>거래선 <input type="text" placeholder="코드 · 업체명"></label>
+          <label>전표일자 <input type="date"></label>
+          <label>요청일 <input type="date"></label>
+          <label>비고(공정명) <input type="text" placeholder="공정명"></label>
+          <label>특기사항(호기) <input type="text" placeholder="RU11"></label>
+          <div class="xerp-hf-btns"><button type="button" class="btn btn-primary btn-sm" data-act="save">저장</button><button type="button" class="btn btn-secondary btn-sm" data-act="new">신규</button><button type="button" class="btn btn-danger-outline btn-sm" data-act="delete">삭제</button></div>
+        </div>
       </section>
 
       <!-- 하단/메인 전표 상세 검수 및 확정 그리드 -->
       <section class="detail-pane card erp-sheet-box" aria-label="전표 상세 검수 및 확정">
         <div class="erp-sheet-titlebar erp-sheet-titlebar--detail">
           <span class="sheet-tag">SHEET 2</span>
-          <span class="sheet-title-text">선택 전표 상세 · 품목 내역 시트</span>
+          <span class="sheet-title-text">상세보기</span>
         </div>
         <div id="emptyDetailState" class="empty-detail">
           <div class="empty-icon">📋</div>
@@ -301,6 +363,16 @@
             </table>
           </div>
 
+
+          <div class="xerp-detail-form" aria-label="품목 입력 폼">
+            <strong class="xerp-hf-title">품목 입력</strong>
+            <label>요청일 <input type="date"></label><label>거래선 <input type="text"></label>
+            <label>품번 <input type="text"></label><label>품명 <input type="text"></label>
+            <label>규격 <input type="text"></label><label>수량 <input type="number" min="0"></label>
+            <label>단가 <input type="number" min="0"></label><label>공정 <input type="text"></label>
+            <label>특기사항 <input type="text"></label><label>특기사항2 <input type="text"></label>
+            <div class="xerp-hf-btns"><button type="button" class="btn btn-primary btn-sm" data-act="save">저장</button><button type="button" class="btn btn-secondary btn-sm" data-act="add-row">신규</button><button type="button" class="btn btn-danger-outline btn-sm" data-act="delete">삭제</button></div>
+          </div>
           <!-- 합계 푸터 -->
           <div class="summary-bar">
             <div class="summary-stats">
@@ -470,8 +542,8 @@
   <!-- 토스트 알림 -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="../mock-api.js"></script>
-  <script src="./app.js?v=8"></script>
+  <script src=\"../mock-api.js\"></script>
+  <script src="./app.js?v=9"></script>
 <script>
 (function(){
   var bar=document.querySelector('.erp-sheet-titlebar--detail');
@@ -488,6 +560,52 @@
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){document.body.classList.remove('detail-open');}
   });
+})();
+</script>
+
+<script>
+(function(){
+  function toast(msg){var c=document.getElementById('toastContainer');if(!c)return;var t=document.createElement('div');t.className='toast';t.textContent=msg;c.appendChild(t);setTimeout(function(){t.remove()},3200);}
+  function setView(v){
+    document.querySelectorAll('.xerp-mdi-tab,.xerp-menu').forEach(function(b){if(b.dataset.view)b.classList.toggle('active',b.dataset.view===v||(v==='quote'&&b.dataset.view==='list'));});
+    var portal=document.querySelector('.xerp-portal'), ws=document.querySelector('.erp-workspace');
+    if(v==='portal'){portal.classList.remove('hidden');ws.classList.add('hidden');document.body.classList.remove('detail-open');}
+    else{portal.classList.add('hidden');ws.classList.remove('hidden');}
+    if(v==='quote'){var q=document.getElementById('tabQuoteManage');if(q)q.click();}
+    if(v==='list'){var o=document.getElementById('tabOrderStatus');if(o&&!o.classList.contains('active'))o.click();document.body.classList.remove('detail-open');}
+    if(v==='detail'){document.body.classList.add('detail-open');}
+    if(v==='work'){var p=document.getElementById('btnPrintWorkOrder');if(p&&!p.classList.contains('hidden'))p.click();else toast('확정 후 작지번호가 발급되면 작업지시서전표(A4·바코드)가 열립니다.');}
+    if(v==='history'){toast('작업내역은 목록 행의 [작업내역] 버튼으로 확인합니다.');}
+  }
+  document.addEventListener('click',function(e){
+    var nav=e.target.closest('[data-view]'); if(nav){setView(nav.dataset.view);return;}
+    var act=e.target.closest('[data-act]'); if(!act)return;
+    var a=act.dataset.act;
+    if(a==='search'){var s=document.getElementById('searchCompany'),f=document.querySelector('.xerp-f-company');if(s&&f){s.value=f.value;s.dispatchEvent(new Event('input',{bubbles:true}));}toast('검색 조건을 적용했습니다.');}
+    if(a==='save'){var b=document.getElementById('btnSaveOrder');if(b)b.click();}
+    if(a==='new'){var n=document.getElementById('btnNewManual');if(n)n.click();}
+    if(a==='add-row'){var r=document.getElementById('btnAddRow');if(r)r.click();}
+    if(a==='delete'){toast('삭제는 상세보기 화면에서 전표를 확인한 뒤 진행해 주세요.');}
+    if(a==='work-create'){var w=document.getElementById('btnWorkOrderCreate');if(w)w.click();}
+    if(a==='barcode'){setView('work');}
+  });
+  // 행별 [작지번호][상세보기][작업내역] 버튼 주입 (id 추가 없음)
+  var tbody=document.getElementById('orderTableBody');
+  function decorate(){
+    if(!tbody)return;
+    tbody.querySelectorAll('tr').forEach(function(tr){
+      if(tr.querySelector('.xerp-row-btns')||tr.children.length<3)return;
+      var td=tr.children[5]||tr.lastElementChild; // 작지번호 칸
+      var wrap=document.createElement('span');wrap.className='xerp-row-btns';
+      [['작지번호','work'],['상세보기','detail'],['작업내역','history']].forEach(function(pair){
+        var b=document.createElement('button');b.type='button';b.className='xerp-row-btn';b.textContent=pair[0];
+        b.addEventListener('click',function(ev){ev.stopPropagation();tr.click();setTimeout(function(){setView(pair[1]);},60);});
+        wrap.appendChild(b);
+      });
+      td.appendChild(wrap);
+    });
+  }
+  if(tbody){new MutationObserver(decorate).observe(tbody,{childList:true});decorate();}
 })();
 </script>
 </body>

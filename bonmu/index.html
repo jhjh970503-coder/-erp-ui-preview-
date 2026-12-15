@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>샘플 X-ERP UI 미리보기 | 업체별 수주현황 · 견적서관리 — 본뮤 시안</title>
-  <link rel="stylesheet" href="./styles.css?v=bonmyu3" />
+  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v4</title>
+  <link rel="stylesheet" href="./styles.css?v=bonmyu4" />
 </head>
 <body>
   <div class="app-shell">
@@ -13,7 +13,7 @@
       <div class="brand">
         <div class="brand-logo">DJ</div>
         <div>
-          <h1 class="brand-title">샘플 X-ERP UI 미리보기 전산 프로토타입</h1>
+          <h1 class="brand-title">동진금속 X-ERP 전산 프로토타입</h1>
           <p class="brand-sub">로컬 DB · <span id="activeModelSubtitle">gemini-3.5-flash-lite</span> 발주서 자동 분석</p>
         </div>
       </div>
@@ -131,13 +131,65 @@
       </div>
     </div>
 
-    <!-- X-ERP 화면 전환 레이아웃 v3: 기본=전표 목록 풀화면, 행 클릭 시 상세 풀사이즈 전환 -->
+
+    <!-- v4 실제 X-ERP 구조 1/4: 메인 포털 셸 (좌측 메뉴 트리 + MDI 탭바 + 대시보드) -->
+    <div class="xerp-body">
+      <aside class="xerp-side" aria-label="X-ERP 메뉴">
+        <div class="side-tabs" role="tablist" aria-label="메뉴 구분">
+          <button class="side-tab" type="button" data-side-tab="My">My</button>
+          <button class="side-tab" type="button" data-side-tab="Office">Office</button>
+          <button class="side-tab active" type="button" data-side-tab="ERP">ERP</button>
+          <button class="side-tab" type="button" data-side-tab="Favorite">Favorite</button>
+        </div>
+        <nav class="menu-tree" aria-label="ERP 메뉴 트리">
+          <div class="tree-group">▾ 영업관리</div>
+          <button class="tree-item active" type="button" data-menu="order">업체별수주현황</button>
+          <button class="tree-item" type="button" data-menu="quote">견적서관리</button>
+          <button class="tree-item" type="button" data-menu="soon">거래선관리</button>
+          <button class="tree-item" type="button" data-menu="soon">품목관리</button>
+          <div class="tree-group">▾ 생산관리</div>
+          <button class="tree-item" type="button" data-menu="workorder">작업지시서전표</button>
+          <button class="tree-item" type="button" data-menu="soon">작업내역조회</button>
+          <button class="tree-item" type="button" data-menu="soon">바코드출력</button>
+          <div class="tree-group">▾ 기준정보</div>
+          <button class="tree-item" type="button" data-menu="soon">공정관리</button>
+          <button class="tree-item" type="button" data-menu="soon">거래선별단가</button>
+          <button class="tree-item" type="button" data-menu="soon">품번별공정관리</button>
+        </nav>
+        <div class="side-user">
+          <strong>이진표</strong><span>2공장 · 수주 담당</span>
+        </div>
+      </aside>
+
+      <div class="xerp-content">
+        <div class="mdi-tabs" role="tablist" aria-label="열린 화면(MDI)">
+          <button class="mdi-tab" type="button" data-mdi="portal">메인포털</button>
+          <button class="mdi-tab active" type="button" data-mdi="order">업체별수주현황</button>
+          <button class="mdi-tab" type="button" data-mdi="quote">견적서관리</button>
+          <button class="mdi-tab" type="button" data-mdi="workorder">작업지시서전표</button>
+        </div>
+
+        <section class="portal-pane hidden" aria-label="메인 포털 대시보드">
+          <div class="portal-grid">
+            <article class="portal-card portal-card--me"><h3>내정보</h3><p class="portal-big">이진표</p><p>2공장 · 업체별 수주 담당</p></article>
+            <article class="portal-card"><h3>KPI</h3><p class="portal-big"><span class="portal-order-count">0</span>건</p><p>현재 모듈 전표 수 (목록과 연동)</p></article>
+            <article class="portal-card"><h3>결재</h3><p class="portal-big">미확정 검수</p><p>확정은 담당자 확인 후에만</p></article>
+            <article class="portal-card"><h3>식단</h3><p>오늘 식단 표시 영역</p></article>
+            <article class="portal-card"><h3>커뮤니티</h3><p>공지·게시판 표시 영역</p></article>
+            <article class="portal-card"><h3>메일박스</h3><p>받은 메일 표시 영역</p></article>
+            <article class="portal-card"><h3>캘린더</h3><p>월간 일정 표시 영역</p></article>
+            <article class="portal-card"><h3>일정</h3><p>오늘 일정 표시 영역</p></article>
+          </div>
+          <p class="portal-note">메인포털은 실제 X-ERP 구성(내정보/식단/결재/커뮤니티/KPI/메일박스/캘린더/일정)을 본뜬 프로토타입입니다. 업무는 좌측 메뉴 또는 상단 MDI 탭에서 여세요.</p>
+        </section>
+
+    <!-- v4: 기본=업체별수주현황 목록, [상세보기] 시 상세보기 창(대형 모달) 오픈 -->
     <main class="erp-workspace">
       <!-- 상단 마스터 목록 그리드 -->
       <section class="master-pane card erp-sheet-box" aria-label="전표 목록 그리드">
         <div class="erp-sheet-titlebar">
-          <span class="sheet-tag">SHEET 1</span>
-          <span class="sheet-title-text">전표 목록 (마스터 시트)</span><span class="sheet-hint">행을 클릭하면 상세 전표가 풀사이즈로 열립니다</span>
+          <span class="sheet-tag">수주</span>
+          <span class="sheet-title-text">업체별수주현황</span><span class="sheet-hint">행별 [작지번호] [상세보기] [작업내역] 버튼으로 바로 엽니다</span>
         </div>
         <div class="master-toolbar">
           <div class="master-title-group">
@@ -157,6 +209,16 @@
               <option value="확정">확정</option>
             </select>
             <input id="searchCompany" type="search" placeholder="거래선(업체명) 검색..." />
+          </div>
+          <div class="master-filters master-filters--row2">
+            <label class="filter-label">조회기간</label>
+            <input class="filter-date-from" type="date" title="전표일자 시작" />
+            <span class="filter-tilde">~</span>
+            <input class="filter-date-to" type="date" title="전표일자 종료" />
+            <button class="btn btn-secondary btn-sm btn-xerp-search" type="button">검색</button>
+            <button class="btn btn-guard btn-sm btn-xerp-wo-create" type="button" title="선택 전표의 작업지시서 생성 위치로 이동 (확정은 자동 실행하지 않음)">작업지시서생성</button>
+            <button class="btn btn-outline btn-sm btn-xerp-barcode-print" type="button">바코드(인쇄)</button>
+            <button class="btn btn-outline btn-sm btn-xerp-barcode-auto" type="button" aria-pressed="false">바코드(자동)</button>
             <button id="btnOpenAiModal" class="btn btn-primary btn-sm" type="button">✨ AI 발주서 등록</button>
             <button id="btnNewManual" class="btn btn-outline btn-sm" type="button">+ 신규 전표</button>
           </div>
@@ -177,6 +239,7 @@
                 <th style="width: 62px;">품목</th>
                 <th style="width: 112px;">총금액</th>
                 <th style="width: 72px;">상태</th>
+                <th style="width: 228px;">작업</th>
               </tr>
             </thead>
             <tbody id="orderTableBody">
@@ -184,14 +247,23 @@
             </tbody>
           </table>
         </div>
+        <div class="master-header-form" aria-label="수주 헤더 입력폼">
+          <span class="mhf-label">수주 헤더</span>
+          <span class="mhf-summary">목록에서 전표를 선택하면 헤더가 여기에 표시됩니다. 상세 입력은 [상세보기] 창 아래 폼에서 합니다.</span>
+          <span class="mhf-actions">
+            <button class="btn btn-secondary btn-sm btn-mhf-save" type="button">저장</button>
+            <button class="btn btn-outline btn-sm btn-mhf-new" type="button">신규</button>
+            <button class="btn btn-danger-outline btn-sm btn-mhf-delete" type="button">삭제</button>
+          </span>
+        </div>
       </section>
 
-      <!-- 하단/메인 전표 상세 검수 및 확정 그리드 -->
+      <!-- 3/4 상세보기 창: 품목 그리드(위) + 입력 폼(아래) [저장/신규/삭제] -->
       <section class="detail-pane card erp-sheet-box" aria-label="전표 상세 검수 및 확정">
         <div class="erp-sheet-titlebar erp-sheet-titlebar--detail">
           <button class="btn-back-to-list" type="button" title="전표 목록으로 돌아가기">← 목록으로</button>
-          <span class="sheet-tag">SHEET 2</span>
-          <span class="sheet-title-text">선택 전표 상세 · 품목 내역 시트</span>
+          <span class="sheet-tag">상세보기</span>
+          <span class="sheet-title-text">수주 상세보기 창</span><span class="sheet-hint">품목 그리드 + 아래 입력 폼 · [저장/신규/삭제]</span>
         </div>
         <div id="emptyDetailState" class="empty-detail">
           <div class="empty-icon">📋</div>
@@ -212,6 +284,7 @@
 
             <div class="detail-actions">
               <button id="btnSaveOrder" class="btn btn-secondary btn-sm" type="button">💾 저장</button>
+              <button class="btn btn-outline btn-sm btn-detail-new" type="button">신규</button>
               <button id="btnConfirmOrder" class="btn btn-success btn-sm" type="button">✔ 확정</button>
               <button id="btnUnconfirmOrder" class="btn btn-warning btn-sm hidden" type="button">↩ 확정 취소</button>
               <button id="btnWorkOrderCreate" class="btn btn-guard btn-sm" type="button" title="확정된 수주 전표의 작업지시서 번호를 발급합니다">
@@ -282,17 +355,19 @@
             <table class="erp-grid items-table">
               <thead>
                 <tr>
-                  <th style="width: 42px;">순번</th>
+                  <th style="width: 42px;">SEQ</th>
                   <th style="width: 132px;">요청일</th>
+                  <th style="width: 150px;">거래선</th>
                   <th style="width: 120px;">품번</th>
                   <th style="width: 170px;">품명</th>
-                  <th style="width: 220px;">규격/사양</th>
-                  <th style="width: 115px;">처리공정</th>
+                  <th style="width: 220px;">규격</th>
+                  <th style="width: 115px;">공정</th>
                   <th style="width: 78px;">재질</th>
                   <th style="width: 64px;">수량</th>
                   <th style="width: 88px;">단가</th>
                   <th style="width: 96px;">금액</th>
-                  <th style="min-width: 220px;">비고</th>
+                  <th style="min-width: 220px;">특기사항</th>
+                  <th style="width: 150px;">특기사항2</th>
                   <th style="width: 64px;">삭제</th>
                 </tr>
               </thead>
@@ -316,6 +391,8 @@
         </div>
       </section>
     </main>
+      </div>
+    </div>
   </div>
 
   <!-- API 설정 모달 -->
@@ -471,21 +548,200 @@
   <!-- 토스트 알림 -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="../mock-api.js"></script>
+  <script src=\"../mock-api.js\"></script>
   <script src="./app.js?v=bonmyu1"></script>
   <script>
-    // 본뮤 v3: 목록 풀화면 ↔ 상세 풀사이즈 화면 전환 (app.js·기존 id 무변경)
+    // 본뮤 v4: 실제 X-ERP 4장 구조 (app.js·기존 id 108개 무변경, 신규 id 없음)
     (function () {
-      function openDetail() { document.body.classList.add("detail-open"); window.scrollTo(0, 0); }
-      function closeDetail() { document.body.classList.remove("detail-open"); window.scrollTo(0, 0); }
+      function $(sel) { return document.querySelector(sel); }
+      function toast(msg) {
+        var box = document.getElementById("toastContainer"); if (!box) return;
+        var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+        box.appendChild(t); setTimeout(function () { t.remove(); }, 3600);
+      }
+      function openDetail() { document.body.classList.add("detail-open"); }
+      function closeDetail() { document.body.classList.remove("detail-open"); }
+
+      /* --- 1/4 포털 셸: MDI 탭 / 좌측 메뉴 --- */
+      function showPortal(on) {
+        $(".portal-pane").classList.toggle("hidden", !on);
+        $(".erp-workspace").classList.toggle("hidden", on);
+        document.querySelectorAll(".mdi-tab").forEach(function (b) {
+          b.classList.toggle("active", on ? b.dataset.mdi === "portal" : b.dataset.mdi !== "portal" && b.dataset.mdi === currentModule());
+        });
+        if (on) $(".portal-order-count").textContent = document.getElementById("orderTotalCount").textContent;
+      }
+      function currentModule() {
+        return document.getElementById("tabQuoteManage").classList.contains("active") ? "quote" : "order";
+      }
+      function gotoModule(which) {
+        showPortal(false); closeDetail();
+        document.getElementById(which === "quote" ? "tabQuoteManage" : "tabOrderStatus").click();
+        document.querySelectorAll(".mdi-tab").forEach(function (b) { b.classList.toggle("active", b.dataset.mdi === which); });
+        document.querySelectorAll(".tree-item").forEach(function (b) { b.classList.toggle("active", b.dataset.menu === which); });
+      }
+      function gotoWorkOrder() {
+        var printBtn = document.getElementById("btnPrintWorkOrder");
+        if (printBtn && !printBtn.classList.contains("hidden")) { printBtn.click(); return; }
+        toast("작업지시서전표: 작지번호가 발급된 전표를 [작지번호] 버튼으로 여세요. (미발급 전표는 확정 후 생성)");
+      }
+      document.querySelectorAll(".mdi-tab").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.dataset.mdi === "portal") showPortal(true);
+          else if (b.dataset.mdi === "workorder") gotoWorkOrder();
+          else gotoModule(b.dataset.mdi);
+        });
+      });
+      document.querySelectorAll(".tree-item").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.dataset.menu === "order" || b.dataset.menu === "quote") gotoModule(b.dataset.menu);
+          else if (b.dataset.menu === "workorder") gotoWorkOrder();
+          else toast("프로토타입 범위 밖 메뉴입니다. 실제 X-ERP 메뉴 구성만 본떴어요.");
+        });
+      });
+      document.querySelectorAll(".side-tab").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".side-tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+          if (b.dataset.sideTab !== "ERP") toast(b.dataset.sideTab + " 메뉴는 프로토타입에서 구성만 표시합니다.");
+        });
+      });
+
+      /* --- 2/4 업체별수주현황: 행별 [작지번호][상세보기][작업내역] --- */
       var tbody = document.getElementById("orderTableBody");
-      if (tbody) tbody.addEventListener("click", function (e) { if (e.target.closest("tr")) openDetail(); });
+      function decorateRows() {
+        tbody.querySelectorAll("tr").forEach(function (tr) {
+          if (tr.dataset.xerpDecorated || tr.cells.length < 5) return;
+          tr.dataset.xerpDecorated = "1";
+          var td = document.createElement("td"); td.className = "row-actions";
+          [["작지번호", "wo"], ["상세보기", "detail"], ["작업내역", "history"]].forEach(function (pair) {
+            var btn = document.createElement("button");
+            btn.type = "button"; btn.className = "btn btn-xs btn-row-action"; btn.textContent = pair[0];
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (pair[1] === "detail") { tr.click(); openDetail(); }
+              else if (pair[1] === "wo") {
+                tr.click(); openDetail();
+                setTimeout(function () {
+                  var printBtn = document.getElementById("btnPrintWorkOrder");
+                  if (printBtn && !printBtn.classList.contains("hidden")) printBtn.click();
+                  else toast("작지번호 미발급 전표입니다. 확정 후 [작업지시서 생성]으로 발급하세요. (자동 확정하지 않음)");
+                }, 450);
+              } else { showHistory(tr); }
+            });
+            td.appendChild(btn);
+          });
+          tr.appendChild(td);
+        });
+        syncHeaderForm();
+      }
+      function showHistory(tr) {
+        closeHistory();
+        var cells = Array.prototype.map.call(tr.cells, function (c) { return c.textContent.trim(); });
+        var panel = document.createElement("div"); panel.className = "history-panel";
+        panel.innerHTML = "<div class='history-head'><strong>작업내역</strong><button type='button' class='btn-icon-clear history-close'>✕</button></div>" +
+          "<dl><dt>전표번호</dt><dd></dd><dt>거래선</dt><dd></dd><dt>전표일자 / 요청일</dt><dd></dd>" +
+          "<dt>작지번호</dt><dd></dd><dt>비고(공정명)</dt><dd></dd><dt>특기사항(호기)</dt><dd></dd>" +
+          "<dt>품목 / 총금액 / 상태</dt><dd></dd></dl>" +
+          "<p class='history-note'>실제 X-ERP [작업내역] 팝업 구성 프로토타입 — 공정별 진행 이력은 백엔드 연동 시 표시됩니다.</p>";
+        var vals = [cells[0], cells[2], (cells[3] || "") + " / " + (cells[4] || ""), cells[5], cells[6], cells[7],
+                    (cells[8] || "") + " · " + (cells[9] || "") + " · " + (cells[10] || "")];
+        panel.querySelectorAll("dd").forEach(function (dd, i) { dd.textContent = vals[i] || "-"; });
+        panel.querySelector(".history-close").addEventListener("click", closeHistory);
+        document.body.appendChild(panel);
+      }
+      function closeHistory() { var p = $(".history-panel"); if (p) p.remove(); }
+      if (tbody) {
+        tbody.addEventListener("click", function (e) { if (e.target.closest("tr")) openDetail(); });
+        new MutationObserver(decorateRows).observe(tbody, { childList: true });
+        decorateRows();
+      }
+
+      /* 목록 하단 수주 헤더 폼 요약 + [저장/신규/삭제] */
+      function syncHeaderForm() {
+        var summary = $(".mhf-summary"); if (!summary) return;
+        var no = document.getElementById("detailOrderNo").textContent.trim();
+        var company = document.getElementById("editCompanyName").value.trim();
+        var status = document.getElementById("detailStatusBadge").textContent.trim();
+        if (company) summary.textContent = no + " · " + company + " · " + status +
+          " — 상세 입력은 [상세보기] 창 아래 폼에서, 저장은 이 바에서도 가능합니다.";
+      }
+      $(".btn-mhf-save").addEventListener("click", function () { document.getElementById("btnSaveOrder").click(); });
+      $(".btn-mhf-new").addEventListener("click", function () { document.getElementById("btnNewManual").click(); });
+      $(".btn-mhf-delete").addEventListener("click", function () { document.getElementById("btnDeleteOrder").click(); });
+      $(".btn-detail-new").addEventListener("click", function () { document.getElementById("btnNewManual").click(); });
+
+      /* 2줄 검색필터: 조회기간(전표일자) + [검색/작업지시서생성/바코드] */
+      function applyPeriod() {
+        var from = $(".filter-date-from").value, to = $(".filter-date-to").value;
+        tbody.querySelectorAll("tr").forEach(function (tr) {
+          if (tr.cells.length < 5) return;
+          var d = tr.cells[3].textContent.trim();
+          tr.style.display = ((!from || d >= from) && (!to || d <= to)) ? "" : "none";
+        });
+      }
+      $(".btn-xerp-search").addEventListener("click", function () {
+        ["filterFactory", "filterStatus", "searchCompany"].forEach(function (id) {
+          document.getElementById(id).dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        setTimeout(applyPeriod, 350); toast("검색 조건을 적용했습니다.");
+      });
+      $(".btn-xerp-wo-create").addEventListener("click", function () {
+        var active = tbody.querySelector("tr.active-row") || tbody.querySelector("tr");
+        if (!active || active.cells.length < 5) { toast("먼저 목록에서 전표를 선택하세요."); return; }
+        active.click(); openDetail();
+        setTimeout(function () {
+          var b = document.getElementById("btnWorkOrderCreate");
+          b.scrollIntoView({ block: "center" }); b.classList.add("xerp-flash");
+          setTimeout(function () { b.classList.remove("xerp-flash"); }, 1600);
+          toast("상세보기 창에서 [작업지시서 생성]을 눌러 발급하세요. (확정은 자동 실행하지 않음)");
+        }, 450);
+      });
+      $(".btn-xerp-barcode-print").addEventListener("click", gotoWorkOrder);
+      var autoBtn = $(".btn-xerp-barcode-auto");
+      autoBtn.addEventListener("click", function () {
+        var on = document.body.classList.toggle("barcode-auto");
+        autoBtn.setAttribute("aria-pressed", String(on));
+        autoBtn.classList.toggle("active", on);
+        toast(on ? "바코드(자동) ON — 작지 발급 시 인쇄창을 자동으로 엽니다." : "바코드(자동) OFF");
+      });
+      new MutationObserver(function () {
+        var printBtn = document.getElementById("btnPrintWorkOrder");
+        if (document.body.classList.contains("barcode-auto") && printBtn &&
+            !printBtn.classList.contains("hidden") && !printBtn.dataset.autoOpened) {
+          printBtn.dataset.autoOpened = "1"; printBtn.click();
+          setTimeout(function () { delete printBtn.dataset.autoOpened; }, 3000);
+        }
+      }).observe(document.getElementById("btnPrintWorkOrder"), { attributes: true, attributeFilter: ["class"] });
+
+      /* --- 3/4 상세보기 창: 거래선/특기사항2 열 보강 --- */
+      var itemsBody = document.getElementById("itemsTableBody");
+      function decorateItems() {
+        var company = document.getElementById("editCompanyName").value.trim();
+        var special = document.getElementById("editSpecialNote").value.trim();
+        itemsBody.querySelectorAll("tr").forEach(function (tr) {
+          if (tr.dataset.xerpDecorated || tr.cells.length < 10) return;
+          tr.dataset.xerpDecorated = "1";
+          var tdCompany = document.createElement("td"); tdCompany.className = "cell-company";
+          tdCompany.textContent = company || "-";
+          tr.insertBefore(tdCompany, tr.cells[2]);
+          var tdNote2 = document.createElement("td"); tdNote2.className = "cell-note2";
+          tdNote2.textContent = special || "-";
+          tr.insertBefore(tdNote2, tr.cells[tr.cells.length - 1]);
+        });
+        syncHeaderForm();
+      }
+      if (itemsBody) new MutationObserver(decorateItems).observe(itemsBody, { childList: true });
+
+      /* 상세보기 창 닫기/복귀 */
       document.querySelectorAll(".btn-back-to-list").forEach(function (b) { b.addEventListener("click", closeDetail); });
       var btnNew = document.getElementById("btnNewManual");
       if (btnNew) btnNew.addEventListener("click", function () { setTimeout(openDetail, 350); });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && document.body.classList.contains("detail-open") &&
-            !document.querySelector(".modal-backdrop:not(.hidden)")) closeDetail();
+        if (e.key === "Escape") {
+          closeHistory();
+          if (document.body.classList.contains("detail-open") &&
+              !document.querySelector(".modal-backdrop:not(.hidden)")) closeDetail();
+        }
       });
     })();
   </script>
