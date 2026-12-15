@@ -387,13 +387,13 @@ html, body {
 }
 
 .master-pane {
-  flex: 0 0 36%;
-  min-height: 195px;
+  flex: 1 1 100%;
+  min-height: 0;
 }
 
 .detail-pane {
-  flex: 1 1 64%;
-  min-height: 280px;
+  flex: 1 1 100%;
+  min-height: 0;
 }
 
 .erp-sheet-titlebar {

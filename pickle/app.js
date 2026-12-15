@@ -312,21 +312,24 @@ async function loadOrders(selectOrderId = null) {
 
   if (selectOrderId !== null) {
     await selectOrder(selectOrderId);
-  } else if (state.selectedOrder) {
-    const stillExists = state.orders.find((o) => o.id === state.selectedOrder.id);
-    if (stillExists) {
-      await selectOrder(state.selectedOrder.id);
-    } else if (state.orders.length > 0) {
-      await selectOrder(state.orders[0].id);
-    } else {
-      state.selectedOrder = null;
-      renderDetail();
-    }
-  } else if (state.orders.length > 0) {
-    await selectOrder(state.orders[0].id);
   } else {
-    renderDetail();
+    state.selectedOrder = null;
+    showMasterView();
   }
+}
+
+function showMasterView() {
+  const mp = document.getElementById("masterPane");
+  const dp = document.getElementById("detailPane");
+  if (mp) mp.classList.remove("hidden");
+  if (dp) dp.classList.add("hidden");
+}
+
+function showDetailView() {
+  const mp = document.getElementById("masterPane");
+  const dp = document.getElementById("detailPane");
+  if (mp) mp.classList.add("hidden");
+  if (dp) dp.classList.remove("hidden");
 }
 
 function updateCompanySuggestions() {
@@ -343,7 +346,7 @@ function updateCompanySuggestions() {
 
 function renderOrderTable() {
   const isOrder = state.activeModule === "수주서";
-  const colCount = isOrder ? 11 : 9;
+  const colCount = isOrder ? 12 : 10;
   els.orderTotalCount.textContent = String(state.orders.length);
   els.orderTableBody.innerHTML = "";
 
@@ -376,6 +379,7 @@ function renderOrderTable() {
       <td class="cell-center">${order.item_count}건</td>
       <td class="cell-num">${formatCurrency(order.total_amount)}</td>
       <td class="cell-center"><span class="badge ${statusBadgeClass}">${escapeHtml(order.status)}</span></td>
+      <td class="cell-center"><button type="button" class="btn btn-outline btn-xs btn-open-detail">상세보기</button></td>
     `;
 
     tr.addEventListener("click", () => {
@@ -396,6 +400,7 @@ async function selectOrder(orderId) {
   const res = await apiFetch(`/api/orders/${orderId}`);
   state.selectedOrder = await res.json();
   state.dirty = false;
+  showDetailView();
   renderOrderTable();
   renderDetail();
 }
@@ -776,6 +781,18 @@ function bindEvents() {
     const current = document.documentElement.getAttribute("data-theme");
     applyTheme(current === "dark" ? "light" : "dark");
   });
+
+  const btnBackToList = document.getElementById("btnBackToList");
+  if (btnBackToList) {
+    btnBackToList.addEventListener("click", () => {
+      if (state.dirty && !confirm("저장하지 않은 수정 내역이 있습니다. 목록으로 돌아가시겠습니까?")) {
+        return;
+      }
+      state.dirty = false;
+      state.selectedOrder = null;
+      showMasterView();
+    });
+  }
 
   const btnOpenAiModal = document.getElementById("btnOpenAiModal");
   const btnCloseAiModal = document.getElementById("btnCloseAiModal");
