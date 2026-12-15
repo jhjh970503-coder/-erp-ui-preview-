@@ -331,3 +331,33 @@ body{padding-left:216px;background:#eef1f6}
 .xerp-hf-btns{display:flex;gap:7px;margin-left:auto}
 body.detail-open .detail-pane{left:216px;z-index:70}
 @media (max-width:900px){body{padding-left:0}.xerp-side{display:none}body.detail-open .detail-pane{left:0}.xerp-portal-grid{grid-template-columns:1fr 1fr}}
+
+/* ===== v5: 피클 검수 지시 1~3 반영 ===== */
+/* 2. 상단 중복 알약 탭 정리: #tabOrderStatus/#tabQuoteManage는 유지, UI만 숨기고 MDI 탭으로 통합 */
+.module-tabs{display:none !important}
+.topbar-actions{margin-left:auto}
+
+/* 3. 메인 포털 꽉 차게: 카드 그리드가 화면 높이를 채움 */
+.xerp-portal{display:flex;flex-direction:column;min-height:calc(100vh - 168px);padding:18px;box-sizing:border-box}
+.xerp-portal.hidden{display:none}
+.xerp-portal-grid{flex:1;grid-auto-rows:1fr;align-content:stretch}
+.xerp-card{display:flex;flex-direction:column;min-height:0}
+.xerp-card .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:900px){.xerp-portal{min-height:0}}
+
+/* 1. 행별 버튼 + 작업내역/미발급 팝업 */
+.xerp-pop-backdrop{position:fixed;inset:0;z-index:300;background:rgba(18,28,48,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.xerp-pop-card{background:var(--surface);border-radius:14px;width:100%;max-width:440px;box-shadow:0 18px 50px rgba(10,20,40,.35);overflow:hidden}
+.xerp-pop-head{display:flex;align-items:center;justify-content:space-between;background:#16294d;color:#fff;padding:14px 18px;font-size:15px}
+.xerp-pop-x{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;line-height:1}
+.xerp-pop-dl{display:grid;grid-template-columns:96px 1fr;gap:9px 14px;margin:0;padding:18px;font-size:13.5px}
+.xerp-pop-dl dt{color:var(--muted);font-weight:700}
+.xerp-pop-dl dd{margin:0;color:var(--ink);font-weight:600;word-break:break-all}
+.xerp-pop-note{margin:0 18px 4px;padding:12px 14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;color:#9a3412;font-size:13px;line-height:1.55}
+.xerp-pop-foot{display:flex;justify-content:flex-end;padding:14px 18px 18px}
+.master-grid tbody td:nth-child(6){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.9}
+.xerp-row-btns{display:inline-flex;flex-wrap:wrap}
+.xerp-portal{height:calc(100vh - 168px)}
+.xerp-portal-grid{grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
+.xerp-card{overflow:auto}
+@media (max-width:900px){.xerp-portal{height:auto}.xerp-portal-grid{grid-template-rows:none;height:auto}}

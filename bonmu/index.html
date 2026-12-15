@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v4</title>
-  <link rel="stylesheet" href="./styles.css?v=bonmyu4" />
+  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v5</title>
+  <link rel="stylesheet" href="./styles.css?v=bonmyu5" />
 </head>
 <body>
   <div class="app-shell">
@@ -18,7 +18,7 @@
         </div>
       </div>
 
-      <!-- 상단 업무 탭: [업체별 수주현황] / [견적서관리] -->
+      <!-- v5: 상단 중복 알약 탭은 숨김(좌측 메뉴+MDI 탭으로 통합). app.js 참조 ID #tabOrderStatus/#tabQuoteManage는 그대로 유지 -->
       <nav class="module-tabs" role="tablist" aria-label="업무 구분 탭">
         <button id="tabOrderStatus" class="module-tab active" data-module="수주서" type="button" role="tab" aria-selected="true">
           📦 업체별 수주현황
@@ -170,17 +170,21 @@
         </div>
 
         <section class="portal-pane hidden" aria-label="메인 포털 대시보드">
-          <div class="portal-grid">
-            <article class="portal-card portal-card--me"><h3>내정보</h3><p class="portal-big">이진표</p><p>2공장 · 업체별 수주 담당</p></article>
-            <article class="portal-card"><h3>KPI</h3><p class="portal-big"><span class="portal-order-count">0</span>건</p><p>현재 모듈 전표 수 (목록과 연동)</p></article>
-            <article class="portal-card"><h3>결재</h3><p class="portal-big">미확정 검수</p><p>확정은 담당자 확인 후에만</p></article>
-            <article class="portal-card"><h3>식단</h3><p>오늘 식단 표시 영역</p></article>
-            <article class="portal-card"><h3>커뮤니티</h3><p>공지·게시판 표시 영역</p></article>
-            <article class="portal-card"><h3>메일박스</h3><p>받은 메일 표시 영역</p></article>
-            <article class="portal-card"><h3>캘린더</h3><p>월간 일정 표시 영역</p></article>
-            <article class="portal-card"><h3>일정</h3><p>오늘 일정 표시 영역</p></article>
+          <div class="portal-head">
+            <div><h2>메인포털</h2><p>동진금속 X-ERP · 오늘 업무 현황</p></div>
+            <span class="portal-head-hint">업무는 좌측 메뉴 또는 MDI 탭에서 여세요</span>
           </div>
-          <p class="portal-note">메인포털은 실제 X-ERP 구성(내정보/식단/결재/커뮤니티/KPI/메일박스/캘린더/일정)을 본뜬 프로토타입입니다. 업무는 좌측 메뉴 또는 상단 MDI 탭에서 여세요.</p>
+          <div class="portal-grid">
+            <article class="portal-card portal-card--me"><h3>내정보</h3><p class="portal-big">이진표</p><p>2공장 · 업체별 수주 담당</p><ul class="portal-list"><li>담당 업무 — 업체별 수주 입력·검수</li><li>확정 — 담당자 확인 후에만</li></ul></article>
+            <article class="portal-card"><h3>KPI</h3><p class="portal-big"><span class="portal-order-count">0</span>건</p><p>현재 모듈 전표 수 (목록과 연동)</p><ul class="portal-list"><li>업체별수주현황 목록과 실시간 연동</li></ul></article>
+            <article class="portal-card"><h3>결재</h3><p class="portal-big">미확정 검수</p><p>확정은 담당자 확인 후에만</p><ul class="portal-list"><li>미확정 전표 검수 대기</li><li>자동 확정하지 않음</li></ul></article>
+            <article class="portal-card"><h3>식단</h3><p class="portal-big">오늘의 식단</p><ul class="portal-list"><li>중식 — 식단 표시 영역</li><li>석식 — 식단 표시 영역</li></ul></article>
+            <article class="portal-card"><h3>커뮤니티</h3><p class="portal-big">공지·게시판</p><ul class="portal-list"><li>공지사항 표시 영역</li><li>게시판 최신 글 표시 영역</li></ul></article>
+            <article class="portal-card"><h3>메일박스</h3><p class="portal-big">받은 메일</p><ul class="portal-list"><li>읽지 않은 메일 표시 영역</li><li>메일함 바로가기 영역</li></ul></article>
+            <article class="portal-card"><h3>캘린더</h3><p class="portal-big">월간 캘린더</p><ul class="portal-list"><li>월간 일정 표시 영역</li></ul></article>
+            <article class="portal-card"><h3>일정</h3><p class="portal-big">오늘 일정</p><ul class="portal-list"><li>오늘 일정 표시 영역</li><li>납기·요청일 확인 영역</li></ul></article>
+          </div>
+          <p class="portal-note">메인포털은 실제 X-ERP 구성(내정보/식단/결재/커뮤니티/KPI/메일박스/캘린더/일정)을 본뜬 프로토타입입니다.</p>
         </section>
 
     <!-- v4: 기본=업체별수주현황 목록, [상세보기] 시 상세보기 창(대형 모달) 오픈 -->
@@ -551,7 +555,7 @@
   <script src="../mock-api.js"></script>
   <script src="./app.js?v=bonmyu1"></script>
   <script>
-    // 본뮤 v4: 실제 X-ERP 4장 구조 (app.js·기존 id 108개 무변경, 신규 id 없음)
+    // 본뮤 v5: 피클 검수 보완 — 행별 작지/상세 연결 강화, 상단 중복 탭 숨김, 포털 전면 (app.js·기존 id 108개 무변경, 신규 id 없음)
     (function () {
       function $(sel) { return document.querySelector(sel); }
       function toast(msg) {
@@ -564,6 +568,7 @@
 
       /* --- 1/4 포털 셸: MDI 탭 / 좌측 메뉴 --- */
       function showPortal(on) {
+        document.body.classList.toggle("portal-open", on);
         $(".portal-pane").classList.toggle("hidden", !on);
         $(".erp-workspace").classList.toggle("hidden", on);
         document.querySelectorAll(".mdi-tab").forEach(function (b) {
@@ -608,25 +613,55 @@
 
       /* --- 2/4 업체별수주현황: 행별 [작지번호][상세보기][작업내역] --- */
       var tbody = document.getElementById("orderTableBody");
+      function openWorkOrderSheet(tr) {
+        /* 작지번호 클릭 → 해당 전표 선택 완료를 기다렸다가 A4 바코드 작지전표 즉시 오픈.
+           이전 전표의 인쇄 버튼을 잘못 누르지 않도록 전표번호 일치를 확인한다. */
+        var orderNo = (tr.cells[0].textContent || "").replace(/AI\s*$/, "").trim();
+        var woNo = tr.cells.length >= 11 ? (tr.cells[5].textContent || "").trim() : "";
+        if (!woNo || woNo === "-") {
+          toast("작지번호 미발급 전표입니다. 확정 후 [작업지시서 생성]으로 발급하세요. (자동 확정하지 않음)");
+          return;
+        }
+        tr.click();
+        var tries = 0;
+        (function waitReady() {
+          var printBtn = document.getElementById("btnPrintWorkOrder");
+          var detailNo = document.getElementById("detailOrderNo").textContent.trim();
+          if (printBtn && !printBtn.classList.contains("hidden") && detailNo === orderNo) {
+            closeDetail(); printBtn.click(); return;
+          }
+          if (++tries > 30) { toast("작지전표를 여는 중입니다. 잠시 후 [작지번호]를 다시 눌러 주세요."); return; }
+          setTimeout(waitReady, 100);
+        })();
+      }
       function decorateRows() {
         tbody.querySelectorAll("tr").forEach(function (tr) {
           if (tr.dataset.xerpDecorated || tr.cells.length < 5) return;
           tr.dataset.xerpDecorated = "1";
+          /* 작지번호 셀 자체를 클릭 버튼으로 (발급된 경우) */
+          if (tr.cells.length >= 11) {
+            var woCell = tr.cells[5], woNo = (woCell.textContent || "").trim();
+            if (woNo && woNo !== "-") {
+              woCell.textContent = "";
+              var woBtn = document.createElement("button");
+              woBtn.type = "button"; woBtn.className = "btn-wo-link"; woBtn.textContent = woNo;
+              woBtn.title = "클릭하면 A4 바코드 작업지시서전표가 열립니다";
+              woBtn.addEventListener("click", function (e) { e.stopPropagation(); openWorkOrderSheet(tr); });
+              woCell.appendChild(woBtn);
+            }
+          }
           var td = document.createElement("td"); td.className = "row-actions";
           [["작지번호", "wo"], ["상세보기", "detail"], ["작업내역", "history"]].forEach(function (pair) {
             var btn = document.createElement("button");
-            btn.type = "button"; btn.className = "btn btn-xs btn-row-action"; btn.textContent = pair[0];
+            btn.type = "button"; btn.className = "btn btn-xs btn-row-action btn-row-action--" + pair[1];
+            btn.textContent = pair[0];
+            btn.title = pair[1] === "wo" ? "A4 바코드 작업지시서전표 열기"
+                      : pair[1] === "detail" ? "상세보기 팝업 열기" : "작업내역 팝업 열기";
             btn.addEventListener("click", function (e) {
               e.stopPropagation();
               if (pair[1] === "detail") { tr.click(); openDetail(); }
-              else if (pair[1] === "wo") {
-                tr.click(); openDetail();
-                setTimeout(function () {
-                  var printBtn = document.getElementById("btnPrintWorkOrder");
-                  if (printBtn && !printBtn.classList.contains("hidden")) printBtn.click();
-                  else toast("작지번호 미발급 전표입니다. 확정 후 [작업지시서 생성]으로 발급하세요. (자동 확정하지 않음)");
-                }, 450);
-              } else { showHistory(tr); }
+              else if (pair[1] === "wo") { openWorkOrderSheet(tr); }
+              else { showHistory(tr); }
             });
             td.appendChild(btn);
           });

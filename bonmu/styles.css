@@ -421,3 +421,41 @@ body.detail-open .detail-content{overflow:auto}
   .xerp-side,.mdi-tabs,.portal-pane,.master-header-form,.history-panel,.row-actions{display:none!important}
   body.detail-open .detail-pane{position:static;box-shadow:none}
 }
+
+/* =========================================================
+   본뮤 v5 (피클 검수 보완)
+   1) 행별 [작지번호] 셀·버튼 → A4 바코드 작지전표, [상세보기] → 상세 팝업
+   2) 상단 중복 알약 탭 숨김 — ID #tabOrderStatus/#tabQuoteManage는 유지
+      (좌측 메뉴·MDI 탭이 프로그램적으로 클릭하므로 기능 무변경)
+   3) 메인 포털 화면 가득 채우기
+   ========================================================= */
+.module-tabs{display:none!important}
+.topbar-actions{margin-left:auto}
+
+.btn-wo-link{border:0;background:none;padding:2px 4px;cursor:pointer;
+  font:inherit;font-weight:900;color:var(--accent-text);text-decoration:underline;
+  text-underline-offset:3px;border-radius:5px}
+.btn-wo-link:hover{background:var(--accent-soft,#e8eefc);color:var(--accent)}
+.btn-row-action--wo{border-color:var(--copper);color:var(--copper-text)}
+.btn-row-action--wo:hover{background:var(--copper);border-color:var(--copper);color:#fff8ef}
+.btn-row-action--detail{font-weight:900}
+
+body.portal-open .erp-workspace{display:none!important}
+.portal-pane{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;
+  padding:20px 22px;overflow:auto}
+.portal-pane.hidden{display:none!important}
+.portal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.portal-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.5px;color:var(--text-primary)}
+.portal-head p{margin:3px 0 0;color:var(--text-secondary);font-weight:600}
+.portal-head-hint{font-size:12px;font-weight:800;color:var(--copper-text);
+  border:1px solid var(--copper-soft);border-radius:999px;padding:5px 12px;background:var(--bg-surface)}
+.portal-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(180px,1fr));gap:14px}
+.portal-card{display:flex;flex-direction:column;min-height:180px;padding:20px}
+.portal-card .portal-big{font-size:26px;margin:6px 0 4px}
+.portal-list{margin:auto 0 0;padding:12px 0 0;list-style:none;border-top:1px dashed var(--border);
+  display:flex;flex-direction:column;gap:7px;color:var(--text-secondary);font-size:13px;font-weight:600}
+.portal-list li::before{content:"· ";color:var(--copper);font-weight:900}
+.portal-note{margin:0}
+@media (max-width:1100px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}}
+@media (max-width:760px){.portal-grid{grid-template-columns:1fr}.portal-pane{padding:14px}}

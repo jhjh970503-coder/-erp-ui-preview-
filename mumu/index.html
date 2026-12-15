@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>동진금속 X-ERP | 업체별 수주현황 · 견적서관리</title>
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <div class="app-shell">
@@ -149,11 +149,12 @@
         <button type="button" class="xerp-menu">거래선관리</button>
         <button type="button" class="xerp-menu">품목·공정관리</button>
       </nav>
-      <div class="xerp-side-foot">X-ERP Prototype<br>뮤뮤 v4 시안</div>
+      <div class="xerp-side-foot">X-ERP Prototype<br>뮤뮤 v5 시안</div>
     </aside>
     <div class="xerp-mdi" role="tablist" aria-label="열린 화면">
       <button type="button" class="xerp-mdi-tab" data-view="portal">메인 포털</button>
       <button type="button" class="xerp-mdi-tab active" data-view="list">업체별수주현황 <span>×</span></button>
+      <button type="button" class="xerp-mdi-tab" data-view="quote">견적서관리 <span>×</span></button>
       <button type="button" class="xerp-mdi-tab" data-view="detail">상세보기 <span>×</span></button>
       <button type="button" class="xerp-mdi-tab" data-view="work">작업지시서전표 <span>×</span></button>
     </div>
@@ -543,7 +544,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="../mock-api.js"></script>
-  <script src="./app.js?v=9"></script>
+  <script src="./app.js?v=10"></script>
 <script>
 (function(){
   var bar=document.querySelector('.erp-sheet-titlebar--detail');
@@ -566,16 +567,100 @@
 <script>
 (function(){
   function toast(msg){var c=document.getElementById('toastContainer');if(!c)return;var t=document.createElement('div');t.className='toast';t.textContent=msg;c.appendChild(t);setTimeout(function(){t.remove()},3200);}
+
+  // 공용 팝업 (id 추가 없음, 클래스만)
+  var pop=null;
+  function closePop(){if(pop){pop.remove();pop=null;}}
+  function openPop(title,rows,note){
+    closePop();
+    pop=document.createElement('div');pop.className='xerp-pop-backdrop';
+    var card=document.createElement('div');card.className='xerp-pop-card';
+    var head=document.createElement('div');head.className='xerp-pop-head';
+    var h=document.createElement('strong');h.textContent=title;head.appendChild(h);
+    var x=document.createElement('button');x.type='button';x.className='xerp-pop-x';x.textContent='✕';
+    x.addEventListener('click',closePop);head.appendChild(x);card.appendChild(head);
+    var dl=document.createElement('dl');dl.className='xerp-pop-dl';
+    rows.forEach(function(r){var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1]||'-';dl.appendChild(dt);dl.appendChild(dd);});
+    card.appendChild(dl);
+    if(note){var p=document.createElement('p');p.className='xerp-pop-note';p.textContent=note;card.appendChild(p);}
+    var foot=document.createElement('div');foot.className='xerp-pop-foot';
+    var ok=document.createElement('button');ok.type='button';ok.className='btn btn-primary btn-sm';ok.textContent='확인';
+    ok.addEventListener('click',closePop);foot.appendChild(ok);card.appendChild(foot);
+    pop.appendChild(card);
+    pop.addEventListener('click',function(e){if(e.target===pop)closePop();});
+    document.body.appendChild(pop);
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+
+  function cellText(tr,i){
+    var td=tr.children[i];if(!td)return '';
+    var clone=td.cloneNode(true);
+    clone.querySelectorAll('.xerp-row-btns').forEach(function(n){n.remove();});
+    return clone.textContent.trim();
+  }
+  function rowInfo(tr){
+    return {no:cellText(tr,0).replace(/\s*AI\s*$/,''),company:cellText(tr,2),work:cellText(tr,5),
+            status:cellText(tr,tr.children.length-1)};
+  }
+  function isIssued(work){return work && work!=='-' && work!=='미발급';}
+
+  // 작지 미발급: 자동 확정하지 않고 안내만
+  function workNotIssued(info){
+    openPop('작업지시서전표 — 작지 미발급',
+      [['전표번호',info.no],['거래선',info.company],['상태',info.status],['작지번호','미발급']],
+      '아직 작지번호가 발급되지 않은 전표입니다. 자동으로 확정하지 않습니다. [상세보기]에서 검수 후 [확정] → [작업지시서 생성] 순서로 발급해 주세요.');
+  }
+  // 작지 발급됨: 행 선택 후 A4 바코드 전표 바로 열기
+  function openWorkSheet(tr,info){
+    tr.click();
+    var tries=0;
+    var timer=setInterval(function(){
+      tries++;
+      var btn=document.getElementById('btnPrintWorkOrder');
+      var title=document.getElementById('detailOrderNo');
+      var ready=btn && !btn.classList.contains('hidden') && title && title.textContent.trim()===info.no;
+      if(ready){
+        clearInterval(timer);
+        btn.click(); // app.js가 A4 바코드 작업지시서전표 모달 오픈
+        document.body.classList.remove('detail-open'); // 닫으면 목록으로 복귀
+      }else if(tries>40){
+        clearInterval(timer);
+        document.body.classList.remove('detail-open');
+        workNotIssued(info);
+      }
+    },50);
+  }
+  function openHistory(info){
+    openPop('작업내역',
+      [['전표번호',info.no],['거래선',info.company],['상태',info.status],
+       ['작지번호',isIssued(info.work)?info.work:'미발급']],
+      isIssued(info.work)
+        ? '작지번호가 발급된 전표입니다. [작지번호] 버튼을 누르면 A4 바코드 작업지시서전표가 바로 열립니다.'
+        : '아직 작지번호가 발급되지 않았습니다. 상세보기에서 검수·확정 후 작업지시서를 생성하면 작업내역이 쌓입니다.');
+  }
+
   function setView(v){
-    document.querySelectorAll('.xerp-mdi-tab,.xerp-menu').forEach(function(b){if(b.dataset.view)b.classList.toggle('active',b.dataset.view===v||(v==='quote'&&b.dataset.view==='list'));});
+    document.querySelectorAll('.xerp-mdi-tab,.xerp-menu').forEach(function(b){
+      if(b.dataset.view)b.classList.toggle('active',b.dataset.view===v);
+    });
     var portal=document.querySelector('.xerp-portal'), ws=document.querySelector('.erp-workspace');
     if(v==='portal'){portal.classList.remove('hidden');ws.classList.add('hidden');document.body.classList.remove('detail-open');}
     else{portal.classList.add('hidden');ws.classList.remove('hidden');}
-    if(v==='quote'){var q=document.getElementById('tabQuoteManage');if(q)q.click();}
+    if(v==='quote'){var q=document.getElementById('tabQuoteManage');if(q&&!q.classList.contains('active'))q.click();document.body.classList.remove('detail-open');}
     if(v==='list'){var o=document.getElementById('tabOrderStatus');if(o&&!o.classList.contains('active'))o.click();document.body.classList.remove('detail-open');}
     if(v==='detail'){document.body.classList.add('detail-open');}
-    if(v==='work'){var p=document.getElementById('btnPrintWorkOrder');if(p&&!p.classList.contains('hidden'))p.click();else toast('확정 후 작지번호가 발급되면 작업지시서전표(A4·바코드)가 열립니다.');}
-    if(v==='history'){toast('작업내역은 목록 행의 [작업내역] 버튼으로 확인합니다.');}
+    if(v==='work'){
+      var p=document.getElementById('btnPrintWorkOrder');
+      if(p&&!p.classList.contains('hidden')){p.click();document.body.classList.remove('detail-open');}
+      else{
+        var t=document.getElementById('detailOrderNo');
+        workNotIssued({no:t?t.textContent.trim():'',company:'',status:'',work:''});
+      }
+    }
+    if(v==='history'){
+      var t2=document.getElementById('detailOrderNo');
+      openHistory({no:t2?t2.textContent.trim():'',company:'',status:'',work:''});
+    }
   }
   document.addEventListener('click',function(e){
     var nav=e.target.closest('[data-view]'); if(nav){setView(nav.dataset.view);return;}
@@ -589,17 +674,25 @@
     if(a==='work-create'){var w=document.getElementById('btnWorkOrderCreate');if(w)w.click();}
     if(a==='barcode'){setView('work');}
   });
+
   // 행별 [작지번호][상세보기][작업내역] 버튼 주입 (id 추가 없음)
   var tbody=document.getElementById('orderTableBody');
   function decorate(){
     if(!tbody)return;
     tbody.querySelectorAll('tr').forEach(function(tr){
-      if(tr.querySelector('.xerp-row-btns')||tr.children.length<3)return;
-      var td=tr.children[5]||tr.lastElementChild; // 작지번호 칸
+      if(tr.querySelector('.xerp-row-btns')||tr.children.length<6)return;
+      var td=tr.children[5]; // 작지번호 칸 (수주 모듈)
+      if(!td)return;
       var wrap=document.createElement('span');wrap.className='xerp-row-btns';
       [['작지번호','work'],['상세보기','detail'],['작업내역','history']].forEach(function(pair){
         var b=document.createElement('button');b.type='button';b.className='xerp-row-btn';b.textContent=pair[0];
-        b.addEventListener('click',function(ev){ev.stopPropagation();tr.click();setTimeout(function(){setView(pair[1]);},60);});
+        b.addEventListener('click',function(ev){
+          ev.stopPropagation();
+          var info=rowInfo(tr);
+          if(pair[1]==='detail'){tr.click();document.body.classList.add('detail-open');}
+          else if(pair[1]==='work'){if(isIssued(info.work))openWorkSheet(tr,info);else workNotIssued(info);}
+          else{openHistory(info);}
+        });
         wrap.appendChild(b);
       });
       td.appendChild(wrap);
