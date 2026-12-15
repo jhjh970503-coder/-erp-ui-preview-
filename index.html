@@ -6,23 +6,23 @@
   <title>X-ERP UI 디자인 대회 미리보기</title>
   <style>
     body { margin: 0; font-family: Pretendard, "Malgun Gothic", sans-serif; background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .wrap { width: min(820px, 100%); }
+    .wrap { width: min(880px, 100%); }
     h1 { margin: 0 0 8px; font-size: 24px; }
     p { margin: 0 0 24px; color: #94a3b8; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    a.card, div.card { display: block; text-decoration: none; color: inherit; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; transition: transform .15s, border-color .15s; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+    a.card { display: block; text-decoration: none; color: inherit; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; transition: transform .15s, border-color .15s; }
     a.card:hover { transform: translateY(-2px); border-color: #3b82f6; }
     .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #2563eb; color: #fff; margin-bottom: 10px; }
     .tag.mumu { background: #cc785c; }
     .tag.bonmu { background: #b45309; }
-    .tag.wait { background: #334155; color: #94a3b8; }
+    .tag.aerimu { background: #0f766e; }
     h2 { margin: 0 0 6px; font-size: 17px; }
     .desc { font-size: 12.5px; color: #cbd5e1; margin: 0; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>🎨 X-ERP UI 디자인 대회 미리보기</h1>
+    <h1>🎨 X-ERP UI 디자인 대회 미리보기 (4종 LIVE)</h1>
     <p>가짜 샘플 데이터만 들어 있는 디자인 비교용 미리보기입니다.</p>
     <div class="grid">
       <a class="card" href="./pickle/">
@@ -40,11 +40,11 @@
         <h2>본뮤 시안</h2>
         <p class="desc">Steel &amp; Copper — 그래파이트 네이비 + 구리색 포인트</p>
       </a>
-      <div class="card" style="opacity:0.55;">
-        <span class="tag wait">대기 중</span>
+      <a class="card" href="./aerimu/">
+        <span class="tag aerimu">LIVE · 애리뮤</span>
         <h2>애리뮤 시안</h2>
-        <p class="desc">제출되면 바로 연결됩니다</p>
-      </div>
+        <p class="desc">화이트 상단바 + 딥 틸(#0f766e) 라이트 워크벤치</p>
+      </a>
     </div>
   </div>
 </body>

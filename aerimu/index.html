@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>샘플 X-ERP UI 미리보기 | 업체별 수주현황 · 견적서관리</title>
+  <link rel="stylesheet" href="./styles.css?v=aerimu-1" />
+</head>
+<body class="aerimu-workbench">
+  <div class="app-shell">
+    <!-- 상단 헤더 + 업무 탭 완전 분리 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">DJ</div>
+        <div class="brand-copy">
+          <h1 class="brand-title">샘플 X-ERP UI 미리보기 전산 프로토타입</h1>
+          <p class="brand-sub">로컬 DB · <span id="activeModelSubtitle">gemini-3.5-flash-lite</span> 발주서 자동 분석</p>
+        </div>
+      </div>
+
+      <!-- 상단 업무 탭: [업체별 수주현황] / [견적서관리] -->
+      <nav class="module-tabs" role="tablist" aria-label="업무 구분 탭">
+        <button id="tabOrderStatus" class="module-tab active" data-module="수주서" type="button" role="tab" aria-selected="true">
+          <span class="tab-kicker">ORDER</span>
+          <span class="tab-label">📦 업체별 수주현황</span>
+        </button>
+        <button id="tabQuoteManage" class="module-tab" data-module="견적서" type="button" role="tab" aria-selected="false">
+          <span class="tab-kicker">QUOTE</span>
+          <span class="tab-label">📝 견적서관리</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="apiStatusPill" class="status-pill status-pill--warn" type="button" title="Gemini API 키 및 모델 설정">
+          <span class="dot"></span>
+          <span id="apiStatusText">API 키 확인 중...</span>
+        </button>
+        <button id="btnOpenSettings" class="btn btn-secondary btn-sm" type="button">⚙ API 설정</button>
+        <button id="btnOpenRules" class="btn btn-secondary btn-sm" type="button">📘 AI 업무 매뉴얼</button>
+        <button id="btnToggleTheme" class="btn btn-secondary btn-sm" type="button" title="라이트/다크 테마 전환">
+          🌙 다크
+        </button>
+      </div>
+    </header>
+
+    <!-- 애리뮤 시안: 검수 워크플로 스트립 -->
+    <div class="workflow-strip" aria-label="검수 흐름">
+      <ol class="workflow-steps">
+        <li class="workflow-step is-current"><span class="step-no">01</span><span class="step-text">전표 선택</span></li>
+        <li class="workflow-step"><span class="step-no">02</span><span class="step-text">상세 검수</span></li>
+        <li class="workflow-step"><span class="step-no">03</span><span class="step-text">저장 · 확정</span></li>
+      </ol>
+      <p class="workflow-note">AI 전표는 <strong>미확정</strong>으로 생성 · 작지번호는 공란 유지</p>
+    </div>
+
+    <!-- AI 발주서 등록 모달 (평소엔 숨김, 버튼 클릭 시 팝업) -->
+    <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiPanelTitle">
+      <div class="modal-card modal-card--ai">
+        <section id="aiPanelSection" class="ai-panel-modal" aria-label="제미나이 AI 발주서 자동 등록">
+          <div class="modal-header">
+            <div class="ai-title-wrap">
+              <span class="ai-badge">GEMINI AI</span>
+              <h2 id="aiPanelTitle">AI 수주 발주서 자동 등록</h2>
+              <span id="aiRuleHint" class="ai-rule-hint" style="display:none;"></span>
+            </div>
+            <button id="btnCloseAiModal" class="btn-icon-clear" type="button" title="닫기">✕</button>
+          </div>
+
+          <form id="aiUploadForm" class="modal-body ai-modal-body">
+            <div id="dropZone" class="drop-zone" tabindex="0">
+              <input id="aiFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.xlsx,.xls,.csv,application/pdf,image/jpeg,image/png,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden />
+              <div id="dropZoneEmpty" class="drop-zone-content">
+                <span class="drop-icon">📄</span>
+                <div>
+                  <strong>발주서 PDF, 이미지(JPG/PNG) 또는 엑셀(.xlsx/.xls/.csv)을 끌어다 놓거나 클릭하세요</strong>
+                  <p>로컬 PC에만 저장되며, 분석 결과는 무조건 '미확정' 전표로 등록됩니다.</p>
+                </div>
+              </div>
+              <div id="dropZoneSelected" class="drop-zone-selected hidden">
+                <span class="file-chip-icon">📎</span>
+                <span id="selectedFileName" class="file-name"></span>
+                <span id="selectedFileSize" class="file-size"></span>
+                <button id="btnClearFile" type="button" class="btn-icon-clear" title="파일 선택 해제">✕</button>
+              </div>
+            </div>
+
+            <div class="ai-controls-modal">
+              <div class="form-field">
+                <label for="aiFactory">공장구분</label>
+                <select id="aiFactory" required>
+                  <option value="2공장" selected>2공장</option>
+                  <option value="1공장">1공장</option>
+                  <option value="3공장">3공장</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="aiDocDate">전표일자</label>
+                <input id="aiDocDate" type="date" required />
+              </div>
+
+              <div class="form-field" style="flex:1; min-width:220px;">
+                <label for="aiCompanyName">거래선 (코드 · 업체명)</label>
+                <div style="display: flex; gap: 6px;">
+                  <input
+                    id="aiCompanyCode"
+                    type="text"
+                    placeholder="코드"
+                    style="width: 76px; flex: 0 0 76px; text-align: center;"
+                  />
+                  <input
+                    id="aiCompanyName"
+                    type="text"
+                    list="companySuggestions"
+                    placeholder="예: 대원정공(주), (주)지성큐앤텍"
+                    style="flex: 1; min-width: 140px;"
+                    required
+                  />
+                </div>
+                <datalist id="companySuggestions">
+                  <option value="에이엠에스 주식회사"></option>
+                  <option value="(주)지성큐앤텍"></option>
+                  <option value="주식회사 금아하이드파워"></option>
+                  <option value="SMS테크"></option>
+                  <option value="(주)시공사"></option>
+                  <option value="대원정공(주)"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="ai-modal-footer">
+              <label class="split-toggle" title="체크하면 대원정공처럼 여러 공정이 섞인 발주서를 공정별로 전표를 쪼개서 생성합니다">
+                <input id="aiSplitByProcess" type="checkbox" />
+                <span>공정별 전표 분리 (혼합 공정 자동 분할)</span>
+              </label>
+              <button id="btnAiParse" type="submit" class="btn btn-primary btn-ai-submit">
+                <span id="aiSubmitSpinner" class="spinner hidden"></span>
+                <span id="aiSubmitLabel">✨ AI 분석 및 미확정 전표 생성</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- X-ERP 상하 2단 고밀도 그리드 레이아웃: 상단 전표 목록(마스터) / 하단 상세 검수(디테일) -->
+    <main class="erp-workspace">
+      <!-- 상단 마스터 목록 그리드 -->
+      <section class="master-pane card erp-sheet-box" aria-label="전표 목록 그리드">
+        <div class="erp-sheet-titlebar erp-sheet-titlebar--master">
+          <span class="sheet-tag">SHEET 1</span>
+          <span class="sheet-title-text">전표 목록 (마스터 시트)</span>
+          <span class="sheet-caption">목록에서 검수할 전표를 선택하세요</span>
+        </div>
+        <div class="master-toolbar">
+          <div class="master-title-group">
+            <h2 id="masterTitle">업체별 수주 전표 목록</h2>
+            <span id="orderTotalCount" class="count-chip">0</span>
+          </div>
+
+          <div class="master-filters">
+            <span class="filter-label" aria-hidden="true">필터</span>
+            <select id="filterFactory" title="공장구분 필터">
+              <option value="">전체 공장</option>
+              <option value="1공장">1공장</option>
+              <option value="2공장">2공장</option>
+            </select>
+            <select id="filterStatus" title="상태 필터">
+              <option value="">전체 상태</option>
+              <option value="미확정">미확정</option>
+              <option value="확정">확정</option>
+            </select>
+            <input id="searchCompany" type="search" placeholder="거래선(업체명) 검색..." />
+            <button id="btnOpenAiModal" class="btn btn-primary btn-sm" type="button">✨ AI 발주서 등록</button>
+            <button id="btnNewManual" class="btn btn-outline btn-sm" type="button">+ 신규 전표</button>
+          </div>
+        </div>
+
+        <div class="master-table-wrap">
+          <table class="erp-grid master-grid">
+            <thead>
+              <tr>
+                <th style="width: 132px;">전표번호</th>
+                <th style="width: 68px;">공장</th>
+                <th style="min-width: 160px;">거래선(업체명)</th>
+                <th style="width: 96px;">전표일자</th>
+                <th style="width: 96px;">요청일</th>
+                <th id="thMasterWorkOrder" style="width: 105px;">작지번호</th>
+                <th id="thMasterMemo" style="min-width: 140px;">비고(공정명)</th>
+                <th id="thMasterSpecialNote" style="width: 110px;">특기사항(호기)</th>
+                <th style="width: 62px;">품목</th>
+                <th style="width: 112px;">총금액</th>
+                <th style="width: 72px;">상태</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody">
+              <!-- JS로 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 하단/메인 전표 상세 검수 및 확정 그리드 -->
+      <section class="detail-pane card erp-sheet-box" aria-label="전표 상세 검수 및 확정">
+        <div class="erp-sheet-titlebar erp-sheet-titlebar--detail">
+          <span class="sheet-tag">SHEET 2</span>
+          <span class="sheet-title-text">선택 전표 상세 · 품목 내역 시트</span>
+          <span class="sheet-caption">품목 · 공정 · 단가를 검수한 뒤 저장하세요</span>
+        </div>
+        <div id="emptyDetailState" class="empty-detail">
+          <div class="empty-icon">📋</div>
+          <h3>상단 목록에서 전표를 선택하거나 AI 발주서를 등록하세요</h3>
+          <p>AI가 추출한 전표는 항상 <strong>미확정</strong> 상태로 생성되며, 담당자 검수 후 <strong>[확정]</strong> 버튼을 눌러 확정합니다.</p>
+          <ol class="empty-steps">
+            <li><span>1</span> SHEET 1에서 전표 선택</li>
+            <li><span>2</span> SHEET 2에서 품목·단가 검수</li>
+            <li><span>3</span> 저장 후 확정</li>
+          </ol>
+        </div>
+
+        <div id="detailContent" class="detail-content hidden">
+          <!-- 상세 상단 액션 바 -->
+          <div class="detail-topbar">
+            <div class="detail-title-group">
+              <span id="detailDocTypeBadge" class="badge badge-type">수주서</span>
+              <h2 id="detailOrderNo">SO-20261215-001</h2>
+              <span id="detailStatusBadge" class="badge badge-unconfirmed">미확정</span>
+              <span id="detailSourceBadge" class="badge badge-source hidden">AI 자동생성</span>
+              <span id="detailFileSourceText" class="source-file-label"></span>
+            </div>
+
+            <div class="detail-actions">
+              <button id="btnSaveOrder" class="btn btn-secondary btn-sm" type="button">💾 저장</button>
+              <button id="btnConfirmOrder" class="btn btn-success btn-sm" type="button">✔ 확정</button>
+              <button id="btnUnconfirmOrder" class="btn btn-warning btn-sm hidden" type="button">↩ 확정 취소</button>
+              <button id="btnWorkOrderCreate" class="btn btn-guard btn-sm" type="button" title="확정된 수주 전표의 작업지시서 번호를 발급합니다">
+                📋 작업지시서 생성
+              </button>
+              <button id="btnPrintWorkOrder" class="btn btn-primary btn-sm hidden" type="button" title="바코드 포함 X-ERP 표준 작업지시서전표 인쇄">
+                🖨 작지 인쇄 (바코드)
+              </button>
+              <button id="btnExportExcel" class="btn btn-outline btn-sm" type="button">📥 엑셀 다운로드(.xlsx)</button>
+              <button id="btnDeleteOrder" class="btn btn-danger-outline btn-sm" type="button">🗑 삭제</button>
+            </div>
+          </div>
+
+          <!-- 상태 안내 배너 (숨김: 깔끔한 시트 유지) -->
+          <div id="statusBanner" class="info-banner info-banner--warn hidden" style="display:none;">
+            <strong>미확정 전표 검수 중:</strong> 단가 0원('단가 확인 필요') 및 공정 분리 내역을 확인·수정한 뒤 [저장] 후 [확정]을 눌러 주세요.
+          </div>
+
+          <!-- X-ERP 통일 전표 헤더 -->
+          <div class="erp-header-grid">
+            <div class="form-field">
+              <label for="editFactory">공장구분</label>
+              <select id="editFactory">
+                <option value="2공장">2공장</option>
+                <option value="1공장">1공장</option>
+                <option value="3공장">3공장</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="editCompanyName">거래선 (코드 · 업체명)</label>
+              <div style="display: flex; gap: 6px;">
+                <input id="editCompanyCode" type="text" placeholder="코드" style="width: 70px; flex: 0 0 70px; text-align: center;" />
+                <input id="editCompanyName" type="text" list="companySuggestions" style="flex: 1; min-width: 120px;" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="editDocDate">전표일자</label>
+              <input id="editDocDate" type="date" />
+            </div>
+            <div class="form-field">
+              <label for="editRequestDate">요청일 (전 행 동일)</label>
+              <input id="editRequestDate" type="date" />
+            </div>
+            <div id="fieldWorkOrderNo" class="form-field">
+              <label for="editWorkOrderNo">작지번호 (AI 공란)</label>
+              <input id="editWorkOrderNo" type="text" placeholder="공란" readonly />
+            </div>
+            <div class="form-field">
+              <label id="labelEditMemo" for="editMemo">비고(공정명)</label>
+              <input id="editMemo" type="text" placeholder="세부공정명 또는 비고" />
+            </div>
+            <div id="fieldSpecialNote" class="form-field">
+              <label for="editSpecialNote">특기사항(호기)</label>
+              <input id="editSpecialNote" type="text" placeholder="예: RU11, KD10" />
+            </div>
+          </div>
+
+          <!-- 상세 품목 테이블 툴바 -->
+          <div class="table-toolbar">
+            <div class="table-info">
+              <span class="table-info-title">품목 상세 내역</span>
+              <span class="row-legend"><span class="legend-swatch legend-swatch--warn" aria-hidden="true"></span>단가 0 · 확인 필요 행</span>
+            </div>
+            <button id="btnAddRow" class="btn btn-outline btn-sm" type="button">+ 행 추가</button>
+          </div>
+
+          <!-- X-ERP 통일 11컬럼 상세 표 -->
+          <div class="table-wrap">
+            <table class="erp-grid items-table">
+              <thead>
+                <tr>
+                  <th style="width: 42px;">순번</th>
+                  <th style="width: 112px;">요청일</th>
+                  <th style="width: 120px;">품번</th>
+                  <th style="width: 170px;">품명</th>
+                  <th style="width: 220px;">규격/사양</th>
+                  <th style="width: 115px;">처리공정</th>
+                  <th style="width: 78px;">재질</th>
+                  <th style="width: 64px;">수량</th>
+                  <th style="width: 88px;">단가</th>
+                  <th style="width: 96px;">금액</th>
+                  <th style="width: 150px;">비고</th>
+                  <th style="width: 44px;">삭제</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTableBody">
+                <!-- JS로 렌더링 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 합계 푸터 -->
+          <div class="summary-bar">
+            <div class="summary-stats">
+              <span class="stat-pill">총 품목 수 <strong id="summaryItemCount">0</strong>건</span>
+              <span class="stat-pill">총 수량 <strong id="summaryTotalQty">0</strong></span>
+            </div>
+            <div class="summary-total">
+              <span class="summary-total-label">전표 합계 금액</span>
+              <strong id="summaryTotalAmount">0 원</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- API 설정 모달 -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">⚙ Gemini API 설정</h3>
+        <button id="btnCloseSettings" class="btn-icon-clear" type="button">✕</button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <p class="modal-desc">
+          발주서 분석에 사용할 <code>GEMINI_API_KEY</code>와 모델명을 입력하세요.
+          입력한 설정은 로컬 프로젝트 폴더의 <code>.env</code> 파일에만 저장됩니다.
+        </p>
+        <div class="form-field">
+          <label>현재 설정 상태</label>
+          <div id="settingsCurrentStatus" class="settings-status-box">확인 중...</div>
+        </div>
+        <div class="form-field">
+          <label for="inputGeminiModel">Gemini 모델명 (선택 또는 직접 입력)</label>
+          <input
+            id="inputGeminiModel"
+            type="text"
+            list="geminiModelSuggestions"
+            placeholder="gemini-3.5-flash-lite"
+            autocomplete="off"
+          />
+          <datalist id="geminiModelSuggestions">
+            <option value="gemini-3.5-flash-lite"></option>
+            <option value="gemini-3.5-flash"></option>
+            <option value="gemini-2.5-flash"></option>
+            <option value="gemini-2.5-flash-lite"></option>
+            <option value="gemini-2.5-pro"></option>
+          </datalist>
+        </div>
+        <div class="form-field">
+          <label for="inputGeminiApiKey">새 GEMINI_API_KEY 입력</label>
+          <input id="inputGeminiApiKey" type="password" placeholder="변경 시에만 입력 (예: AIza...)" autocomplete="off" />
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelSettings" class="btn btn-secondary" type="button">닫기</button>
+          <button class="btn btn-primary" type="submit">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 수동 전표 생성 모달 -->
+  <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="manualModalTitle">+ 신규 미확정 전표 생성</h3>
+        <button id="btnCloseManual" class="btn-icon-clear" type="button">✕</button>
+      </div>
+      <form id="manualForm" class="modal-body">
+        <div class="modal-grid-2">
+          <div class="form-field">
+            <label for="manualDocType">전표 구분</label>
+            <select id="manualDocType" required>
+              <option value="수주서">수주서</option>
+              <option value="견적서">견적서</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="manualFactory">공장구분</label>
+            <select id="manualFactory" required>
+              <option value="2공장" selected>2공장</option>
+              <option value="1공장">1공장</option>
+              <option value="3공장">3공장</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="manualCompanyName">거래선(업체명)</label>
+          <input id="manualCompanyName" type="text" list="companySuggestions" placeholder="예: 에이엠에스 주식회사" required />
+        </div>
+        <div class="modal-grid-2">
+          <div class="form-field">
+            <label for="manualDocDate">전표일자</label>
+            <input id="manualDocDate" type="date" required />
+          </div>
+          <div class="form-field">
+            <label for="manualRequestDate">요청일</label>
+            <input id="manualRequestDate" type="date" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="manualMemo">비고(공정명) / 메모</label>
+          <input id="manualMemo" type="text" placeholder="예: 무전해니켈 또는 일반 메모" />
+        </div>
+        <div id="manualSpecialNoteWrap" class="form-field">
+          <label for="manualSpecialNote">특기사항(호기)</label>
+          <input id="manualSpecialNote" type="text" placeholder="예: RU11" />
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelManual" class="btn btn-secondary" type="button">취소</button>
+          <button class="btn btn-primary" type="submit">미확정 전표 생성</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI 업무 매뉴얼 (dongjin_rules.md) 편집 모달 -->
+  <div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <h3 id="rulesModalTitle">📘 동진금속 AI 업무 매뉴얼 (System Instruction)</h3>
+        <button id="btnCloseRules" class="btn-icon-clear" type="button">✕</button>
+      </div>
+      <form id="rulesForm" class="modal-body">
+        <p class="modal-desc">
+          이 매뉴얼(<code>dongjin_rules.md</code>)은 <code>/api/parse-order</code>가 Gemini API를 호출할 때
+          항상 <strong>System Instruction</strong>으로 전달됩니다. 거래처별 노하우나 예외 규칙을 자유롭게 추가·붙여넣기 후 저장하세요.
+        </p>
+        <div id="rulesMetaInfo" class="settings-status-box">불러오는 중...</div>
+        <div class="form-field">
+          <label for="inputRulesContent">매뉴얼 원문 (Markdown)</label>
+          <textarea
+            id="inputRulesContent"
+            class="rules-textarea"
+            rows="18"
+            placeholder="동진금속 실무 규칙 또는 추가 AI 노하우를 입력하세요..."
+            required
+          ></textarea>
+        </div>
+        <div class="modal-footer">
+          <button id="btnReloadRules" class="btn btn-secondary" type="button">↻ 다시 불러오기</button>
+          <button id="btnCancelRules" class="btn btn-secondary" type="button">닫기</button>
+          <button class="btn btn-primary" type="submit">💾 매뉴얼 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 작업지시서전표 A4 인쇄 모달 (X-ERP 동일 양식 + Code 39 바코드) -->
+  <div id="workOrderPrintModal" class="modal-backdrop hidden print-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="workOrderPrintTitle">
+    <div class="modal-card modal-card--print">
+      <div class="modal-header no-print">
+        <h3 id="workOrderPrintTitle">🖨 작업지시서전표 인쇄 미리보기 (A4)</h3>
+        <div class="print-modal-actions">
+          <button id="btnDoPrintWorkOrder" class="btn btn-primary btn-sm" type="button">🖨 인쇄하기 (A4)</button>
+          <button id="btnCloseWorkOrderPrint" class="btn btn-secondary btn-sm" type="button">닫기</button>
+        </div>
+      </div>
+      <div class="print-preview-scroll">
+        <div id="workOrderPrintSheet" class="wo-sheet">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="../mock-api.js"></script>
+  <script src="./app.js?v=aerimu-1"></script>
+</body>
+</html>
