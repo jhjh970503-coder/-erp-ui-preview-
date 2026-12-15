@@ -254,8 +254,9 @@
         </div>
       </section>
 
-      <!-- 전표 상세 검수 및 확정 (상세보기 클릭 시 풀화면 전환) -->
-      <section id="detailPane" class="detail-pane card erp-sheet-box hidden" aria-label="전표 상세 검수 및 확정">
+      <!-- 전표 상세 검수 및 확정 (상세보기 클릭 시 목록 위 새 팝업 창으로 오픈) -->
+      <div id="detailPopupBackdrop" class="xerp-popup-backdrop hidden"></div>
+      <section id="detailPane" class="detail-pane card erp-sheet-box xerp-detail-popup hidden" aria-label="전표 상세 검수 및 확정">
         <div class="erp-sheet-titlebar erp-sheet-titlebar--detail">
           <span class="sheet-tag">상세</span>
           <span class="sheet-title-text">선택 전표 상세 · 품목 내역</span>
@@ -270,7 +271,7 @@
           <!-- 상세 상단 액션 바 -->
           <div class="detail-topbar">
             <div class="detail-title-group">
-              <button id="btnBackToList" class="btn btn-outline btn-sm" type="button">← 목록으로</button>
+              <button id="btnBackToList" class="btn btn-outline btn-sm" type="button">✕ 창 닫기</button>
               <span id="detailDocTypeBadge" class="badge badge-type">수주서</span>
               <h2 id="detailOrderNo">SO-20261215-001</h2>
               <span id="detailStatusBadge" class="badge badge-unconfirmed">미확정</span>

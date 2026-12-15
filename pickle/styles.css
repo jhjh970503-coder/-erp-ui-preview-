@@ -1205,3 +1205,23 @@ html, body {
   background: #1d4ed8;
   color: #fff;
 }
+
+/* ==================== 피클 v11: 상세보기 새 팝업(모달) 창 ==================== */
+.detail-pane.xerp-detail-popup {
+  position: fixed;
+  inset: 28px 36px;
+  z-index: 900;
+  background: #ffffff;
+  border: 2px solid #1b3668;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+  overflow-y: auto;
+  max-height: calc(100vh - 56px);
+}
+.xerp-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  z-index: 890;
+}
+.xerp-popup-backdrop.hidden { display: none; }

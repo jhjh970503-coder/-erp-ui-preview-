@@ -321,14 +321,18 @@ async function loadOrders(selectOrderId = null) {
 function showMasterView() {
   const mp = document.getElementById("masterPane");
   const dp = document.getElementById("detailPane");
+  const bd = document.getElementById("detailPopupBackdrop");
   if (mp) mp.classList.remove("hidden");
   if (dp) dp.classList.add("hidden");
+  if (bd) bd.classList.add("hidden");
 }
 
 function showDetailView() {
   const mp = document.getElementById("masterPane");
   const dp = document.getElementById("detailPane");
-  if (mp) mp.classList.add("hidden");
+  const bd = document.getElementById("detailPopupBackdrop");
+  if (mp) mp.classList.remove("hidden");
+  if (bd) bd.classList.remove("hidden");
   if (dp) dp.classList.remove("hidden");
 }
 
