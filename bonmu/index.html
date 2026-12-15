@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v6</title>
+  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v7</title>
   <link rel="stylesheet" href="./styles.css?v=bonmyu6" />
 </head>
 <body>
@@ -291,27 +291,27 @@
             </span>
           </div>
 
-          <!-- 실제 X-ERP 업체별수주현황 필터: 강철파랑 패널 2줄 -->
+          <!-- 실제 X-ERP 업체별수주현황 필터: 폴리싱 필터 패널 -->
           <div class="master-filters filter-panel">
             <div class="filter-row filter-row--1">
               <label class="filter-label">접수일</label>
-              <input class="filter-date-from" type="date" title="접수일 시작" /><span class="filter-cal">📅</span>
+              <input class="filter-date-from" type="date" title="접수일 시작" />
               <span class="filter-tilde">~</span>
-              <input class="filter-date-to" type="date" title="접수일 종료" /><span class="filter-cal">📅</span>
+              <input class="filter-date-to" type="date" title="접수일 종료" />
               <span class="order-only">
                 <label class="filter-label">요청일</label>
-                <input class="filter-req-from" type="date" title="요청일 시작" /><span class="filter-cal">📅</span>
+                <input class="filter-req-from" type="date" title="요청일 시작" />
                 <span class="filter-tilde">~</span>
-                <input class="filter-req-to" type="date" title="요청일 종료" /><span class="filter-cal">📅</span>
+                <input class="filter-req-to" type="date" title="요청일 종료" />
                 <label class="filter-label">구분</label>
-                <select class="filter-gubun" title="구분"><option value="">전체</option><option>정규</option><option>비정규</option></select><span class="code-tag">[YD]</span>
+                <select class="filter-gubun" title="구분"><option value="">전체</option><option>정규</option><option>비정규</option></select>
               </span>
               <label class="filter-label">공장</label>
               <select id="filterFactory" title="공장구분 필터">
                 <option value="">전체 공장</option>
                 <option value="1공장">1공장</option>
                 <option value="2공장">2공장</option>
-              </select><span class="code-tag">[SS]</span>
+              </select>
               <span class="order-only">
                 <label class="filter-label">담당자</label>
                 <input class="filter-manager" type="text" value="이진표" title="담당자" />
@@ -322,7 +322,7 @@
                   <option value="">전체 상태</option>
                   <option value="미확정">미확정</option>
                   <option value="확정">확정</option>
-                </select><span class="code-tag">[YO]</span>
+                </select>
               </span>
               <span class="filter-row-actions">
                 <button class="btn btn-secondary btn-sm btn-xerp-search" type="button">검색</button>
@@ -344,7 +344,7 @@
               <input class="filter-part-name" type="text" readonly placeholder="품명" title="품명" />
               <span class="order-only">
                 <label class="filter-label">작업지시서</label>
-                <select class="filter-wo-yn" title="작업지시서 여부"><option value="">전체</option><option>발급</option><option>미발급</option></select><span class="code-tag">[YP]</span>
+                <select class="filter-wo-yn" title="작업지시서 여부"><option value="">전체</option><option>발급</option><option>미발급</option></select>
                 <label class="filter-label">출하구분</label>
                 <select class="filter-ship-gubun" title="출하구분"><option value="">전체</option><option>출하</option><option>미출하</option></select>
                 <label class="filter-label">생산완료여부</label>
@@ -406,14 +406,14 @@
             <div class="mhf-col">
               <div class="mhf-field"><label>수주번호</label><input class="mhf-order-no" type="text" readonly /></div>
               <div class="mhf-field"><label>거래선</label><input class="mhf-company" type="text" readonly /></div>
-              <div class="mhf-field"><label>접수구분</label><select class="mhf-recv-gubun"><option>유선</option><option>방문</option><option>메일</option></select><span class="code-tag">[Q5]</span></div>
-              <div class="mhf-field"><label>창고</label><select class="mhf-warehouse"><option>본사</option><option>2공장</option></select><span class="code-tag">[Y8]</span></div>
-              <div class="mhf-field"><label>생산의뢰일</label><input class="mhf-prod-date" type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>접수구분</label><select class="mhf-recv-gubun"><option>유선</option><option>방문</option><option>메일</option></select></div>
+              <div class="mhf-field"><label>창고</label><select class="mhf-warehouse"><option>본사</option><option>2공장</option></select></div>
+              <div class="mhf-field"><label>생산의뢰일</label><input class="mhf-prod-date" type="date" /></div>
             </div>
             <div class="mhf-col">
-              <div class="mhf-field"><label>접수일</label><input class="mhf-doc-date" type="date" /><span class="filter-cal">📅</span></div>
-              <div class="mhf-field"><label>공장</label><select class="mhf-factory"><option>2공장</option><option>1공장</option><option>3공장</option></select><span class="code-tag">[SS]</span></div>
-              <div class="mhf-field"><label>납품구분</label><select class="mhf-delivery-gubun"><option>정규</option><option>비정규</option></select><span class="code-tag">[YD]</span></div>
+              <div class="mhf-field"><label>접수일</label><input class="mhf-doc-date" type="date" /></div>
+              <div class="mhf-field"><label>공장</label><select class="mhf-factory"><option>2공장</option><option>1공장</option><option>3공장</option></select></div>
+              <div class="mhf-field"><label>납품구분</label><select class="mhf-delivery-gubun"><option>정규</option><option>비정규</option></select></div>
               <div class="mhf-field"><label>담당자</label><input class="mhf-manager" type="text" value="이진표" /></div>
               <div class="mhf-field"><label>비고</label><input class="mhf-memo" type="text" readonly /></div>
             </div>
@@ -431,23 +431,23 @@
               <div class="mhf-field"><label>문서번호</label><input class="qhf-doc-no" type="text" readonly /></div>
               <div class="mhf-field"><label>거래선</label><input class="qhf-company" type="text" readonly /></div>
               <div class="mhf-field"><label>전화</label><input type="text" /></div>
-              <div class="mhf-field"><label>공장구분</label><select><option>2공장</option><option>1공장</option></select><span class="code-tag">[SS]</span></div>
+              <div class="mhf-field"><label>공장구분</label><select><option>2공장</option><option>1공장</option></select></div>
               <div class="mhf-field"><label>구분</label><select><option>견적</option><option>개발</option></select></div>
               <div class="mhf-field"><label>공정구분</label><input type="text" /></div>
-              <div class="mhf-field"><label>제출일</label><input type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>제출일</label><input type="date" /></div>
               <div class="mhf-field"><label>양산시점</label><input type="text" /></div>
-              <div class="mhf-field"><label>개발접수일</label><input type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>개발접수일</label><input type="date" /></div>
             </div>
             <div class="mhf-col">
-              <div class="mhf-field"><label>접수일</label><input class="qhf-doc-date" type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>접수일</label><input class="qhf-doc-date" type="date" /></div>
               <div class="mhf-field"><label>담당자</label><input type="text" value="이진표" /></div>
               <div class="mhf-field"><label>팩스</label><input type="text" /></div>
-              <div class="mhf-field"><label>창고</label><select><option>본사</option><option>2공장</option></select><span class="code-tag">[Y8]</span></div>
+              <div class="mhf-field"><label>창고</label><select><option>본사</option><option>2공장</option></select></div>
               <div class="mhf-field"><label>첨부파일</label><input type="text" readonly placeholder="첨부 없음" /></div>
               <div class="mhf-field"><label>수주유무</label><select><option>무</option><option>유</option></select></div>
               <div class="mhf-field"><label>예상수량</label><input type="text" /></div>
               <div class="mhf-field"><label>비고</label><input class="qhf-memo" type="text" readonly /></div>
-              <div class="mhf-field"><label>개발요청일</label><input type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>개발요청일</label><input type="date" /></div>
             </div>
           </div>
           <span class="mhf-actions">
@@ -582,15 +582,15 @@
           </div>
 
           <div class="detail-extra-form" aria-label="품목 입력 폼">
-            <div class="mhf-field"><label>요청일</label><input class="dxf-req-date" type="date" /><span class="filter-cal">📅</span></div>
+            <div class="mhf-field"><label>요청일</label><input class="dxf-req-date" type="date" /></div>
             <div class="mhf-field"><label>품번</label><input type="text" placeholder="품번" /><button class="btn-code-down" type="button" title="품번 검색">↓</button><input type="text" readonly placeholder="품명" /></div>
             <div class="mhf-field"><label>공정라인선택</label><select><option>선택</option><option>아연도금</option><option>무전해니켈</option><option>카드뮴</option><option>크롬도금</option></select></div>
             <div class="mhf-field"><label>발주수량</label><input type="number" min="0" /></div>
             <div class="mhf-field"><label>특기사항</label><input class="dxf-note" type="text" placeholder="호기" /></div>
             <div class="mhf-field"><label>특기사항2</label><input type="text" /></div>
             <div class="mhf-field"><label>소재 LOTNO</label><input type="text" /></div>
-            <div class="mhf-field"><label>작업지시구분</label><select><option>일반</option><option>긴급</option></select><span class="code-tag">[J1]</span></div>
-            <div class="mhf-field"><label>생산구분</label><select><option>정규</option><option>샘플</option></select><span class="code-tag">[PG]</span></div>
+            <div class="mhf-field"><label>작업지시구분</label><select><option>일반</option><option>긴급</option></select></div>
+            <div class="mhf-field"><label>생산구분</label><select><option>정규</option><option>샘플</option></select></div>
           </div>
           <div class="detail-bottom-actions">
             <button class="btn btn-secondary btn-sm btn-detail-save" type="button">저장</button>

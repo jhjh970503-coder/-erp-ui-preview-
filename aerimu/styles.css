@@ -722,3 +722,82 @@ body[data-screen="quote"] .hdr-pay-terms{order:7} body[data-screen="quote"] .hdr
 @media (max-width:680px){
   body.sidebar-collapsed .portal-sidebar{top:40px;width:220px}
 }
+
+/* =========================================================
+   애리뮤 v6 — 2차 다듬기(Polishing) · 피클 본방 407번 지시 반영
+   뼈대·id·app.js 연결점 100% 유지, 겉만 2026년형 B2B로 정리.
+   버림: 형광 셀 배경, 진갈색 선택행, 내부 전산 코드 노출,
+         20px대 답답한 입력칸. 살림: 좌측 메뉴+MDI+포털+목록
+         (작지번호/상세보기/작업내역)+상세 팝업+A4 작지.
+   ========================================================= */
+:root{
+  --shell-navy:#0f1e30; --shell-navy-2:#16293f; --shell-muted:#93a9c0;
+  --mdi-bg:#e7edf4; --mdi-border:#d3dde8; --mdi-active:#ffffff;
+  --filter-bg:#f1f5f9; --filter-border:#dbe4ee; --filter-text:#1e293b;
+  --grid-head:#1e3a5f; --grid-head-text:#f1f5f9; --grid-line:#e2e8f0; --row-alt:#f8fafc;
+  --bg-canvas:#eef2f6; --bg-surface:#ffffff; --bg-subtle:#f8fafc; --bg-inset:#f1f5f9; --bg-hover:#eff6ff;
+  --text-primary:#0f172a; --text-secondary:#475569; --text-muted:#94a3b8;
+  --border:#e2e8f0; --border-strong:#cbd5e1;
+  --accent:#2563eb; --accent-deep:#1d4ed8; --accent-hover:#1d4ed8; --accent-soft:#eff6ff; --accent-text:#1d4ed8;
+  --cell-company:transparent; --cell-amount-bg:transparent; --cell-part:transparent;
+  --cell-qty:transparent; --cell-price:transparent;
+  --row-active:#eff6ff; --row-warn:#fffbeb;
+  --shadow-md:0 8px 24px -12px rgba(15,23,42,.18); --shadow-lg:0 24px 56px -20px rgba(15,23,42,.28);
+  --radius-sm:6px; --radius-md:8px; --radius-lg:12px;
+}
+body{
+  font-family:"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.55; letter-spacing:-.01em;
+}
+/* 내부 전산 코드([YD][SS][YP][Y8] 등) 화면 노출 제거 — DOM/id는 유지 */
+.filter-code{display:none !important}
+/* 상단바·사이드바·MDI */
+.portal-topbar{flex-basis:54px;padding:0 18px;background:var(--shell-navy);border-bottom:0}
+.portal-sidebar{background:#fbfcfe;border-right:1px solid var(--border)}
+.side-menu-item{padding:9px 14px;border-radius:6px;margin:1px 8px}
+.side-menu-item.active,.side-category-sales{background:var(--accent-soft) !important;color:var(--accent-text)}
+.mdi-tab{height:38px;border-radius:8px 8px 0 0;padding:0 16px}
+/* 필터: 파란 띠 → 밝은 슬레이트 패널, 입력칸 키우기 */
+.filter-bar{background:var(--filter-bg);border-bottom:1px solid var(--filter-border);color:var(--filter-text);padding:14px 18px;gap:10px}
+.filter-row{gap:12px 18px}
+.filter-field{font-size:13px;color:var(--text-secondary)}
+.filter-bar input,.filter-bar select,
+.hdr-field input,.hdr-field select,
+.form-field input,.form-field select,.form-field textarea{
+  height:36px;padding:6px 11px;font-size:13.5px;border:1px solid var(--border-strong);
+  border-radius:6px;background:#fff;color:var(--text-primary);
+}
+.filter-bar input:focus,.filter-bar select:focus,
+.hdr-field input:focus,.hdr-field select:focus{outline:2px solid #bfdbfe;outline-offset:0;border-color:var(--accent)}
+.btn,.btn-filter,.btn-row{border-radius:6px;background:#fff;border:1px solid var(--border-strong);color:var(--text-primary);padding:7px 14px}
+.btn-row{padding:4px 11px;font-size:12.5px}
+.btn:hover,.btn-filter:hover,.btn-row:hover{background:var(--accent-soft);border-color:#bfdbfe;color:var(--accent-text)}
+/* 그리드: 행 높이 38px, 차분한 헤더, 연한 블루 선택행 */
+.master-toolbar{padding:12px 18px;background:#fff}
+.erp-grid{font-size:13.5px}
+.erp-grid thead th{background:var(--grid-head);color:var(--grid-head-text);border-color:#2b4a73;padding:11px 10px;font-size:13px;font-weight:600;letter-spacing:.01em}
+.erp-grid tbody td{height:38px;padding:7px 10px;border-color:var(--grid-line)}
+.master-grid tbody tr:hover,.work-history-grid tbody tr:hover{background:#f8fafc}
+.master-grid tbody tr.active-row,.work-history-grid tbody tr.active-row{background:var(--row-active);box-shadow:inset 3px 0 0 var(--accent)}
+.master-grid tbody tr.active-row td,.work-history-grid tbody tr.active-row td{background:var(--row-active) !important;color:var(--text-primary)}
+.master-grid tbody tr.active-row .badge{color:inherit;border-color:transparent}
+.cell-company,.cell-master-amount,.cell-part-no,.cell-qty,.cell-unit-price{background:transparent !important}
+.cell-company{font-weight:600}
+.cell-master-amount{font-weight:700;color:var(--accent-text)}
+.row-needs-price{background:var(--row-warn) !important;box-shadow:inset 3px 0 0 #f59e0b}
+.row-needs-price .cell-unit-price{box-shadow:none;color:#b45309;font-weight:700}
+.badge{padding:2px 10px;font-size:12px}
+.master-sumbar{background:var(--shell-navy);padding:10px 18px}
+/* 폼·팝업: 파란 박스 → 흰 카드 + 여백 */
+.header-form-panel,.detail-form-panel,.work-history-form{background:#f8fafc}
+.header-form-grid,.detail-form-extra{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 20px;gap:12px 28px}
+.detail-form-extra{gap:12px 28px}
+.hdr-field,.form-field{font-size:13.5px}
+.hdr-field>span:first-child{color:var(--text-secondary)}
+.portal-card{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.modal-card,.detail-window,.work-history-window{border:1px solid var(--border);border-radius:12px;border-top:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.modal-header{background:#fff;border-bottom:1px solid var(--border);padding:14px 18px}
+.modal-header h3,.modal-header h2{font-size:15px}
+.work-history-grid-wrap{background:#fff}
+.toast{border-radius:8px;font-size:13px}
+/* A4 작지는 인쇄물이라 기존 서식 유지 */

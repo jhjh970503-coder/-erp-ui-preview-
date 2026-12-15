@@ -1,16 +1,16 @@
 /* ============================================================
-   동진금속 X-ERP — 뮤뮤 v7 시안
-   실제 X-ERP 화면(2026-12-15 검토) 복붙 수준 재현 + 가독성 미세 조정
-   남색 상단바 #223140 · 스틸블루 필터 #4a7cae · 파란 그라데이션 헤더
-   연청회색 폼 #dbe7f1 · 갈색 선택 행 #3d1a05 · 직각 UI · 맑은고딕 12~13px
+   동진금속 X-ERP — 뮤뮤 v8 시안
+   X-ERP 뼈대·id·기능 유지 + 2026년형 고급 B2B 다듬기 (2차 지시 #407·#408 반영)
+   슬레이트/네이비 + 따뜻한 크림 캔버스 #faf9f5 + 코랄 포인트 #cc785c
+   연한 블루 선택 #eff6ff · 둥근 모서리 8/12/16px · Pretendard 계열 · 행 높이 38px
    id/기능 구조는 원본 그대로
    ============================================================ */
 :root{
-  --navy:#223140; --steel:#4a7cae; --head1:#5b9bd5; --head2:#2f6fae;
-  --form:#dbe7f1; --form-line:#b9cbdd; --grid-line:#c9d4e0;
-  --ink:#1a1a1a; --muted:#5a6a7a; --text-muted:#5a6a7a;
-  --sel:#3d1a05; --menu-sel:#fff3b0; --row-alt:#fffde7; --wait:#d8f3f5;
-  --font:"Malgun Gothic","맑은 고딕",Dotum,"돋움","Apple SD Gothic Neo",sans-serif;
+  --navy:#1e293b; --steel:#475569; --head1:#f1f5f9; --head2:#e2e8f0; --coral:#cc785c; --cream:#faf9f5;
+  --form:#f8f6f1; --form-line:#e7e0d4; --grid-line:#e2e8f0;
+  --ink:#1e293b; --muted:#64748b; --text-muted:#64748b;
+  --sel:#eff6ff; --menu-sel:#fff1e8; --row-alt:#fcfbf8; --wait:#fff7ed;
+  --font:Pretendard,"Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
@@ -61,8 +61,8 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--head2);outline-o
 .xerp-search input{width:100%;height:26px}
 .xerp-tree{flex:1;overflow:auto;padding:5px 0}
 .xerp-tree-head{margin:7px 0 2px;padding:3px 10px;font-weight:700;color:#16324f;display:flex;align-items:center;gap:6px}
-.xerp-folder{display:inline-block;width:15px;height:11px;background:linear-gradient(#ffe27a,#f5c542);border:1px solid #d9a91f;position:relative}
-.xerp-folder::before{content:"";position:absolute;left:-1px;top:-4px;width:7px;height:3px;background:#ffe27a;border:1px solid #d9a91f;border-bottom:0}
+.xerp-folder{display:inline-block;width:15px;height:11px;background:linear-gradient(#fde68a,#f5c542);border:1px solid #d9a91f;position:relative}
+.xerp-folder::before{content:"";position:absolute;left:-1px;top:-4px;width:7px;height:3px;background:#fde68a;border:1px solid #d9a91f;border-bottom:0}
 .xerp-menu{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
   padding:4px 10px 4px 28px;font-size:12.5px;color:#24384d;height:26px}
 .xerp-menu:hover{background:#f2f6fb}
@@ -86,12 +86,12 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--head2);outline-o
 .xerp-card h3{margin:0 0 9px;font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid #e3eaf1;padding-bottom:6px}
 .xerp-card p{margin:4px 0}
 .xerp-big{font-size:24px;font-weight:700;color:var(--head2)}
-.xerp-meal-chip{display:inline-block;background:#f7c8d8;color:#8a2a4a;font-size:11.5px;font-weight:700;padding:1px 8px;margin-right:6px}
+.xerp-meal-chip{display:inline-block;background:#ffe9e2;color:#8a2a4a;font-size:11.5px;font-weight:700;padding:1px 8px;margin-right:6px}
 .xerp-cal-title{font-weight:700;text-align:center}
 .xerp-cal-table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}
 .xerp-cal-table th{color:var(--muted);padding:3px 0;font-weight:400}
 .xerp-cal-table td{padding:4px 0}
-.xerp-cal-today{background:#ffe27a;font-weight:700}
+.xerp-cal-today{background:#fde68a;font-weight:700}
 
 /* ===== 워크스페이스 / 목록 ===== */
 .erp-workspace{overflow:auto;padding:8px;background:#fff;display:flex;flex-direction:column}
@@ -133,7 +133,7 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--head2);outline-o
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .erp-grid tbody tr:nth-child(even){background:var(--row-alt)}
 .master-grid tbody tr{cursor:pointer}
-.master-grid tbody tr:hover{background:#fdf3c9}
+.master-grid tbody tr:hover{background:#eff6ff}
 .master-grid tbody tr.active-row{background:var(--sel);color:#fff}
 .master-grid tbody tr.active-row td{border-color:#5a3410}
 .cell-center{text-align:center}
@@ -147,7 +147,7 @@ tr.active-row .xerp-cell-wait,tr.active-row .xerp-cell-done{background:transpare
 .badge-unconfirmed{background:#fdeeda;border-color:#ecc27a;color:#7a5410}
 .badge-confirmed{background:#e6f3e2;border-color:#a8d19e;color:#2c5c33}
 .badge-type{background:var(--navy);color:#fff;border-color:var(--navy)}
-.badge-source{background:#f7c8d8;border-color:#e79ab6;color:#8a2a4a}
+.badge-source{background:#ffe9e2;border-color:#e79ab6;color:#8a2a4a}
 .xerp-row-btn{height:22px;padding:0 6px;border:1px solid #9db2c6;border-radius:0;cursor:pointer;font-size:12px;color:#16324f;
   background:linear-gradient(#ffffff,#dfe8f1);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .xerp-row-btn:hover{background:linear-gradient(#ffffff,#c9dcee)}
@@ -200,11 +200,11 @@ body.detail-open .detail-pane{display:flex;flex-direction:column;position:fixed;
 .items-table tbody td{padding:1px 4px}
 .items-table td input{width:100%;height:24px;border-color:transparent;background:transparent}
 .items-table td input:focus{border-color:#aebfce;background:#fff}
-.xerp-cell-company{background:#fff8d6}
-.xerp-cell-part{background:#dff5f2}
-.xerp-cell-qty{background:#fde4ec}
+.xerp-cell-company{background:transparent}
+.xerp-cell-part{background:transparent}
+.xerp-cell-qty{background:transparent}
 .xerp-cell-qty input{text-align:right}
-.xerp-cell-price{background:#fff8d6}
+.xerp-cell-price{background:transparent}
 .xerp-cell-price input{text-align:right}
 tr.row-needs-price td{background:#fdeeda}
 tr.row-needs-price .xerp-cell-price{background:#fbd9a8}
@@ -293,3 +293,121 @@ tr.row-needs-price .xerp-cell-price{background:#fbd9a8}
   .erp-header-grid{grid-template-columns:1fr 1fr}
   .brand-sub{display:none}
 }
+
+
+/* ============================================================
+   v8 Polishing — 2026년형 고급 B2B 다듬기
+   뼈대·id·app.js 연결점은 그대로, 겉모습만 정돈
+   ============================================================ */
+body{background:var(--cream);font-size:13.5px;letter-spacing:-.01em}
+button,input,select,textarea{font-size:13px}
+input,select,textarea{height:34px;padding:5px 10px;border:1px solid #d8dee6;border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#93c5fd;box-shadow:0 0 0 3px #eff6ff}
+.app-shell{grid-template-columns:248px 1fr;grid-template-rows:52px 44px 1fr}
+.topbar{background:linear-gradient(90deg,#16202f,#1e293b 55%,#27364a);padding:0 18px;gap:16px}
+.brand-title{font-size:16.5px;letter-spacing:-.02em}
+.brand-sub{color:#cbd5e1;opacity:.8}
+.module-tab,.status-pill{border-radius:999px;padding:5px 13px;border-color:rgba(255,255,255,.22)}
+.module-tab.active{background:#fff;color:#1e293b}
+.btn{border:1px solid #d8dee6;border-radius:8px;background:#fff;color:#334155;padding:7px 15px;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:background .15s,border-color .15s}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn-primary:hover{background:#b9674e;border-color:#b9674e}
+.btn-success{background:#1e293b;border-color:#1e293b;color:#fff}
+.btn-success:hover{background:#334155;border-color:#334155}
+.btn-back-list{height:34px;border-radius:8px;background:#fff;border-color:#d8dee6;color:#334155}
+.xerp-side{background:#fffdf9;border-right:1px solid #e7e0d4}
+.xerp-side-tabs{background:transparent;border-bottom:1px solid #eee7db;padding:8px 8px 0;gap:4px}
+.xerp-side-tab{border:0;border-radius:8px 8px 0 0;padding:8px 0;color:#64748b;font-weight:600}
+.xerp-side-tab.active{background:#fff1e8;color:#9a4a32}
+.xerp-search{padding:10px 12px;border-bottom:1px solid #f1ece2}
+.xerp-search input{height:34px;border-radius:8px;background:#faf9f5}
+.xerp-tree{padding:8px}
+.xerp-tree-head{color:#475569;font-size:12.5px;padding:8px 10px 4px}
+.xerp-folder{background:linear-gradient(#fde68a,#fcd34d);border-color:#e5c15c;border-radius:2px}
+.xerp-folder::before{background:#fde68a;border-color:#e5c15c}
+.xerp-menu{height:36px;padding:6px 10px 6px 26px;border-radius:8px;color:#334155}
+.xerp-menu:hover{background:#f8fafc}
+.xerp-menu.active{background:var(--menu-sel);color:#9a4a32;box-shadow:inset 3px 0 0 var(--coral)}
+.xerp-star{color:#d97706}
+.xerp-side-foot{border-top:1px solid #f1ece2;color:#94a3b8;padding:10px 14px}
+.xerp-mdi{background:var(--cream);border-bottom:1px solid #e7e0d4;padding:8px 14px 0;gap:6px}
+.xerp-mdi-tab{background:#f1ece2;border:1px solid #e7e0d4;border-bottom:0;border-radius:10px 10px 0 0;padding:7px 15px;color:#64748b;font-weight:600}
+.xerp-mdi-tab.active{background:#fff;color:#1e293b;box-shadow:0 -2px 8px rgba(15,23,42,.05)}
+.xerp-mdi-closeall{background:#e2e8f0;color:#475569;border-radius:999px;width:24px;height:24px;line-height:23px;align-self:center}
+.xerp-portal{padding:20px;background:var(--cream)}
+.xerp-portal-grid{gap:16px}
+.xerp-portal-col{gap:16px}
+.xerp-card{background:#fff;border:1px solid #e7e0d4;border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.xerp-card h3{font-size:13.5px;color:#1e293b;border-bottom:1px solid #f1ece2;padding-bottom:10px;margin-bottom:12px}
+.xerp-big{color:var(--coral)}
+.xerp-meal-chip{background:#ffe9e2;color:#9a4a32;border-radius:999px;padding:2px 10px}
+.xerp-cal-today{background:var(--coral);color:#fff;border-radius:999px}
+.erp-workspace{padding:18px;background:var(--cream)}
+.master-toolbar{padding:2px 2px 14px}
+.master-title-group h2{font-size:18px;letter-spacing:-.02em}
+.count-chip{background:#fff1e8;border:1px solid #f3d5c6;color:#9a4a32;border-radius:999px;padding:3px 11px}
+.master-filters select,.master-filters input{height:34px}
+.xerp-filter2{background:#fff;color:#334155;border:1px solid #e7e0d4;border-radius:14px;padding:14px 16px;gap:16px;box-shadow:0 1px 3px rgba(15,23,42,.04);margin-bottom:12px}
+.xerp-f-rows{gap:10px}
+.xerp-f-row{gap:14px}
+.xerp-f-row label{color:#64748b;font-weight:600;font-size:12.5px}
+.xerp-f-row select{min-width:84px}
+.xerp-f-date{width:138px}.xerp-f-name{width:88px}.xerp-f-code{width:72px}.xerp-f-company{width:168px}.xerp-f-part{width:148px}
+.xerp-code{display:none}
+.xerp-lookup{height:34px;width:34px;border:1px solid #d8dee6;border-radius:8px;background:#f8fafc}
+.xerp-filter-btns{gap:7px}
+.xerp-filter-btns .btn{min-width:128px;height:34px}
+.master-table-wrap,.table-wrap{border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.master-table-wrap{border-top:1px solid #e2e8f0}
+.erp-grid{font-size:13px}
+.erp-grid thead th{height:40px;padding:8px 10px;background:#f1f5f9;color:#475569;font-weight:700;border-bottom:1px solid #e2e8f0;border-right:1px solid #e8eef4}
+.erp-grid tbody td{height:38px;padding:6px 10px;border-bottom:1px solid #f1f5f9;border-right:1px solid #f5f8fb;color:#1e293b}
+.master-grid tbody tr:hover{background:#eff6ff}
+.master-grid tbody tr.active-row{background:var(--sel);color:#1e293b;box-shadow:inset 3px 0 0 #3b82f6}
+.master-grid tbody tr.active-row td{border-color:#dbeafe}
+.xerp-cell-wait{background:#fff7ed;color:#9a3412;font-weight:600}
+.xerp-cell-done{background:#ecfdf5;color:#047857;font-weight:600}
+tr.active-row .xerp-cell-wait,tr.active-row .xerp-cell-done{color:inherit}
+.badge{border-radius:999px;padding:2px 9px;background:#f1f5f9;border-color:#e2e8f0;color:#475569;font-weight:600}
+.badge-unconfirmed{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.badge-confirmed{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.badge-type{background:#1e293b;border-color:#1e293b;color:#fff}
+.badge-source{background:#ffe9e2;border-color:#f3d5c6;color:#9a4a32}
+.xerp-row-btn{height:28px;padding:0 10px;border:1px solid #d8dee6;border-radius:999px;background:#fff;color:#334155;font-weight:600}
+.xerp-row-btn:hover{background:#eff6ff;border-color:#bfdbfe}
+.xerp-btn-dim{color:#94a3b8}
+.xerp-total-bar{background:#1e293b;border-radius:12px;padding:10px 16px;margin-top:10px}
+.xerp-header-form,.xerp-detail-form{background:#fff;border:1px solid #e7e0d4;border-radius:14px;padding:16px 18px;margin-top:12px;gap:32px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.xerp-detail-form{border-top:1px solid #e7e0d4}
+.xerp-hf-col{gap:9px}
+.xerp-hf-col label>span:first-child{color:#64748b;font-weight:600}
+.xerp-hf-btns .btn{min-width:72px;height:34px}
+body.detail-open::after{background:rgba(15,23,42,.45);backdrop-filter:blur(3px)}
+body.detail-open .detail-pane{inset:28px 36px;border:0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+.erp-sheet-titlebar--detail{background:#1e293b;padding:12px 18px;border-radius:16px 16px 0 0}
+.sheet-tag{background:var(--coral);border-radius:999px;padding:2px 10px}
+.detail-content{padding:18px 20px 20px}
+.detail-title-group h2{font-size:18px}
+.info-banner{border-radius:10px;padding:10px 14px;border-color:#fed7aa;background:#fff7ed}
+.info-banner--ok{border-color:#a7f3d0;background:#ecfdf5}
+.erp-header-grid{background:#faf9f5;border:1px solid #e7e0d4;border-radius:14px;padding:16px 18px;gap:11px 18px}
+.form-field label{color:#64748b;font-weight:600}
+.items-table tbody td{padding:3px 6px}
+.items-table td input{height:32px;border-radius:6px}
+.items-table td input:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px #eff6ff}
+.xerp-cell-qty input,.xerp-cell-price input{font-weight:700;font-variant-numeric:tabular-nums}
+tr.row-needs-price td{background:#fff7ed}
+tr.row-needs-price .xerp-cell-price{background:#ffedd5}
+.summary-bar{background:#1e293b;border-radius:12px;padding:11px 16px;margin-top:12px}
+.modal-backdrop,.xerp-pop-backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px)}
+.modal-card,.xerp-pop-card{border:0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+.modal-header,.xerp-pop-head{background:#1e293b;padding:14px 18px;border-radius:16px 16px 0 0}
+.ai-badge{background:var(--coral);border-radius:999px;padding:2px 10px}
+.modal-body{padding:18px}
+.drop-zone{border:1.5px dashed #cbd5e1;background:#f8fafc;border-radius:14px;padding:30px 16px}
+.settings-status-box{background:#faf9f5;border:1px solid #e7e0d4;border-radius:10px;padding:10px 14px}
+.xerp-pop-note{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px}
+.print-preview-scroll{background:#e8e2d6;border-radius:0 0 16px 16px}
+.toast{border-radius:10px;padding:11px 16px}
+@media (max-width:1100px){.app-shell{grid-template-columns:210px 1fr}}

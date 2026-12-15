@@ -135,7 +135,7 @@
         <button type="button" class="xerp-menu"><span class="xerp-star">★</span>거래선관리</button>
         <button type="button" class="xerp-menu"><span class="xerp-star">★</span>품목·공정관리</button>
       </nav>
-      <div class="xerp-side-foot">X-ERP Prototype · 뮤뮤 v7 시안</div>
+      <div class="xerp-side-foot">X-ERP Prototype · 뮤뮤 v8 시안</div>
     </aside>
     <div class="xerp-mdi" role="tablist" aria-label="열린 화면">
       <button type="button" class="xerp-mdi-tab xerp-mdi-home" data-view="portal" title="홈">⌂</button>
@@ -197,15 +197,15 @@
             <div class="xerp-f-row">
               <label>접수일 <input type="date" class="xerp-f-date"></label><span class="xerp-tilde">~</span><input type="date" class="xerp-f-date" aria-label="접수일 종료">
               <label>요청일 <input type="date" class="xerp-f-date"></label><span class="xerp-tilde">~</span><input type="date" class="xerp-f-date" aria-label="요청일 종료">
-              <label>구분 <select><option>정규</option><option>KD</option></select><span class="xerp-code">[YD]</span></label>
-              <label>공장 <select><option>1</option><option selected>2</option><option>3</option></select><span class="xerp-code">[SS]</span></label>
+              <label>구분 <select><option>정규</option><option>KD</option></select></label>
+              <label>공장 <select><option>1</option><option selected>2</option><option>3</option></select></label>
               <label>담당자 <input type="text" class="xerp-f-name" value="이진표"></label>
               <label class="xerp-f-check"><input type="checkbox"> 현장출하</label>
             </div>
             <div class="xerp-f-row">
               <label>거래선 <input type="text" class="xerp-f-code" placeholder="코드"><button type="button" class="xerp-lookup" title="거래선 조회">🔍</button><input type="text" class="xerp-f-company" placeholder="거래선명"></label>
               <label>품번 <input type="text" class="xerp-f-part" placeholder="품번"></label>
-              <label>작업지시서 <select><option>전체</option><option>미생성</option><option>완료</option></select><span class="xerp-code">[YP]</span></label>
+              <label>작업지시서 <select><option>전체</option><option>미생성</option><option>완료</option></select></label>
               <label>출하구분 <select><option>전체</option><option>일반</option><option>현장출하</option></select></label>
               <label>생산완료여부 <select><option>전체</option><option>대기중</option><option>완료</option></select></label>
             </div>
@@ -248,14 +248,14 @@
           <div class="xerp-hf-col">
             <label><span>수주번호</span><input type="text" class="xerp-hf-orderno" readonly placeholder="(자동)"></label>
             <label><span>거래선</span><input type="text" class="xerp-f-code" placeholder="코드"><button type="button" class="xerp-lookup" title="거래선 조회">🔍</button><input type="text" class="xerp-hf-company" placeholder="거래선명"></label>
-            <label><span>접수구분</span><select><option>유선</option><option>VAN</option><option>FAX</option><option>MAIL</option><option>ERP</option><option>SCM</option><option>공문</option></select><span class="xerp-code">[Q5]</span></label>
-            <label><span>창고</span><select><option>본사</option><option>A-S</option><option>장기재고</option></select><span class="xerp-code">[Y8]</span></label>
+            <label><span>접수구분</span><select><option>유선</option><option>VAN</option><option>FAX</option><option>MAIL</option><option>ERP</option><option>SCM</option><option>공문</option></select></label>
+            <label><span>창고</span><select><option>본사</option><option>A-S</option><option>장기재고</option></select></label>
             <label><span>생산의뢰일</span><input type="date"></label>
           </div>
           <div class="xerp-hf-col">
             <label><span>접수일</span><input type="date"></label>
-            <label><span>공장</span><select><option>1</option><option selected>2</option><option>3</option></select><span class="xerp-code">[SS]</span></label>
-            <label><span>납품구분</span><select><option>정규</option><option>KD</option></select><span class="xerp-code">[YD]</span></label>
+            <label><span>공장</span><select><option>1</option><option selected>2</option><option>3</option></select></label>
+            <label><span>납품구분</span><select><option>정규</option><option>KD</option></select></label>
             <label><span>담당자</span><input type="text" value="이진표"></label>
             <label><span>비고</span><input type="text" class="xerp-hf-memo" placeholder="비고(공정명)"></label>
           </div>
@@ -392,8 +392,8 @@
             <div class="xerp-hf-col">
               <label><span>특기사항2</span><input type="text"></label>
               <label><span>소재 LOTNO</span><input type="text"></label>
-              <label><span>작업지시구분</span><select><option>일반</option></select><span class="xerp-code">[J1]</span></label>
-              <label><span>생산구분</span><select><option>일반</option></select><span class="xerp-code">[PG]</span></label>
+              <label><span>작업지시구분</span><select><option>일반</option></select></label>
+              <label><span>생산구분</span><select><option>일반</option></select></label>
             </div>
             <div class="xerp-hf-btns"><button type="button" class="btn btn-white btn-sm" data-act="save">저장</button><button type="button" class="btn btn-white btn-sm" data-act="add-row">신규</button><button type="button" class="btn btn-white btn-sm" data-act="delete">삭제</button></div>
           </div>
