@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>동진금속 X-ERP | 업체별 수주현황 · 견적서관리</title>
-  <link rel="stylesheet" href="./styles.css?v=aerimu-3" />
+  <link rel="stylesheet" href="./styles.css?v=aerimu-4" />
 </head>
-<!-- 애리뮤 v3: 실제 X-ERP 포털 셸 복붙 재현 (홈 대시보드 + 업체별수주현황 + 상세보기 창 + 작업지시서전표) -->
+<!-- 애리뮤 v4: 실제 X-ERP 포털 셸 복붙 재현 + 피클 검수 보완
+     (행별 작지번호/상세보기/작업내역 즉시 연결, 상단 중복 알약 탭을 MDI 탭으로 통합,
+      메인 포털 화면 꽉 채움) -->
 <body class="aerimu-portal" data-screen="home" data-view="list">
   <div class="app-shell portal-shell">
     <!-- ===== 상단 다크 네이비 바 ===== -->
@@ -71,7 +73,7 @@
       <!-- ===== 우측 MDI 영역 ===== -->
       <div class="portal-main">
         <div class="mdi-tabbar" role="tablist" aria-label="열린 화면">
-          <button id="btnMdiHome" class="mdi-tab mdi-tab-home active" type="button" title="메인 포털(홈)"><span class="mdi-home-icon">⌂</span></button>
+          <button id="btnMdiHome" class="mdi-tab mdi-tab-home mdi-current" type="button" title="메인 포털(홈)"><span class="mdi-home-icon">⌂</span>메인포털</button>
           <button id="tabOrderStatus" class="mdi-tab module-tab active" data-module="수주서" type="button" role="tab" aria-selected="true">업체별수주현황<span class="mdi-close" title="닫기">×</span></button>
           <button id="tabQuoteManage" class="mdi-tab module-tab" data-module="견적서" type="button" role="tab" aria-selected="false">견적서관리<span class="mdi-close" title="닫기">×</span></button>
           <span class="mdi-spacer"></span>
@@ -714,12 +716,15 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="../mock-api.js"></script>
-  <script src="./app.js?v=aerimu-3"></script>
+  <script src="./app.js?v=aerimu-4"></script>
   <script>
     /* =========================================================
-       애리뮤 v3 뷰 토글 (app.js 무수정)
+       애리뮤 v4 뷰 토글 (app.js 무수정)
        - 포털 셸: 홈 ↔ 업체별수주현황/견적서관리 (사이드바·MDI 연동)
+         상단 중복 알약 탭 없음 — #tabOrderStatus/#tabQuoteManage 자체가
+         MDI 탭이며, 사이드바 클릭 시 이 버튼들을 프로그래밍적으로 클릭한다.
        - 목록 풀화면 ↔ 상세보기 모달 (사용자 의도 기반 전환)
+       - 행별 버튼: [작지번호]=즉시 작업지시서전표, [상세보기]/[작업내역]=상세 팝업
        - 마스터/품목 행에 실제 X-ERP 열(체크·SEQ·상세보기 등) 주입·재배열
        - 하단 헤더폼 미러 동기화, 필터/바코드 버튼 기존 기능 연결
        주의: app.js는 로드·탭·필터 시 첫 전표를 자동 선택하므로
@@ -733,6 +738,8 @@
       var itemsTableBody = document.getElementById("itemsTableBody");
       var backBtn = document.getElementById("btnBackToList");
       var pendingUntil = 0;
+      var printIntent = null; // { orderNo, until } — [작지번호] 클릭 의도
+      var suppressRowIntent = false; // 작지 선택용 프로그래밍 클릭 구분
       var injecting = false;
 
       function $(id) { return document.getElementById(id); }
@@ -749,10 +756,15 @@
         return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
       }
 
-      /* ---------- 화면(홈/수주/견적) 전환 ---------- */
+      /* ---------- 화면(홈/수주/견적) 전환 ----------
+         MDI 탭 3종(메인포털/업체별수주현황/견적서관리)이 유일한 탭 시스템.
+         #tabOrderStatus/#tabQuoteManage가 곧 MDI 탭이며 app.js가 .active를
+         업무 상태로 관리하므로, 화면 표시용 현재 탭은 .mdi-current로 분리한다. */
       function setScreen(screen) {
         body.dataset.screen = screen;
-        $("btnMdiHome").classList.toggle("active", screen === "home");
+        $("btnMdiHome").classList.toggle("mdi-current", screen === "home");
+        $("tabOrderStatus").classList.toggle("mdi-current", screen === "order");
+        $("tabQuoteManage").classList.toggle("mdi-current", screen === "quote");
         document.querySelectorAll(".side-menu-item").forEach(function (item) {
           item.classList.toggle("active", item.dataset.target === screen);
         });
@@ -760,9 +772,11 @@
       function setView(view) { if (body.dataset.view !== view) body.dataset.view = view; }
       function armPending(ms) { pendingUntil = Date.now() + ms; }
       function clearPending() { pendingUntil = 0; }
+      function clearPrintIntent() { printIntent = null; }
       function goModule(screen) {
         var tab = screen === "quote" ? $("tabQuoteManage") : $("tabOrderStatus");
-        clearPending();
+        clearPending(); clearPrintIntent();
+        tab.classList.remove("mdi-closed"); // 닫혀 있던 MDI 탭 다시 열기
         if (!tab.classList.contains("active")) tab.click();
         // dirty 확인 취소 시 active가 안 바뀌므로 그때는 화면 유지
         if (tab.classList.contains("active")) { setView("list"); setScreen(screen); }
@@ -773,11 +787,18 @@
           toast("[" + item.dataset.menu + "] 화면은 시안에서 연결되어 있지 않습니다. 업체별수주현황·견적서관리만 동작합니다.", "warn");
         });
       });
-      $("btnMdiHome").addEventListener("click", function () { clearPending(); setView("list"); setScreen("home"); });
+      $("btnMdiHome").addEventListener("click", function () {
+        clearPending(); clearPrintIntent(); setView("list"); setScreen("home");
+      });
+      // MDI 탭 × : 탭을 실제로 닫는다(숨김). 사이드바 메뉴로 다시 열 수 있다.
       document.querySelectorAll(".mdi-close").forEach(function (x) {
         x.addEventListener("click", function (e) {
           e.stopPropagation(); e.preventDefault();
-          clearPending(); setView("list"); setScreen("home");
+          var tab = x.closest(".mdi-tab"); if (!tab) return;
+          clearPending(); clearPrintIntent();
+          tab.classList.add("mdi-closed");
+          tab.classList.remove("mdi-current");
+          if (body.dataset.screen !== "home") { setView("list"); setScreen("home"); }
         });
       });
       document.querySelectorAll("[data-shell-icon]").forEach(function (btn) {
@@ -838,13 +859,13 @@
           chk.querySelector("input").addEventListener("click", function (e) { e.stopPropagation(); });
           var seq = td("cell-center cell-seq", String(idx + 1));
 
-          var detailBtn = td("cell-center", '<button type="button" class="btn btn-row">상세보기</button>');
+          var detailBtn = td("cell-center", '<button type="button" class="btn btn-row btn-detail-open">상세보기</button>');
           detailBtn.querySelector("button").addEventListener("click", function (e) {
-            e.stopPropagation(); armPending(6000); tr.click();
+            e.stopPropagation(); clearPrintIntent(); armPending(6000); tr.click();
           });
-          var workBtn = td("cell-center", '<button type="button" class="btn btn-row">작업내역</button>');
+          var workBtn = td("cell-center", '<button type="button" class="btn btn-row btn-work-open">작업내역</button>');
           workBtn.querySelector("button").addEventListener("click", function (e) {
-            e.stopPropagation(); armPending(6000); tr.click();
+            e.stopPropagation(); clearPrintIntent(); armPending(6000); tr.click();
           });
 
           cells[2].classList.add("cell-company");
@@ -855,18 +876,30 @@
               cells[5].innerHTML = "";
               var woBtn = document.createElement("button");
               woBtn.type = "button"; woBtn.className = "btn btn-row btn-wo"; woBtn.textContent = woText;
-              woBtn.title = "작업지시서전표 인쇄";
+              woBtn.title = "작업지시서전표 바로 열기";
               woBtn.addEventListener("click", function (e) {
-                e.stopPropagation(); armPending(6000); tr.click();
-                setTimeout(function () {
-                  var printBtn = $("btnPrintWorkOrder");
-                  if (printBtn && !printBtn.classList.contains("hidden") &&
-                      detailOrderNo && orderNo.indexOf(detailOrderNo.textContent.trim()) === 0) {
-                    printBtn.click();
-                  }
-                }, 700);
+                e.stopPropagation();
+                clearPending(); // 상세 모달 자동 오픈 방지 — 전표만 즉시 연다
+                var printBtn = $("btnPrintWorkOrder");
+                var rendered = detailOrderNo ? detailOrderNo.textContent.trim() : "";
+                if (printBtn && !printBtn.classList.contains("hidden") &&
+                    rendered && orderNo.indexOf(rendered) === 0 &&
+                    !detailContent.classList.contains("hidden")) {
+                  clearPrintIntent();
+                  printBtn.click(); // 이미 선택·렌더된 전표 → 즉시 오픈
+                  return;
+                }
+                // 다른 전표면 먼저 선택하고, 렌더 완료 시점에 전표를 연다
+                // (고정 타이머 대신 onDetailRendered의 printIntent 처리)
+                printIntent = { orderNo: orderNo, until: Date.now() + 8000 };
+                suppressRowIntent = true;
+                tr.click();
+                suppressRowIntent = false;
               });
               cells[5].appendChild(woBtn);
+            } else {
+              cells[5].classList.add("cell-wo-empty");
+              cells[5].title = "작지번호 미발급 — 상세에서 [작업지시서 생성]으로 발급";
             }
             // 체크 SEQ 수주번호 작지번호 요청일 접수일 거래선 제품건수 상세 작업 공장 공급가액 생산완료여부 비고 작업비고
             [chk, seq, cells[0], cells[5], cells[4], cells[3], cells[2], cells[8], detailBtn, workBtn,
@@ -884,11 +917,16 @@
       if (orderTableBody) {
         new MutationObserver(processMasterRows).observe(orderTableBody, { childList: true });
         orderTableBody.addEventListener("click", function (e) {
-          if (e.target.closest("tr") && !e.target.closest(".row-check")) armPending(6000);
+          if (suppressRowIntent) return; // [작지번호] 선택용 클릭은 의도 유지
+          if (e.target.closest("tr") && !e.target.closest(".row-check")) {
+            clearPrintIntent(); armPending(6000);
+          }
         });
         orderTableBody.addEventListener("keydown", function (e) {
           var tr = e.target.closest ? e.target.closest("tr") : null;
-          if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); armPending(6000); tr.click(); }
+          if (tr && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault(); clearPrintIntent(); armPending(6000); tr.click();
+          }
         });
       }
       var chkAll = $("chkAllOrders");
@@ -925,12 +963,25 @@
         new MutationObserver(processItemRows).observe(itemsTableBody, { childList: true });
       }
 
-      /* ---------- 상세보기 모달 전환 ---------- */
+      /* ---------- 상세보기 모달 전환 / 작지전표 즉시 오픈 ---------- */
       function onDetailRendered() {
         syncMirror();
         if (detailContent.classList.contains("hidden")) {
           if (body.dataset.view === "detail") setView("list");
           return;
+        }
+        // [작지번호] 의도가 있으면 상세 모달을 열지 않고 전표부터 연다
+        if (printIntent) {
+          var rendered = detailOrderNo ? detailOrderNo.textContent.trim() : "";
+          var printBtn = $("btnPrintWorkOrder");
+          if (rendered && printIntent.orderNo.indexOf(rendered) === 0 &&
+              printBtn && !printBtn.classList.contains("hidden")) {
+            clearPrintIntent(); clearPending();
+            printBtn.click();
+            return;
+          }
+          if (Date.now() > printIntent.until || Date.now() < pendingUntil) clearPrintIntent();
+          else return; // 대상 전표 렌더 대기 중 — 상세 자동 오픈 보류
         }
         if (Date.now() < pendingUntil) {
           clearPending();
@@ -942,7 +993,7 @@
       observer.observe(detailContent, { attributes: true, attributeFilter: ["class"] });
       if (detailOrderNo) observer.observe(detailOrderNo, { childList: true, characterData: true, subtree: true });
 
-      function closeDetail() { clearPending(); setView("list"); }
+      function closeDetail() { clearPending(); clearPrintIntent(); setView("list"); }
       if (backBtn) backBtn.addEventListener("click", closeDetail);
       $("btnCloseDetail").addEventListener("click", closeDetail);
       document.querySelector(".detail-pane").addEventListener("click", function (e) {
@@ -954,24 +1005,27 @@
 
       // 신규 등록(AI/수기) 완료 → 생성 전표 상세로 전환 예약
       var aiForm = $("aiUploadForm"), manualForm = $("manualForm");
-      if (aiForm) aiForm.addEventListener("submit", function () { armPending(180000); });
-      if (manualForm) manualForm.addEventListener("submit", function () { armPending(30000); });
+      if (aiForm) aiForm.addEventListener("submit", function () { clearPrintIntent(); armPending(180000); });
+      if (manualForm) manualForm.addEventListener("submit", function () { clearPrintIntent(); armPending(30000); });
       ["btnCloseAiModal", "btnCloseManual", "btnCancelManual"].forEach(function (id) {
-        var el = $(id); if (el) el.addEventListener("click", clearPending);
+        var el = $(id); if (el) el.addEventListener("click", function () { clearPending(); clearPrintIntent(); });
       });
 
       // 업무 탭(MDI) 직접 클릭 시 화면 연동
+      // (app.js switchModule이 .active를 관리 — dirty 취소 시 active가
+      //  안 바뀌므로 그때는 현재 화면을 유지한다)
       [["tabOrderStatus", "order"], ["tabQuoteManage", "quote"]].forEach(function (pair) {
         var tab = $(pair[0]); if (!tab) return;
         tab.addEventListener("click", function () {
-          clearPending();
+          clearPending(); clearPrintIntent();
+          tab.classList.remove("mdi-closed");
           if (tab.classList.contains("active")) { setView("list"); setScreen(pair[1]); }
         });
       });
       ["filterFactory", "filterStatus", "searchCompany"].forEach(function (id) {
         var el = $(id); if (!el) return;
-        el.addEventListener("change", clearPending);
-        el.addEventListener("input", clearPending);
+        el.addEventListener("change", function () { clearPending(); clearPrintIntent(); });
+        el.addEventListener("input", function () { clearPending(); clearPrintIntent(); });
       });
 
       /* ---------- 하단 헤더폼 미러 동기화 ---------- */
@@ -1031,7 +1085,7 @@
         toast("현장출하는 실제 X-ERP 배치 재현용 버튼입니다.", "info");
       });
       $("btnSearchOrders").addEventListener("click", function () {
-        clearPending();
+        clearPending(); clearPrintIntent();
         $("filterFactory").dispatchEvent(new Event("change", { bubbles: true }));
       });
 

@@ -561,6 +561,21 @@
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){document.body.classList.remove('detail-open');}
   });
+  // v6 모달: 배경(딤) 클릭 시 닫기, 상단 ✕ 닫기 버튼
+  document.addEventListener('click',function(e){
+    if(!document.body.classList.contains('detail-open'))return;
+    if(e.target.closest('.detail-pane'))return;
+    if(e.target.closest('#orderTableBody tr'))return;
+    if(e.target.closest('[data-view]'))return;
+    document.body.classList.remove('detail-open');
+  });
+  if(bar && !bar.querySelector('.btn-close-detail')){
+    var x=document.createElement('button');
+    x.type='button'; x.className='btn-back-list btn-close-detail'; x.textContent='\u2715 닫기';
+    x.style.marginLeft='auto';
+    x.addEventListener('click',function(){document.body.classList.remove('detail-open');});
+    bar.appendChild(x);
+  }
 })();
 </script>
 

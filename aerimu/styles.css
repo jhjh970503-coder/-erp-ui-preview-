@@ -1,8 +1,10 @@
 /* =========================================================
-   동진금속 X-ERP — 애리뮤 시안 v3 "실제 X-ERP 포털 복붙 재현"
-   다크 네이비 셸 + 좌측 메뉴 + MDI 탭 + 파란 필터바/그리드.
+   동진금속 X-ERP — 애리뮤 시안 v4 "실제 X-ERP 포털 복붙 재현 + 검수 보완"
+   다크 네이비 셸 + 좌측 메뉴 + MDI 탭(메인포털/업체별수주현황/견적서관리)
+   + 파란 필터바/그리드. 상단 중복 알약 탭 없음(MDI로 통합).
+   메인 포털은 화면 높이를 꽉 채우고, 행별 [작지번호]는 전표 즉시 오픈.
    애리뮤 포인트는 절제: 활성 메뉴·선택 행·주요 버튼에만 딥 틸.
-   기능 계약: id 108 + btnBackToList, 토글 클래스 8종,
+   기능 계약: id 108 + btnBackToList 외 v3 추가분, 토글 클래스 8종,
    .cell-amount / .erp-header-grid, app.js 무수정.
    ========================================================= */
 :root{
@@ -134,39 +136,51 @@ body.sidebar-collapsed .portal-sidebar{display:none}
 [data-theme="dark"] .side-menu-item.active{background:#3a3418}
 .side-star{color:#65a30d;font-size:11px;flex:0 0 auto}
 
-/* ---------- MDI 탭바 ---------- */
+/* ---------- MDI 탭바 (유일한 탭 시스템 — 상단 알약 탭 없음) ----------
+   #tabOrderStatus/#tabQuoteManage가 곧 MDI 탭이다. app.js가 업무 상태로
+   .active를 토글하고, 화면 표시용 현재 탭은 .mdi-current가 담당한다.
+   ×로 닫은 탭은 .mdi-closed로 숨기며 사이드바 메뉴로 다시 연다. */
 .portal-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .mdi-tabbar{
-  flex:0 0 38px;display:flex;align-items:flex-end;gap:3px;padding:5px 10px 0;
+  flex:0 0 38px;display:flex;align-items:flex-end;gap:2px;padding:5px 10px 0;
   background:var(--mdi-bg);border-bottom:1px solid var(--mdi-border);
 }
 .mdi-tab{
   display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;cursor:pointer;
-  border:1px solid var(--mdi-border);border-bottom:0;border-radius:6px 6px 0 0;
+  border:1px solid var(--mdi-border);border-bottom:0;border-radius:5px 5px 0 0;
   background:rgba(255,255,255,.45);color:var(--text-secondary);font-size:13px;font-weight:600;
+  position:relative;top:1px;
 }
 [data-theme="dark"] .mdi-tab{background:rgba(255,255,255,.06)}
-.mdi-tab.active{background:var(--mdi-active);color:var(--text-primary);box-shadow:inset 0 2px 0 var(--accent)}
-.mdi-tab-home{padding:0 12px}
-.mdi-home-icon{color:var(--blue);font-size:16px}
+.mdi-tab:hover{color:var(--text-primary)}
+.mdi-tab.mdi-current{
+  background:var(--mdi-active);color:var(--text-primary);
+  box-shadow:inset 0 2px 0 var(--accent);border-bottom:1px solid var(--mdi-active);
+}
+.mdi-tab.mdi-closed{display:none}
+.mdi-home-icon{color:var(--blue);font-size:15px;line-height:1}
 .mdi-close{color:var(--text-muted);font-size:14px;line-height:1;padding:1px 3px;border-radius:3px}
 .mdi-close:hover{color:var(--danger);background:var(--danger-soft)}
 .mdi-spacer{flex:1}
 .mdi-hint{align-self:center;font-size:11.5px;color:var(--text-muted)}
-body[data-screen="home"] .module-tab{display:none}
-body[data-screen="order"] #tabQuoteManage{display:none}
-body[data-screen="quote"] #tabOrderStatus{display:none}
 body[data-screen="home"] .erp-workspace{display:none}
 body:not([data-screen="home"]) .portal-home{display:none}
 
-/* ---------- 홈 대시보드 ---------- */
+/* ---------- 홈 대시보드 (화면 높이 꽉 채움) ----------
+   3개 열이 MDI 아래 영역 전체 높이를 차지하고, 열마다 마지막 카드
+   (결재함/메일박스/일정관리)가 남은 높이를 흡수해 빈 공간을 없앤다.
+   화면이 낮으면 560px를 하한으로 스크롤한다. */
 .portal-home{
   flex:1;min-height:0;overflow:auto;padding:10px;
   display:grid;grid-template-columns:minmax(340px,1.05fr) minmax(380px,1.15fr) minmax(320px,1fr);
-  gap:10px;align-items:start;background:var(--bg-surface);
+  grid-template-rows:minmax(560px,1fr);
+  gap:10px;align-items:stretch;background:var(--bg-surface);
 }
-.home-col{display:flex;flex-direction:column;gap:10px;min-width:0}
-.portal-card{border:1px solid #9fc0e4;background:var(--bg-surface);display:flex;flex-direction:column}
+.home-col{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;height:100%}
+.portal-card{border:1px solid #9fc0e4;background:var(--bg-surface);display:flex;flex-direction:column;min-height:0}
+.portal-card-grow{flex:1;min-height:0}
+.portal-card-grow>.portal-table{flex:1;min-height:0;height:100%}
+.portal-card>.calendar-table{flex:1;min-height:0}
 [data-theme="dark"] .portal-card{border-color:var(--border)}
 .portal-card-head{
   display:flex;justify-content:space-between;align-items:center;
@@ -199,17 +213,18 @@ body:not([data-screen="home"]) .portal-home{display:none}
 .community-table td:first-child{text-align:center;width:28px}
 .link-cell{color:#1d4ed8}
 [data-theme="dark"] .link-cell{color:#93c5fd}
-.portal-empty-row td{height:150px}
+.portal-empty-row td{height:auto}
 .approval-tabs{display:flex;gap:3px;padding:5px 5px 0;background:var(--bg-inset)}
 .approval-tab{flex:1;padding:7px 2px;border:1px solid var(--border);border-bottom:0;border-radius:5px 5px 0 0;background:var(--bg-surface);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-secondary)}
 .approval-tab.active{color:var(--accent-text);box-shadow:inset 0 2px 0 var(--accent)}
 .approval-count{display:inline-block;min-width:17px;border-radius:999px;background:#94a3b8;color:#fff;font-size:11px;padding:0 5px}
-.kpi-body{padding:22px 16px}
+.kpi-body{flex:1;display:flex;align-items:center;padding:16px;min-height:92px}
 .kpi-btn{background:#2e9e1f;border:1px solid #1f7a14;color:#fff;font-size:16px;font-weight:800;padding:14px 22px;border-radius:5px;cursor:pointer}
 .kpi-btn:hover{background:#278a1a}
 .calendar-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px}
 .cal-nav{color:var(--text-muted);font-size:11px;letter-spacing:2px}
-.calendar-table th,.calendar-table td{text-align:center;padding:8px 2px}
+.calendar-table th,.calendar-table td{text-align:center;padding:8px 2px;vertical-align:middle}
+.calendar-table tbody td{height:44px;font-size:13.5px}
 .calendar-table thead th{background:var(--bg-subtle);font-weight:600}
 .calendar-table .sun{color:#dc2626}.calendar-table .sat{color:#16a34a}
 .calendar-table .dim{opacity:.4}
@@ -269,6 +284,7 @@ body:not([data-screen="home"]) .portal-home{display:none}
 .cell-num,.cell-amount,.cell-master-amount{text-align:right}
 .cell-company{background:var(--cell-company) !important;font-weight:600}
 .cell-master-amount{background:var(--cell-amount-bg) !important;font-weight:700}
+.cell-wo-empty{color:var(--text-muted);text-align:center}
 .cell-part-no{background:var(--cell-part) !important}
 .cell-qty{background:var(--cell-qty) !important}
 .cell-unit-price{background:var(--cell-price) !important}
@@ -492,7 +508,9 @@ body[data-view="detail"] .detail-pane{
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1280px){
-  .portal-home{grid-template-columns:1fr 1fr}
+  .portal-home{grid-template-columns:1fr 1fr;grid-template-rows:none;align-items:start}
+  .home-col{height:auto}
+  .portal-card-grow{flex:none;min-height:230px}
   .header-form-grid,.erp-header-grid,.detail-form-extra{grid-template-columns:repeat(3,minmax(200px,1fr))}
   .brand-sub{display:none}
 }

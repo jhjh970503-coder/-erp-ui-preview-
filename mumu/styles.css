@@ -361,3 +361,8 @@ body.detail-open .detail-pane{left:216px;z-index:70}
 .xerp-portal-grid{grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
 .xerp-card{overflow:auto}
 @media (max-width:900px){.xerp-portal{height:auto}.xerp-portal-grid{grid-template-rows:none;height:auto}}
+
+/* v6: 상세보기 = 목록 위 대형 모달 팝업 (배경 딤, 목록 비침) */
+body.detail-open::before{content:"";position:fixed;inset:0;z-index:65;background:rgba(20,20,19,.48);backdrop-filter:blur(2px)}
+body.detail-open .detail-pane{left:calc(216px + 28px);right:28px;top:28px;bottom:28px;z-index:70;border-radius:16px;box-shadow:0 24px 64px rgba(20,20,19,.35);border:1px solid var(--line-2)}
+@media (max-width:900px){body.detail-open .detail-pane{left:12px;right:12px;top:12px;bottom:12px}}
