@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v5</title>
-  <link rel="stylesheet" href="./styles.css?v=bonmyu5" />
+  <title>동진금속 X-ERP | 메인포털 · 업체별수주현황 — 본뮤 시안 v6</title>
+  <link rel="stylesheet" href="./styles.css?v=bonmyu6" />
 </head>
 <body>
   <div class="app-shell">
     <!-- 상단 헤더 + 업무 탭 완전 분리 -->
     <header class="topbar">
+      <button class="topbar-collapse" type="button" title="메뉴 접기">&lt;&lt;</button>
+      <span class="topbar-company">(주)동진금속</span>
       <div class="brand">
         <div class="brand-logo">DJ</div>
         <div>
@@ -28,6 +30,13 @@
         </button>
       </nav>
 
+      <nav class="topbar-erp-icons" aria-label="포털 바로가기">
+        <button class="topbar-icon" type="button">✉ 메일</button>
+        <button class="topbar-icon" type="button">🗂 결재</button>
+        <button class="topbar-icon" type="button">📅 일정</button>
+        <button class="topbar-icon" type="button">📖 주소록</button>
+        <button class="topbar-icon" type="button">🔗 링크</button>
+      </nav>
       <div class="topbar-actions">
         <button id="apiStatusPill" class="status-pill status-pill--warn" type="button" title="Gemini API 키 및 모델 설정">
           <span class="dot"></span>
@@ -38,6 +47,7 @@
         <button id="btnToggleTheme" class="btn btn-secondary btn-sm" type="button" title="라이트/다크 테마 전환">
           🌙 다크
         </button>
+        <button class="topbar-hamburger" type="button" title="전체 메뉴">☰</button>
       </div>
     </header>
 
@@ -136,12 +146,51 @@
     <div class="xerp-body">
       <aside class="xerp-side" aria-label="X-ERP 메뉴">
         <div class="side-tabs" role="tablist" aria-label="메뉴 구분">
-          <button class="side-tab" type="button" data-side-tab="My">My</button>
+          <button class="side-tab active" type="button" data-side-tab="My">My</button>
           <button class="side-tab" type="button" data-side-tab="Office">Office</button>
-          <button class="side-tab active" type="button" data-side-tab="ERP">ERP</button>
+          <button class="side-tab" type="button" data-side-tab="ERP">ERP</button>
           <button class="side-tab" type="button" data-side-tab="Favorite">Favorite</button>
         </div>
-        <nav class="menu-tree" aria-label="ERP 메뉴 트리">
+        <nav class="side-panel side-panel--my" aria-label="My 메뉴">
+          <div class="tree-group">E</div>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>거래명세서</button>
+          <button class="tree-item" type="button" data-menu="quote"><span class="fav-star">★</span>견적서관리</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>년간판매실적현황(업체별)</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>생산실적현황</button>
+          <button class="tree-item active" type="button" data-menu="order"><span class="fav-star">★</span>업체별수주현황</button>
+          <button class="tree-item" type="button" data-menu="workorder"><span class="fav-star">★</span>작업지시서</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>제품출고현황</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>제품출고현황_new</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>품번별공정관리</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>품번통합관리_new</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>품번현황</button>
+          <div class="tree-group">O</div>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>근태신청서</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>당직정보</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>오늘의식단</button>
+        </nav>
+        <nav class="side-panel side-panel--office hidden" aria-label="Office 메뉴">
+          <div class="tree-group">▾ 메일박스</div>
+          <button class="tree-item" type="button" data-menu="soon">받은메일함</button>
+          <button class="tree-item" type="button" data-menu="soon">보낸메일함</button>
+          <div class="tree-group">▾ 주소록</div>
+          <button class="tree-item" type="button" data-menu="soon">개인주소록</button>
+          <button class="tree-item" type="button" data-menu="soon">공용주소록</button>
+          <div class="tree-group">▾ 전자결재</div>
+          <button class="tree-item" type="button" data-menu="soon">결재대기함</button>
+          <button class="tree-item" type="button" data-menu="soon">기안문서함</button>
+          <div class="tree-group">▾ 일정관리</div>
+          <button class="tree-item" type="button" data-menu="soon">내 일정</button>
+          <button class="tree-item" type="button" data-menu="soon">부서 일정</button>
+          <div class="tree-group">▾ 커뮤니티</div>
+          <button class="tree-item" type="button" data-menu="soon">공지사항</button>
+          <button class="tree-item" type="button" data-menu="soon">게시판</button>
+          <div class="tree-group">▾ 클라우드</div>
+          <button class="tree-item" type="button" data-menu="soon">내 드라이브</button>
+          <button class="tree-item" type="button" data-menu="soon">공용 드라이브</button>
+        </nav>
+        <nav class="menu-tree side-panel side-panel--erp hidden" aria-label="ERP 메뉴 트리">
+          <div class="erp-search"><label>Search</label><input type="search" placeholder="메뉴 검색" /><button class="btn-code-down" type="button" title="검색">↓</button></div>
           <div class="tree-group">▾ 영업관리</div>
           <button class="tree-item active" type="button" data-menu="order">업체별수주현황</button>
           <button class="tree-item" type="button" data-menu="quote">견적서관리</button>
@@ -151,22 +200,52 @@
           <button class="tree-item" type="button" data-menu="workorder">작업지시서전표</button>
           <button class="tree-item" type="button" data-menu="soon">작업내역조회</button>
           <button class="tree-item" type="button" data-menu="soon">바코드출력</button>
+          <div class="tree-group">▾ 인사관리</div>
+          <button class="tree-item" type="button" data-menu="soon">근태신청서</button>
+          <div class="tree-group">▾ 자재관리</div>
+          <button class="tree-item" type="button" data-menu="soon">자재입출고현황</button>
+          <div class="tree-group">▾ 품질관리</div>
+          <button class="tree-item" type="button" data-menu="soon">수입검사현황</button>
+          <div class="tree-group">▾ 개발관리</div>
+          <button class="tree-item" type="button" data-menu="soon">개발접수현황</button>
+          <div class="tree-group">▾ 공무관리</div>
+          <button class="tree-item" type="button" data-menu="soon">설비점검현황</button>
           <div class="tree-group">▾ 기준정보</div>
           <button class="tree-item" type="button" data-menu="soon">공정관리</button>
           <button class="tree-item" type="button" data-menu="soon">거래선별단가</button>
           <button class="tree-item" type="button" data-menu="soon">품번별공정관리</button>
+          <div class="tree-group">▾ 분석관리</div>
+          <button class="tree-item" type="button" data-menu="soon">년간판매실적현황(업체별)</button>
+        </nav>
+        <nav class="side-panel side-panel--favorite hidden" aria-label="Favorite 메뉴">
+          <div class="tree-group">외부 링크</div>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>홈페이지</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>웹메일</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>MES</button>
+          <button class="tree-item" type="button" data-menu="soon"><span class="fav-star">★</span>자주 찾는 사이트</button>
         </nav>
         <div class="side-user">
-          <strong>이진표</strong><span>2공장 · 수주 담당</span>
+          <div class="side-user-row"><button class="side-link" type="button">LOGOUT</button><span class="side-hello">HELLO! <strong>이진표</strong>님</span></div>
+          <div class="side-user-links">
+            <button class="side-link" type="button">MES</button>
+            <button class="side-link" type="button">마이페이지</button>
+            <button class="side-link" type="button">전자결재</button>
+            <button class="side-link" type="button">DASHBOARD</button>
+            <button class="side-link" type="button">크로메이트</button>
+          </div>
+          <span>2공장 · 업체별 수주 담당</span>
         </div>
       </aside>
 
       <div class="xerp-content">
         <div class="mdi-tabs" role="tablist" aria-label="열린 화면(MDI)">
-          <button class="mdi-tab" type="button" data-mdi="portal">메인포털</button>
-          <button class="mdi-tab active" type="button" data-mdi="order">업체별수주현황</button>
-          <button class="mdi-tab" type="button" data-mdi="quote">견적서관리</button>
-          <button class="mdi-tab" type="button" data-mdi="workorder">작업지시서전표</button>
+          <button class="mdi-home" type="button" title="홈">⌂</button>
+          <button class="mdi-refresh" type="button" title="새로고침">↻</button>
+          <button class="mdi-tab" type="button" data-mdi="portal">메인포털<span class="mdi-close">×</span></button>
+          <button class="mdi-tab active" type="button" data-mdi="order">업체별수주현황<span class="mdi-close">×</span></button>
+          <button class="mdi-tab" type="button" data-mdi="quote">견적서관리<span class="mdi-close">×</span></button>
+          <button class="mdi-tab" type="button" data-mdi="workorder">작업지시서전표<span class="mdi-close">×</span></button>
+          <button class="mdi-close-all" type="button">전체 닫기</button>
         </div>
 
         <section class="portal-pane hidden" aria-label="메인 포털 대시보드">
@@ -175,16 +254,23 @@
             <span class="portal-head-hint">업무는 좌측 메뉴 또는 MDI 탭에서 여세요</span>
           </div>
           <div class="portal-grid">
-            <article class="portal-card portal-card--me"><h3>내정보</h3><p class="portal-big">이진표</p><p>2공장 · 업체별 수주 담당</p><ul class="portal-list"><li>담당 업무 — 업체별 수주 입력·검수</li><li>확정 — 담당자 확인 후에만</li></ul></article>
-            <article class="portal-card"><h3>KPI</h3><p class="portal-big"><span class="portal-order-count">0</span>건</p><p>현재 모듈 전표 수 (목록과 연동)</p><ul class="portal-list"><li>업체별수주현황 목록과 실시간 연동</li></ul></article>
-            <article class="portal-card"><h3>결재</h3><p class="portal-big">미확정 검수</p><p>확정은 담당자 확인 후에만</p><ul class="portal-list"><li>미확정 전표 검수 대기</li><li>자동 확정하지 않음</li></ul></article>
-            <article class="portal-card"><h3>식단</h3><p class="portal-big">오늘의 식단</p><ul class="portal-list"><li>중식 — 식단 표시 영역</li><li>석식 — 식단 표시 영역</li></ul></article>
-            <article class="portal-card"><h3>커뮤니티</h3><p class="portal-big">공지·게시판</p><ul class="portal-list"><li>공지사항 표시 영역</li><li>게시판 최신 글 표시 영역</li></ul></article>
-            <article class="portal-card"><h3>메일박스</h3><p class="portal-big">받은 메일</p><ul class="portal-list"><li>읽지 않은 메일 표시 영역</li><li>메일함 바로가기 영역</li></ul></article>
-            <article class="portal-card"><h3>캘린더</h3><p class="portal-big">월간 캘린더</p><ul class="portal-list"><li>월간 일정 표시 영역</li></ul></article>
-            <article class="portal-card"><h3>일정</h3><p class="portal-big">오늘 일정</p><ul class="portal-list"><li>오늘 일정 표시 영역</li><li>납기·요청일 확인 영역</li></ul></article>
+            <div class="portal-col">
+              <article class="portal-card portal-card--me"><h3>내 정보</h3><p class="portal-big">이진표</p><p>2공장 · 업체별 수주 담당</p><ul class="portal-list"><li>담당 업무 — 업체별 수주 입력·검수</li><li>확정 — 담당자 확인 후에만</li></ul></article>
+              <article class="portal-card"><h3>오늘의 식단</h3><ul class="portal-list"><li>중식 — 식단 표시 영역</li><li>석식 — 식단 표시 영역</li></ul></article>
+              <article class="portal-card"><h3>날씨</h3><p class="portal-big">맑음</p><ul class="portal-list"><li>기온·강수 표시 영역</li></ul></article>
+              <article class="portal-card"><h3>결재</h3><div class="widget-tabs"><span class="widget-tab active">결재대기</span><span class="widget-tab">기안</span><span class="widget-tab">수신</span></div><ul class="portal-list"><li>미확정 전표 검수 대기</li><li>자동 확정하지 않음</li></ul></article>
+            </div>
+            <div class="portal-col">
+              <article class="portal-card"><h3>커뮤니티</h3><ul class="portal-list"><li>공지사항 표시 영역</li><li>게시판 최신 글 표시 영역</li></ul></article>
+              <article class="portal-card"><h3>KPI</h3><p class="portal-big"><span class="portal-order-count">0</span>건</p><p>현재 모듈 전표 수 (목록과 연동)</p><ul class="portal-list"><li>업체별수주현황 목록과 실시간 연동</li></ul></article>
+              <article class="portal-card"><h3>메일박스</h3><ul class="portal-list"><li>읽지 않은 메일 표시 영역</li><li>메일함 바로가기 영역</li></ul></article>
+            </div>
+            <div class="portal-col">
+              <article class="portal-card"><h3>월 달력</h3><table class="mini-calendar"><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr><tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr><tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr></tbody></table></article>
+              <article class="portal-card"><h3>일정관리</h3><ul class="portal-list"><li>오늘 일정 표시 영역</li><li>납기·요청일 확인 영역</li></ul></article>
+            </div>
           </div>
-          <p class="portal-note">메인포털은 실제 X-ERP 구성(내정보/식단/결재/커뮤니티/KPI/메일박스/캘린더/일정)을 본뜬 프로토타입입니다.</p>
+          <p class="portal-note">메인포털은 실제 X-ERP 구성(내 정보/오늘의 식단/날씨/결재 · 커뮤니티/KPI/메일박스 · 월 달력/일정관리 3열 위젯)을 본뜬 프로토타입입니다.</p>
         </section>
 
     <!-- v4: 기본=업체별수주현황 목록, [상세보기] 시 상세보기 창(대형 모달) 오픈 -->
@@ -199,51 +285,111 @@
           <div class="master-title-group">
             <h2 id="masterTitle">업체별 수주 전표 목록</h2>
             <span id="orderTotalCount" class="count-chip">0</span>
+            <span class="master-title-actions">
+              <button id="btnOpenAiModal" class="btn btn-primary btn-sm" type="button">✨ AI 발주서 등록</button>
+              <button id="btnNewManual" class="btn btn-outline btn-sm" type="button">+ 신규 전표</button>
+            </span>
           </div>
 
-          <div class="master-filters">
-            <select id="filterFactory" title="공장구분 필터">
-              <option value="">전체 공장</option>
-              <option value="1공장">1공장</option>
-              <option value="2공장">2공장</option>
-            </select>
-            <select id="filterStatus" title="상태 필터">
-              <option value="">전체 상태</option>
-              <option value="미확정">미확정</option>
-              <option value="확정">확정</option>
-            </select>
-            <input id="searchCompany" type="search" placeholder="거래선(업체명) 검색..." />
-          </div>
-          <div class="master-filters master-filters--row2">
-            <label class="filter-label">조회기간</label>
-            <input class="filter-date-from" type="date" title="전표일자 시작" />
-            <span class="filter-tilde">~</span>
-            <input class="filter-date-to" type="date" title="전표일자 종료" />
-            <button class="btn btn-secondary btn-sm btn-xerp-search" type="button">검색</button>
-            <button class="btn btn-guard btn-sm btn-xerp-wo-create" type="button" title="선택 전표의 작업지시서 생성 위치로 이동 (확정은 자동 실행하지 않음)">작업지시서생성</button>
-            <button class="btn btn-outline btn-sm btn-xerp-barcode-print" type="button">바코드(인쇄)</button>
-            <button class="btn btn-outline btn-sm btn-xerp-barcode-auto" type="button" aria-pressed="false">바코드(자동)</button>
-            <button id="btnOpenAiModal" class="btn btn-primary btn-sm" type="button">✨ AI 발주서 등록</button>
-            <button id="btnNewManual" class="btn btn-outline btn-sm" type="button">+ 신규 전표</button>
+          <!-- 실제 X-ERP 업체별수주현황 필터: 강철파랑 패널 2줄 -->
+          <div class="master-filters filter-panel">
+            <div class="filter-row filter-row--1">
+              <label class="filter-label">접수일</label>
+              <input class="filter-date-from" type="date" title="접수일 시작" /><span class="filter-cal">📅</span>
+              <span class="filter-tilde">~</span>
+              <input class="filter-date-to" type="date" title="접수일 종료" /><span class="filter-cal">📅</span>
+              <span class="order-only">
+                <label class="filter-label">요청일</label>
+                <input class="filter-req-from" type="date" title="요청일 시작" /><span class="filter-cal">📅</span>
+                <span class="filter-tilde">~</span>
+                <input class="filter-req-to" type="date" title="요청일 종료" /><span class="filter-cal">📅</span>
+                <label class="filter-label">구분</label>
+                <select class="filter-gubun" title="구분"><option value="">전체</option><option>정규</option><option>비정규</option></select><span class="code-tag">[YD]</span>
+              </span>
+              <label class="filter-label">공장</label>
+              <select id="filterFactory" title="공장구분 필터">
+                <option value="">전체 공장</option>
+                <option value="1공장">1공장</option>
+                <option value="2공장">2공장</option>
+              </select><span class="code-tag">[SS]</span>
+              <span class="order-only">
+                <label class="filter-label">담당자</label>
+                <input class="filter-manager" type="text" value="이진표" title="담당자" />
+              </span>
+              <span class="quote-only">
+                <label class="filter-label">확정여부</label>
+                <select id="filterStatus" title="상태 필터">
+                  <option value="">전체 상태</option>
+                  <option value="미확정">미확정</option>
+                  <option value="확정">확정</option>
+                </select><span class="code-tag">[YO]</span>
+              </span>
+              <span class="filter-row-actions">
+                <button class="btn btn-secondary btn-sm btn-xerp-search" type="button">검색</button>
+                <span class="order-only">
+                  <button class="btn btn-guard btn-sm btn-xerp-wo-create" type="button" title="선택 전표의 작업지시서 생성 위치로 이동 (확정은 자동 실행하지 않음)">작업지시서생성</button>
+                  <input class="filter-ship-date" type="date" title="현장출하일" />
+                  <button class="btn btn-secondary btn-sm btn-xerp-ship" type="button">현장출하</button>
+                </span>
+              </span>
+            </div>
+            <div class="filter-row filter-row--2">
+              <label class="filter-label">거래선</label>
+              <input class="filter-company-code" type="text" placeholder="코드" title="거래선 코드" />
+              <button class="btn-code-down" type="button" title="거래선 검색">↓</button>
+              <input id="searchCompany" type="search" placeholder="거래선(업체명) 검색..." />
+              <label class="filter-label">품번</label>
+              <input class="filter-part-code" type="text" placeholder="품번" title="품번 코드" />
+              <button class="btn-code-down" type="button" title="품번 검색">↓</button>
+              <input class="filter-part-name" type="text" readonly placeholder="품명" title="품명" />
+              <span class="order-only">
+                <label class="filter-label">작업지시서</label>
+                <select class="filter-wo-yn" title="작업지시서 여부"><option value="">전체</option><option>발급</option><option>미발급</option></select><span class="code-tag">[YP]</span>
+                <label class="filter-label">출하구분</label>
+                <select class="filter-ship-gubun" title="출하구분"><option value="">전체</option><option>출하</option><option>미출하</option></select>
+                <label class="filter-label">생산완료여부</label>
+                <select class="filter-prod-done" title="생산완료여부"><option value="">전체</option><option>완료</option><option>미완료</option></select>
+              </span>
+              <span class="filter-row-actions order-only">
+                <button class="btn btn-outline btn-sm btn-xerp-barcode-print" type="button">바코드 인쇄</button>
+                <button class="btn btn-outline btn-sm btn-xerp-barcode-auto" type="button" aria-pressed="false">자동</button>
+              </span>
+            </div>
           </div>
         </div>
 
         <div class="master-table-wrap">
           <table class="erp-grid master-grid">
             <thead>
-              <tr>
-                <th style="width: 152px;">전표번호</th>
-                <th style="width: 68px;">공장</th>
-                <th style="min-width: 160px;">거래선(업체명)</th>
-                <th style="width: 112px;">전표일자</th>
-                <th style="width: 112px;">요청일</th>
-                <th id="thMasterWorkOrder" style="width: 105px;">작지번호</th>
-                <th id="thMasterMemo" style="min-width: 170px;">비고(공정명)</th>
-                <th id="thMasterSpecialNote" style="min-width: 200px;">특기사항(호기)</th>
-                <th style="width: 62px;">품목</th>
-                <th style="width: 112px;">총금액</th>
-                <th style="width: 72px;">상태</th>
-                <th style="width: 228px;">작업</th>
+              <tr class="master-head master-head--order">
+                <th style="width:35px;min-width:35px;"><input type="checkbox" class="master-check-all" title="전체 선택" /></th>
+                <th style="width:45px;min-width:45px;">SEQ</th>
+                <th style="width:110px;min-width:110px;">수주번호</th>
+                <th id="thMasterWorkOrder" style="width:125px;min-width:125px;">작지번호</th>
+                <th style="width:90px;min-width:90px;">요청일</th>
+                <th style="width:175px;min-width:175px;">거래선</th>
+                <th style="width:85px;min-width:85px;">제품건수</th>
+                <th style="width:80px;min-width:80px;">상세</th>
+                <th style="width:80px;min-width:80px;">작업</th>
+                <th style="width:65px;min-width:65px;">공장</th>
+                <th style="width:100px;min-width:100px;">공급가액</th>
+                <th style="width:90px;min-width:90px;">생산완료여부</th>
+                <th id="thMasterMemo" style="width:160px;min-width:160px;">비고(공정명)</th>
+                <th id="thMasterSpecialNote" style="width:380px;min-width:380px;">작업비고</th>
+              </tr>
+              <tr class="master-head master-head--quote hidden">
+                <th style="width:45px;min-width:45px;">SEQ</th>
+                <th style="width:90px;min-width:90px;">접수일</th>
+                <th style="width:110px;min-width:110px;">문서번호</th>
+                <th style="width:260px;min-width:260px;">거래선</th>
+                <th style="width:80px;min-width:80px;">상세</th>
+                <th style="width:65px;min-width:65px;">공장</th>
+                <th style="width:80px;min-width:80px;">창고</th>
+                <th style="width:85px;min-width:85px;">총수량</th>
+                <th style="width:100px;min-width:100px;">총금액</th>
+                <th style="width:80px;min-width:80px;">구분</th>
+                <th style="width:200px;min-width:200px;">비고</th>
+                <th style="width:90px;min-width:90px;">확정여부</th>
               </tr>
             </thead>
             <tbody id="orderTableBody">
@@ -251,13 +397,66 @@
             </tbody>
           </table>
         </div>
+        <div class="master-sum-bar" aria-label="공급가액 합계">
+          <span class="msb-label">합계</span>
+          <span class="msb-total">0</span>
+        </div>
         <div class="master-header-form" aria-label="수주 헤더 입력폼">
-          <span class="mhf-label">수주 헤더</span>
-          <span class="mhf-summary">목록에서 전표를 선택하면 헤더가 여기에 표시됩니다. 상세 입력은 [상세보기] 창 아래 폼에서 합니다.</span>
+          <div class="mhf-box">
+            <div class="mhf-col">
+              <div class="mhf-field"><label>수주번호</label><input class="mhf-order-no" type="text" readonly /></div>
+              <div class="mhf-field"><label>거래선</label><input class="mhf-company" type="text" readonly /></div>
+              <div class="mhf-field"><label>접수구분</label><select class="mhf-recv-gubun"><option>유선</option><option>방문</option><option>메일</option></select><span class="code-tag">[Q5]</span></div>
+              <div class="mhf-field"><label>창고</label><select class="mhf-warehouse"><option>본사</option><option>2공장</option></select><span class="code-tag">[Y8]</span></div>
+              <div class="mhf-field"><label>생산의뢰일</label><input class="mhf-prod-date" type="date" /><span class="filter-cal">📅</span></div>
+            </div>
+            <div class="mhf-col">
+              <div class="mhf-field"><label>접수일</label><input class="mhf-doc-date" type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>공장</label><select class="mhf-factory"><option>2공장</option><option>1공장</option><option>3공장</option></select><span class="code-tag">[SS]</span></div>
+              <div class="mhf-field"><label>납품구분</label><select class="mhf-delivery-gubun"><option>정규</option><option>비정규</option></select><span class="code-tag">[YD]</span></div>
+              <div class="mhf-field"><label>담당자</label><input class="mhf-manager" type="text" value="이진표" /></div>
+              <div class="mhf-field"><label>비고</label><input class="mhf-memo" type="text" readonly /></div>
+            </div>
+          </div>
+          <p class="mhf-summary">목록에서 전표를 선택하면 헤더가 여기에 표시됩니다. 상세 입력은 [상세보기] 창 아래 폼에서 합니다.</p>
           <span class="mhf-actions">
             <button class="btn btn-secondary btn-sm btn-mhf-save" type="button">저장</button>
             <button class="btn btn-outline btn-sm btn-mhf-new" type="button">신규</button>
             <button class="btn btn-danger-outline btn-sm btn-mhf-delete" type="button">삭제</button>
+          </span>
+        </div>
+        <div class="quote-header-form" aria-label="견적 헤더 입력폼">
+          <div class="mhf-box mhf-box--quote">
+            <div class="mhf-col">
+              <div class="mhf-field"><label>문서번호</label><input class="qhf-doc-no" type="text" readonly /></div>
+              <div class="mhf-field"><label>거래선</label><input class="qhf-company" type="text" readonly /></div>
+              <div class="mhf-field"><label>전화</label><input type="text" /></div>
+              <div class="mhf-field"><label>공장구분</label><select><option>2공장</option><option>1공장</option></select><span class="code-tag">[SS]</span></div>
+              <div class="mhf-field"><label>구분</label><select><option>견적</option><option>개발</option></select></div>
+              <div class="mhf-field"><label>공정구분</label><input type="text" /></div>
+              <div class="mhf-field"><label>제출일</label><input type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>양산시점</label><input type="text" /></div>
+              <div class="mhf-field"><label>개발접수일</label><input type="date" /><span class="filter-cal">📅</span></div>
+            </div>
+            <div class="mhf-col">
+              <div class="mhf-field"><label>접수일</label><input class="qhf-doc-date" type="date" /><span class="filter-cal">📅</span></div>
+              <div class="mhf-field"><label>담당자</label><input type="text" value="이진표" /></div>
+              <div class="mhf-field"><label>팩스</label><input type="text" /></div>
+              <div class="mhf-field"><label>창고</label><select><option>본사</option><option>2공장</option></select><span class="code-tag">[Y8]</span></div>
+              <div class="mhf-field"><label>첨부파일</label><input type="text" readonly placeholder="첨부 없음" /></div>
+              <div class="mhf-field"><label>수주유무</label><select><option>무</option><option>유</option></select></div>
+              <div class="mhf-field"><label>예상수량</label><input type="text" /></div>
+              <div class="mhf-field"><label>비고</label><input class="qhf-memo" type="text" readonly /></div>
+              <div class="mhf-field"><label>개발요청일</label><input type="date" /><span class="filter-cal">📅</span></div>
+            </div>
+          </div>
+          <span class="mhf-actions">
+            <button class="btn btn-success btn-sm btn-qhf-confirm" type="button">확정</button>
+            <button class="btn btn-secondary btn-sm btn-qhf-copy" type="button">복사</button>
+            <button class="btn btn-secondary btn-sm btn-qhf-save" type="button">저장</button>
+            <button class="btn btn-outline btn-sm btn-qhf-new" type="button">신규</button>
+            <button class="btn btn-danger-outline btn-sm btn-qhf-delete" type="button">삭제</button>
+            <button class="btn btn-secondary btn-sm btn-qhf-print" type="button">인쇄</button>
           </span>
         </div>
       </section>
@@ -268,6 +467,7 @@
           <button class="btn-back-to-list" type="button" title="전표 목록으로 돌아가기">← 목록으로</button>
           <span class="sheet-tag">상세보기</span>
           <span class="sheet-title-text">수주 상세보기 창</span><span class="sheet-hint">품목 그리드 + 아래 입력 폼 · [저장/신규/삭제]</span>
+          <button class="btn-detail-close" type="button" title="창닫기">✕ 창닫기</button>
         </div>
         <div id="emptyDetailState" class="empty-detail">
           <div class="empty-icon">📋</div>
@@ -359,26 +559,43 @@
             <table class="erp-grid items-table">
               <thead>
                 <tr>
-                  <th style="width: 42px;">SEQ</th>
-                  <th style="width: 132px;">요청일</th>
-                  <th style="width: 150px;">거래선</th>
-                  <th style="width: 120px;">품번</th>
-                  <th style="width: 170px;">품명</th>
-                  <th style="width: 220px;">규격</th>
-                  <th style="width: 115px;">공정</th>
-                  <th style="width: 78px;">재질</th>
-                  <th style="width: 64px;">수량</th>
-                  <th style="width: 88px;">단가</th>
-                  <th style="width: 96px;">금액</th>
-                  <th style="min-width: 220px;">특기사항</th>
-                  <th style="width: 150px;">특기사항2</th>
-                  <th style="width: 64px;">삭제</th>
+                  <th style="width:45px;min-width:45px;">SEQ</th>
+                  <th style="width:90px;min-width:90px;">요청일</th>
+                  <th style="width:150px;min-width:150px;">거래선</th>
+                  <th style="width:120px;min-width:120px;">품번</th>
+                  <th style="width:170px;min-width:170px;">품명</th>
+                  <th style="width:220px;min-width:220px;">규격</th>
+                  <th style="width:64px;min-width:64px;">수량</th>
+                  <th style="width:88px;min-width:88px;">단가</th>
+                  <th style="width:115px;min-width:115px;">공정</th>
+                  <th style="width:220px;min-width:220px;">특기사항</th>
+                  <th style="width:150px;min-width:150px;">특기사항2</th>
+                  <th style="width:78px;min-width:78px;">재질</th>
+                  <th style="width:96px;min-width:96px;">금액</th>
+                  <th style="width:50px;min-width:50px;">삭제</th>
                 </tr>
               </thead>
               <tbody id="itemsTableBody">
                 <!-- JS로 렌더링 -->
               </tbody>
             </table>
+          </div>
+
+          <div class="detail-extra-form" aria-label="품목 입력 폼">
+            <div class="mhf-field"><label>요청일</label><input class="dxf-req-date" type="date" /><span class="filter-cal">📅</span></div>
+            <div class="mhf-field"><label>품번</label><input type="text" placeholder="품번" /><button class="btn-code-down" type="button" title="품번 검색">↓</button><input type="text" readonly placeholder="품명" /></div>
+            <div class="mhf-field"><label>공정라인선택</label><select><option>선택</option><option>아연도금</option><option>무전해니켈</option><option>카드뮴</option><option>크롬도금</option></select></div>
+            <div class="mhf-field"><label>발주수량</label><input type="number" min="0" /></div>
+            <div class="mhf-field"><label>특기사항</label><input class="dxf-note" type="text" placeholder="호기" /></div>
+            <div class="mhf-field"><label>특기사항2</label><input type="text" /></div>
+            <div class="mhf-field"><label>소재 LOTNO</label><input type="text" /></div>
+            <div class="mhf-field"><label>작업지시구분</label><select><option>일반</option><option>긴급</option></select><span class="code-tag">[J1]</span></div>
+            <div class="mhf-field"><label>생산구분</label><select><option>정규</option><option>샘플</option></select><span class="code-tag">[PG]</span></div>
+          </div>
+          <div class="detail-bottom-actions">
+            <button class="btn btn-secondary btn-sm btn-detail-save" type="button">저장</button>
+            <button class="btn btn-outline btn-sm btn-detail-new2" type="button">신규</button>
+            <button class="btn btn-danger-outline btn-sm btn-detail-delete" type="button">삭제</button>
           </div>
 
           <!-- 합계 푸터 -->
@@ -553,11 +770,12 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="../mock-api.js"></script>
-  <script src="./app.js?v=bonmyu1"></script>
+  <script src="./app.js?v=bonmyu6"></script>
   <script>
-    // 본뮤 v5: 피클 검수 보완 — 행별 작지/상세 연결 강화, 상단 중복 탭 숨김, 포털 전면 (app.js·기존 id 108개 무변경, 신규 id 없음)
+    // 본뮤 v6: 실제 X-ERP 검토 반영 — 포털/필터/그리드 컬럼·셀 색상/헤더 폼/상세 팝업 (app.js·기존 id 108개 무변경, 신규 id 없음)
     (function () {
       function $(sel) { return document.querySelector(sel); }
+      function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
       function toast(msg) {
         var box = document.getElementById("toastContainer"); if (!box) return;
         var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
@@ -565,59 +783,98 @@
       }
       function openDetail() { document.body.classList.add("detail-open"); }
       function closeDetail() { document.body.classList.remove("detail-open"); }
+      function currentModule() {
+        return document.getElementById("tabQuoteManage").classList.contains("active") ? "quote" : "order";
+      }
+      function syncModuleChrome() {
+        var quote = currentModule() === "quote";
+        document.body.classList.toggle("quote-mode", quote);
+        var oh = $(".master-head--order"), qh = $(".master-head--quote");
+        if (oh) oh.classList.toggle("hidden", quote);
+        if (qh) qh.classList.toggle("hidden", !quote);
+        var tag = $(".master-pane .sheet-tag"), title = $(".master-pane .sheet-title-text");
+        if (tag) tag.textContent = quote ? "견적" : "수주";
+        if (title) title.textContent = quote ? "견적서관리" : "업체별수주현황";
+      }
 
-      /* --- 1/4 포털 셸: MDI 탭 / 좌측 메뉴 --- */
+      /* --- 1/4 포털 셸: 사이드바 탭 / MDI 탭 / 좌측 메뉴 --- */
       function showPortal(on) {
         document.body.classList.toggle("portal-open", on);
         $(".portal-pane").classList.toggle("hidden", !on);
         $(".erp-workspace").classList.toggle("hidden", on);
-        document.querySelectorAll(".mdi-tab").forEach(function (b) {
-          b.classList.toggle("active", on ? b.dataset.mdi === "portal" : b.dataset.mdi !== "portal" && b.dataset.mdi === currentModule());
+        $$(".mdi-tab").forEach(function (b) {
+          b.classList.toggle("active", on ? b.dataset.mdi === "portal" : b.dataset.mdi === currentModule());
         });
         if (on) $(".portal-order-count").textContent = document.getElementById("orderTotalCount").textContent;
-      }
-      function currentModule() {
-        return document.getElementById("tabQuoteManage").classList.contains("active") ? "quote" : "order";
       }
       function gotoModule(which) {
         showPortal(false); closeDetail();
         document.getElementById(which === "quote" ? "tabQuoteManage" : "tabOrderStatus").click();
-        document.querySelectorAll(".mdi-tab").forEach(function (b) { b.classList.toggle("active", b.dataset.mdi === which); });
-        document.querySelectorAll(".tree-item").forEach(function (b) { b.classList.toggle("active", b.dataset.menu === which); });
+        $$(".mdi-tab").forEach(function (b) { b.classList.toggle("active", b.dataset.mdi === which); });
+        $$(".tree-item").forEach(function (b) { b.classList.toggle("active", b.dataset.menu === which); });
+        setTimeout(syncModuleChrome, 60);
       }
       function gotoWorkOrder() {
         var printBtn = document.getElementById("btnPrintWorkOrder");
         if (printBtn && !printBtn.classList.contains("hidden")) { printBtn.click(); return; }
         toast("작업지시서전표: 작지번호가 발급된 전표를 [작지번호] 버튼으로 여세요. (미발급 전표는 확정 후 생성)");
       }
-      document.querySelectorAll(".mdi-tab").forEach(function (b) {
-        b.addEventListener("click", function () {
+      $$(".mdi-tab").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          if (e.target.classList.contains("mdi-close")) { e.stopPropagation(); showPortal(true); return; }
           if (b.dataset.mdi === "portal") showPortal(true);
           else if (b.dataset.mdi === "workorder") gotoWorkOrder();
           else gotoModule(b.dataset.mdi);
         });
       });
-      document.querySelectorAll(".tree-item").forEach(function (b) {
+      var mdiHome = $(".mdi-home"), mdiRefresh = $(".mdi-refresh"), mdiCloseAll = $(".mdi-close-all");
+      if (mdiHome) mdiHome.addEventListener("click", function () { showPortal(true); });
+      if (mdiRefresh) mdiRefresh.addEventListener("click", function () { toast("새로고침했습니다."); syncModuleChrome(); decorateRows(); });
+      if (mdiCloseAll) mdiCloseAll.addEventListener("click", function () { closeDetail(); showPortal(true); });
+      $$(".tree-item").forEach(function (b) {
         b.addEventListener("click", function () {
           if (b.dataset.menu === "order" || b.dataset.menu === "quote") gotoModule(b.dataset.menu);
           else if (b.dataset.menu === "workorder") gotoWorkOrder();
           else toast("프로토타입 범위 밖 메뉴입니다. 실제 X-ERP 메뉴 구성만 본떴어요.");
         });
       });
-      document.querySelectorAll(".side-tab").forEach(function (b) {
+      $$(".side-tab").forEach(function (b) {
         b.addEventListener("click", function () {
-          document.querySelectorAll(".side-tab").forEach(function (x) { x.classList.toggle("active", x === b); });
-          if (b.dataset.sideTab !== "ERP") toast(b.dataset.sideTab + " 메뉴는 프로토타입에서 구성만 표시합니다.");
+          $$(".side-tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+          var key = b.dataset.sideTab.toLowerCase();
+          $$(".side-panel").forEach(function (panel) {
+            panel.classList.toggle("hidden", !panel.classList.contains("side-panel--" + key));
+          });
         });
       });
+      $$(".topbar-icon,.topbar-hamburger,.side-link").forEach(function (b) {
+        b.addEventListener("click", function () { toast(b.textContent.trim() + " — 프로토타입에서는 구성만 표시합니다."); });
+      });
+      var collapseBtn = $(".topbar-collapse");
+      if (collapseBtn) collapseBtn.addEventListener("click", function () {
+        var off = document.body.classList.toggle("side-collapsed");
+        collapseBtn.innerHTML = off ? "&gt;&gt;" : "&lt;&lt;";
+      });
+      $$(".btn-code-down").forEach(function (b) {
+        b.addEventListener("click", function () { toast("코드 검색 팝업 위치입니다. (프로토타입)"); });
+      });
 
-      /* --- 2/4 업체별수주현황: 행별 [작지번호][상세보기][작업내역] --- */
+      /* --- 2/4 업체별수주현황 / 견적서관리 그리드: 실제 컬럼 순서로 행 변환 --- */
       var tbody = document.getElementById("orderTableBody");
+      function cellText(td) { return td ? td.textContent.trim() : ""; }
+      function makeTd(cls, text) {
+        var td = document.createElement("td"); td.className = cls; td.textContent = text; return td;
+      }
+      function makeBtn(label, cls, title, fn) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn btn-xs btn-row-action " + cls;
+        btn.textContent = label; btn.title = title;
+        btn.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
+        return btn;
+      }
       function openWorkOrderSheet(tr) {
-        /* 작지번호 클릭 → 해당 전표 선택 완료를 기다렸다가 A4 바코드 작지전표 즉시 오픈.
-           이전 전표의 인쇄 버튼을 잘못 누르지 않도록 전표번호 일치를 확인한다. */
-        var orderNo = (tr.cells[0].textContent || "").replace(/AI\s*$/, "").trim();
-        var woNo = tr.cells.length >= 11 ? (tr.cells[5].textContent || "").trim() : "";
+        var orderNo = tr.dataset.orderNo || "";
+        var woNo = tr.dataset.woNo || "";
         if (!woNo || woNo === "-") {
           toast("작지번호 미발급 전표입니다. 확정 후 [작업지시서 생성]으로 발급하세요. (자동 확정하지 않음)");
           return;
@@ -635,84 +892,159 @@
         })();
       }
       function decorateRows() {
+        syncModuleChrome();
+        var seq = 0, total = 0;
         tbody.querySelectorAll("tr").forEach(function (tr) {
-          if (tr.dataset.xerpDecorated || tr.cells.length < 5) return;
-          tr.dataset.xerpDecorated = "1";
-          /* 작지번호 셀 자체를 클릭 버튼으로 (발급된 경우) */
-          if (tr.cells.length >= 11) {
-            var woCell = tr.cells[5], woNo = (woCell.textContent || "").trim();
-            if (woNo && woNo !== "-") {
-              woCell.textContent = "";
-              var woBtn = document.createElement("button");
-              woBtn.type = "button"; woBtn.className = "btn-wo-link"; woBtn.textContent = woNo;
-              woBtn.title = "클릭하면 A4 바코드 작업지시서전표가 열립니다";
-              woBtn.addEventListener("click", function (e) { e.stopPropagation(); openWorkOrderSheet(tr); });
-              woCell.appendChild(woBtn);
+          if (tr.cells.length < 9) return;
+          seq += 1;
+          if (!tr.dataset.xerpDecorated) {
+            tr.dataset.xerpDecorated = "1";
+            var isOrder = tr.cells.length >= 11;
+            var c = Array.prototype.slice.call(tr.cells);
+            var tdOrderNo = c[0], tdFactory = c[1], tdCompany = c[2], tdDocDate = c[3], tdReqDate = c[4];
+            var tdWo = isOrder ? c[5] : null;
+            var tdMemo = isOrder ? c[6] : c[5];
+            var tdSpecial = isOrder ? c[7] : null;
+            var tdItem = isOrder ? c[8] : c[6];
+            var tdAmount = isOrder ? c[9] : c[7];
+            var tdStatus = isOrder ? c[10] : c[8];
+            tr.dataset.orderNo = cellText(tdOrderNo).replace(/AI\s*$/, "").trim();
+            tr.dataset.woNo = tdWo ? cellText(tdWo) : "";
+            tr.dataset.docDate = cellText(tdDocDate);
+            tr.dataset.reqDate = cellText(tdReqDate);
+            tr.dataset.company = cellText(tdCompany);
+            tr.dataset.factory = cellText(tdFactory);
+            tr.dataset.memo = cellText(tdMemo);
+            tr.dataset.special = tdSpecial ? cellText(tdSpecial) : "";
+            tr.dataset.itemCount = cellText(tdItem);
+            tr.dataset.amount = cellText(tdAmount);
+            tr.dataset.status = cellText(tdStatus);
+            tdCompany.classList.add("cell-company-name");
+            tdAmount.classList.add("cell-amount-pink");
+            tdItem.classList.add("cell-qty-cyan");
+            var tdDetail = document.createElement("td"); tdDetail.className = "row-actions cell-center";
+            tdDetail.appendChild(makeBtn("상세보기", "btn-row-action--detail", "상세보기 팝업 열기", function () { tr.click(); openDetail(); }));
+            var ordered;
+            if (isOrder) {
+              var tdCheck = document.createElement("td"); tdCheck.className = "cell-center";
+              var chk = document.createElement("input"); chk.type = "checkbox"; chk.className = "row-check";
+              chk.addEventListener("click", function (e) { e.stopPropagation(); });
+              tdCheck.appendChild(chk);
+              if (tdWo && tr.dataset.woNo && tr.dataset.woNo !== "-") {
+                tdWo.textContent = "";
+                var woBtn = document.createElement("button");
+                woBtn.type = "button"; woBtn.className = "btn-wo-link"; woBtn.textContent = tr.dataset.woNo;
+                woBtn.title = "클릭하면 A4 바코드 작업지시서전표가 열립니다";
+                woBtn.addEventListener("click", function (e) { e.stopPropagation(); openWorkOrderSheet(tr); });
+                tdWo.appendChild(woBtn);
+              }
+              var tdHistory = document.createElement("td"); tdHistory.className = "row-actions cell-center";
+              tdHistory.appendChild(makeBtn("작업내역", "btn-row-action--history", "작업내역 팝업 열기", function () { showHistory(tr); }));
+              var tdWorkMemo = tdSpecial || makeTd("", "-");
+              tdWorkMemo.classList.add("cell-work-memo");
+              if (tr.dataset.special && tr.dataset.special !== "-") {
+                tdWorkMemo.textContent = "호기 " + tr.dataset.special +
+                  (tr.dataset.memo && tr.dataset.memo !== "-" ? " · " + tr.dataset.memo : "");
+              }
+              tdDocDate.remove(); /* 실제 그리드에는 접수일 열 없음 (dataset에 보관) */
+              ordered = [tdCheck, makeTd("cell-center cell-seq", ""), tdOrderNo, tdWo, tdReqDate,
+                         tdCompany, tdItem, tdDetail, tdHistory, tdFactory, tdAmount, tdStatus,
+                         tdMemo, tdWorkMemo];
+            } else {
+              tdReqDate.remove(); /* 견적 그리드에는 요청일 열 없음 (dataset에 보관) */
+              ordered = [makeTd("cell-center cell-seq", ""), tdDocDate, tdOrderNo, tdCompany, tdDetail,
+                         tdFactory, makeTd("cell-center", "본사"), tdItem, tdAmount,
+                         makeTd("cell-center", "견적"), tdMemo, tdStatus];
             }
+            ordered.forEach(function (td) { tr.appendChild(td); });
           }
-          var td = document.createElement("td"); td.className = "row-actions";
-          [["작지번호", "wo"], ["상세보기", "detail"], ["작업내역", "history"]].forEach(function (pair) {
-            var btn = document.createElement("button");
-            btn.type = "button"; btn.className = "btn btn-xs btn-row-action btn-row-action--" + pair[1];
-            btn.textContent = pair[0];
-            btn.title = pair[1] === "wo" ? "A4 바코드 작업지시서전표 열기"
-                      : pair[1] === "detail" ? "상세보기 팝업 열기" : "작업내역 팝업 열기";
-            btn.addEventListener("click", function (e) {
-              e.stopPropagation();
-              if (pair[1] === "detail") { tr.click(); openDetail(); }
-              else if (pair[1] === "wo") { openWorkOrderSheet(tr); }
-              else { showHistory(tr); }
-            });
-            td.appendChild(btn);
-          });
-          tr.appendChild(td);
+          var seqCell = tr.querySelector(".cell-seq");
+          if (seqCell) seqCell.textContent = String(seq);
+          var amt = Number(String(tr.dataset.amount || "").replace(/[^0-9.-]/g, ""));
+          if (!isNaN(amt) && tr.style.display !== "none") total += amt;
         });
+        var sumEl = $(".msb-total");
+        if (sumEl) sumEl.textContent = total.toLocaleString("ko-KR");
         syncHeaderForm();
       }
       function showHistory(tr) {
         closeHistory();
-        var cells = Array.prototype.map.call(tr.cells, function (c) { return c.textContent.trim(); });
         var panel = document.createElement("div"); panel.className = "history-panel";
         panel.innerHTML = "<div class='history-head'><strong>작업내역</strong><button type='button' class='btn-icon-clear history-close'>✕</button></div>" +
-          "<dl><dt>전표번호</dt><dd></dd><dt>거래선</dt><dd></dd><dt>전표일자 / 요청일</dt><dd></dd>" +
-          "<dt>작지번호</dt><dd></dd><dt>비고(공정명)</dt><dd></dd><dt>특기사항(호기)</dt><dd></dd>" +
-          "<dt>품목 / 총금액 / 상태</dt><dd></dd></dl>" +
+          "<dl><dt>수주번호</dt><dd></dd><dt>거래선</dt><dd></dd><dt>접수일 / 요청일</dt><dd></dd>" +
+          "<dt>작지번호</dt><dd></dd><dt>비고(공정명)</dt><dd></dd><dt>작업비고(호기)</dt><dd></dd>" +
+          "<dt>제품건수 / 공급가액 / 상태</dt><dd></dd></dl>" +
           "<p class='history-note'>실제 X-ERP [작업내역] 팝업 구성 프로토타입 — 공정별 진행 이력은 백엔드 연동 시 표시됩니다.</p>";
-        var vals = [cells[0], cells[2], (cells[3] || "") + " / " + (cells[4] || ""), cells[5], cells[6], cells[7],
-                    (cells[8] || "") + " · " + (cells[9] || "") + " · " + (cells[10] || "")];
+        var vals = [tr.dataset.orderNo, tr.dataset.company,
+                    (tr.dataset.docDate || "") + " / " + (tr.dataset.reqDate || ""),
+                    tr.dataset.woNo, tr.dataset.memo, tr.dataset.special,
+                    (tr.dataset.itemCount || "") + " · " + (tr.dataset.amount || "") + " · " + (tr.dataset.status || "")];
         panel.querySelectorAll("dd").forEach(function (dd, i) { dd.textContent = vals[i] || "-"; });
         panel.querySelector(".history-close").addEventListener("click", closeHistory);
         document.body.appendChild(panel);
       }
       function closeHistory() { var p = $(".history-panel"); if (p) p.remove(); }
       if (tbody) {
-        tbody.addEventListener("click", function (e) { if (e.target.closest("tr")) openDetail(); });
+        tbody.addEventListener("click", function (e) {
+          if (e.target.closest("tr") && !e.target.closest(".row-check")) openDetail();
+        });
         new MutationObserver(decorateRows).observe(tbody, { childList: true });
         decorateRows();
       }
+      var checkAll = $(".master-check-all");
+      if (checkAll) checkAll.addEventListener("change", function () {
+        $$(".row-check").forEach(function (chk) { chk.checked = checkAll.checked; });
+      });
 
-      /* 목록 하단 수주 헤더 폼 요약 + [저장/신규/삭제] */
+      /* 하단 헤더 폼 동기화 + [저장/신규/삭제] */
+      function setVal(sel, val) { var el = $(sel); if (el) el.value = val || ""; }
       function syncHeaderForm() {
-        var summary = $(".mhf-summary"); if (!summary) return;
         var no = document.getElementById("detailOrderNo").textContent.trim();
         var company = document.getElementById("editCompanyName").value.trim();
+        var code = document.getElementById("editCompanyCode").value.trim();
         var status = document.getElementById("detailStatusBadge").textContent.trim();
-        if (company) summary.textContent = no + " · " + company + " · " + status +
+        setVal(".mhf-order-no", no);
+        setVal(".mhf-company", (code ? "[" + code + "] " : "") + company);
+        setVal(".mhf-doc-date", document.getElementById("editDocDate").value);
+        setVal(".mhf-prod-date", document.getElementById("editDocDate").value);
+        setVal(".mhf-factory", document.getElementById("editFactory").value);
+        setVal(".mhf-memo", document.getElementById("editMemo").value);
+        setVal(".qhf-doc-no", no);
+        setVal(".qhf-company", (code ? "[" + code + "] " : "") + company);
+        setVal(".qhf-doc-date", document.getElementById("editDocDate").value);
+        setVal(".qhf-memo", document.getElementById("editMemo").value);
+        setVal(".dxf-req-date", document.getElementById("editRequestDate").value);
+        setVal(".dxf-note", document.getElementById("editSpecialNote").value);
+        var summary = $(".mhf-summary");
+        if (summary && company) summary.textContent = no + " · " + company + " · " + status +
           " — 상세 입력은 [상세보기] 창 아래 폼에서, 저장은 이 바에서도 가능합니다.";
       }
-      $(".btn-mhf-save").addEventListener("click", function () { document.getElementById("btnSaveOrder").click(); });
-      $(".btn-mhf-new").addEventListener("click", function () { document.getElementById("btnNewManual").click(); });
-      $(".btn-mhf-delete").addEventListener("click", function () { document.getElementById("btnDeleteOrder").click(); });
-      $(".btn-detail-new").addEventListener("click", function () { document.getElementById("btnNewManual").click(); });
+      function wire(sel, targetId) {
+        var el = $(sel);
+        if (el) el.addEventListener("click", function () { document.getElementById(targetId).click(); });
+      }
+      wire(".btn-mhf-save", "btnSaveOrder"); wire(".btn-mhf-new", "btnNewManual"); wire(".btn-mhf-delete", "btnDeleteOrder");
+      wire(".btn-qhf-confirm", "btnConfirmOrder"); wire(".btn-qhf-save", "btnSaveOrder");
+      wire(".btn-qhf-new", "btnNewManual"); wire(".btn-qhf-delete", "btnDeleteOrder");
+      wire(".btn-detail-save", "btnSaveOrder"); wire(".btn-detail-delete", "btnDeleteOrder");
+      wire(".btn-detail-new", "btnNewManual"); wire(".btn-detail-new2", "btnNewManual");
+      var qCopy = $(".btn-qhf-copy"), qPrint = $(".btn-qhf-print"), shipBtn = $(".btn-xerp-ship");
+      if (qCopy) qCopy.addEventListener("click", function () { toast("견적 복사 위치입니다. (프로토타입)"); });
+      if (qPrint) qPrint.addEventListener("click", function () { toast("견적 인쇄 위치입니다. (프로토타입)"); });
+      if (shipBtn) shipBtn.addEventListener("click", function () { toast("현장출하 처리 위치입니다. (프로토타입 — 실제 출하 확정은 하지 않음)"); });
 
-      /* 2줄 검색필터: 조회기간(전표일자) + [검색/작업지시서생성/바코드] */
+      /* 2줄 검색필터 */
       function applyPeriod() {
         var from = $(".filter-date-from").value, to = $(".filter-date-to").value;
+        var rFrom = $(".filter-req-from") ? $(".filter-req-from").value : "";
+        var rTo = $(".filter-req-to") ? $(".filter-req-to").value : "";
         tbody.querySelectorAll("tr").forEach(function (tr) {
-          if (tr.cells.length < 5) return;
-          var d = tr.cells[3].textContent.trim();
-          tr.style.display = ((!from || d >= from) && (!to || d <= to)) ? "" : "none";
+          if (!tr.dataset.docDate) return;
+          var d = tr.dataset.docDate, r = tr.dataset.reqDate || "";
+          tr.style.display = ((!from || d >= from) && (!to || d <= to) &&
+                              (!rFrom || r >= rFrom) && (!rTo || r <= rTo)) ? "" : "none";
         });
+        decorateRows();
       }
       $(".btn-xerp-search").addEventListener("click", function () {
         ["filterFactory", "filterStatus", "searchCompany"].forEach(function (id) {
@@ -721,8 +1053,8 @@
         setTimeout(applyPeriod, 350); toast("검색 조건을 적용했습니다.");
       });
       $(".btn-xerp-wo-create").addEventListener("click", function () {
-        var active = tbody.querySelector("tr.active-row") || tbody.querySelector("tr");
-        if (!active || active.cells.length < 5) { toast("먼저 목록에서 전표를 선택하세요."); return; }
+        var active = tbody.querySelector("tr.active-row") || tbody.querySelector("tr[data-order-no]");
+        if (!active) { toast("먼저 목록에서 전표를 선택하세요."); return; }
         active.click(); openDetail();
         setTimeout(function () {
           var b = document.getElementById("btnWorkOrderCreate");
@@ -748,27 +1080,32 @@
         }
       }).observe(document.getElementById("btnPrintWorkOrder"), { attributes: true, attributeFilter: ["class"] });
 
-      /* --- 3/4 상세보기 창: 거래선/특기사항2 열 보강 --- */
+      /* --- 3/4 상세보기 창: 실제 컬럼 순서로 품목 행 변환 --- */
       var itemsBody = document.getElementById("itemsTableBody");
       function decorateItems() {
         var company = document.getElementById("editCompanyName").value.trim();
         var special = document.getElementById("editSpecialNote").value.trim();
         itemsBody.querySelectorAll("tr").forEach(function (tr) {
-          if (tr.dataset.xerpDecorated || tr.cells.length < 10) return;
+          if (tr.dataset.xerpDecorated || tr.cells.length < 12) return;
           tr.dataset.xerpDecorated = "1";
-          var tdCompany = document.createElement("td"); tdCompany.className = "cell-company";
-          tdCompany.textContent = company || "-";
-          tr.insertBefore(tdCompany, tr.cells[2]);
-          var tdNote2 = document.createElement("td"); tdNote2.className = "cell-note2";
-          tdNote2.textContent = special || "-";
-          tr.insertBefore(tdNote2, tr.cells[tr.cells.length - 1]);
+          var c = Array.prototype.slice.call(tr.cells);
+          /* app.js: SEQ/요청일/품번/품명/규격/공정/재질/수량/단가/금액/비고/삭제
+             실제 : SEQ/요청일/거래선/품번/품명/규격/수량/단가/공정/특기사항/특기사항2/재질/금액/삭제 */
+          var tdCompany = makeTd("cell-company-name", company || "-");
+          var tdNote2 = makeTd("cell-note2", special || "-");
+          c[2].classList.add("cell-part-no");
+          c[3].classList.add("cell-part-name");
+          c[7].classList.add("cell-qty-pink");
+          c[9].classList.add("cell-amount-pink");
+          [c[0], c[1], tdCompany, c[2], c[3], c[4], c[7], c[8], c[5], c[10], tdNote2, c[6], c[9], c[11]]
+            .forEach(function (td) { tr.appendChild(td); });
         });
         syncHeaderForm();
       }
       if (itemsBody) new MutationObserver(decorateItems).observe(itemsBody, { childList: true });
 
       /* 상세보기 창 닫기/복귀 */
-      document.querySelectorAll(".btn-back-to-list").forEach(function (b) { b.addEventListener("click", closeDetail); });
+      $$(".btn-back-to-list,.btn-detail-close").forEach(function (b) { b.addEventListener("click", closeDetail); });
       var btnNew = document.getElementById("btnNewManual");
       if (btnNew) btnNew.addEventListener("click", function () { setTimeout(openDetail, 350); });
       document.addEventListener("keydown", function (e) {
@@ -778,6 +1115,7 @@
               !document.querySelector(".modal-backdrop:not(.hidden)")) closeDetail();
         }
       });
+      syncModuleChrome();
     })();
   </script>
 </body>
