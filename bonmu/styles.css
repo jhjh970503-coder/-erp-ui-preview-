@@ -1,5 +1,5 @@
 /* =========================================================
-   동진금속 X-ERP 프로토타입 — 본뮤 시안 v2
+   동진금속 X-ERP 프로토타입 — 본뮤 시안 v3
    v2: 피클 미리보기 피드백 반영 — 상세 요청일 한 줄 고정,
    삭제 열 잘림 해소, 전표번호·날짜 열 너비 확보, 단가 0 행 강조
    Steel & Copper · 모던 B2B SaaS · X-ERP 2단 시트
@@ -292,3 +292,26 @@ button,input,select,textarea{font:inherit;color:inherit}
   .erp-workspace{padding:0}
   .erp-sheet-box{box-shadow:none;border:0}
 }
+
+/* =========================================================
+   v3 화면 전환: 기본 = SHEET 1 목록 100% 풀화면
+   행 클릭 시 SHEET 2 상세 풀사이즈 전환, [← 목록으로] 복귀
+   (동시 배치 제거 — 진표님 피드백 반영)
+   ========================================================= */
+.erp-workspace{max-width:none;min-height:0}
+.master-pane{flex:1;min-height:0}
+.master-table-wrap{flex:1;max-height:none;min-height:0}
+.sheet-hint{margin-left:auto;font-size:11.5px;font-weight:600;color:#9db4d0;white-space:nowrap}
+/* 상세는 기본 숨김 — 목록만 풀화면 */
+.detail-pane{display:none}
+body.detail-open .master-pane{display:none}
+body.detail-open .detail-pane{display:flex;flex:1;min-height:0;animation:detailIn .18s ease-out}
+body.detail-open .detail-content{display:flex;flex-direction:column;flex:1;min-height:0}
+body.detail-open .table-wrap{flex:1;max-height:none;min-height:0}
+@keyframes detailIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn-back-to-list{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.14);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:background .15s}
+.btn-back-to-list:hover{background:rgba(255,255,255,.3)}
+.btn-back-to-list:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+@media print{body.detail-open .detail-pane{display:flex}}

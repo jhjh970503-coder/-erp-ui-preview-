@@ -91,7 +91,7 @@ html[data-theme="dark"] .erp-sheet-titlebar--detail .sheet-title-text{color:var(
 
 /* 그리드 공통 */
 .master-table-wrap,.table-wrap{overflow:auto}
-.master-table-wrap{max-height:340px}
+.master-table-wrap{max-height:calc(100vh - 280px);min-height:420px}
 .table-wrap{max-height:520px}
 .erp-grid{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .erp-grid thead th{position:sticky;top:0;z-index:5;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
@@ -103,7 +103,10 @@ html[data-theme="dark"] .erp-sheet-titlebar--detail .sheet-title-text{color:var(
 .cell-amount{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* SHEET 1 전표목록 1줄 고정 */
-.master-grid{min-width:1180px;table-layout:fixed}
+.master-grid{min-width:1300px;table-layout:fixed}
+.master-grid thead th:first-child{width:164px !important}
+.master-grid thead th:nth-child(4),.master-grid thead th:nth-child(5){width:112px !important}
+.master-grid tbody td:first-child{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em}
 .master-grid tbody td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:38px}
 .master-grid tbody tr{cursor:pointer}
 .master-grid tr.active-row{background:var(--coral-soft)}
@@ -270,3 +273,10 @@ html[data-theme="dark"] .toast{background:var(--surface-3);color:var(--ink)}
   .module-tab{flex:1}
   .modal-grid-2{grid-template-columns:1fr}
 }
+
+/* v3: 목록 100% 풀화면 → 행 클릭 시 상세 풀사이즈 전환 */
+.detail-pane{display:none}
+body.detail-open .detail-pane{display:block;position:fixed;inset:0;z-index:200;overflow:auto;background:var(--canvas);border-radius:0;margin:0}
+body.detail-open{overflow:hidden}
+.btn-back-list{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;margin-right:10px}
+.btn-back-list:hover{border-color:var(--coral);color:var(--coral-dark)}

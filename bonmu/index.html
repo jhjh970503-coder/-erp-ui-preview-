@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>샘플 X-ERP UI 미리보기 | 업체별 수주현황 · 견적서관리 — 본뮤 시안</title>
-  <link rel="stylesheet" href="./styles.css?v=bonmyu1" />
+  <link rel="stylesheet" href="./styles.css?v=bonmyu3" />
 </head>
 <body>
   <div class="app-shell">
@@ -131,13 +131,13 @@
       </div>
     </div>
 
-    <!-- X-ERP 상하 2단 고밀도 그리드 레이아웃: 상단 전표 목록(마스터) / 하단 상세 검수(디테일) -->
+    <!-- X-ERP 화면 전환 레이아웃 v3: 기본=전표 목록 풀화면, 행 클릭 시 상세 풀사이즈 전환 -->
     <main class="erp-workspace">
       <!-- 상단 마스터 목록 그리드 -->
       <section class="master-pane card erp-sheet-box" aria-label="전표 목록 그리드">
         <div class="erp-sheet-titlebar">
           <span class="sheet-tag">SHEET 1</span>
-          <span class="sheet-title-text">전표 목록 (마스터 시트)</span>
+          <span class="sheet-title-text">전표 목록 (마스터 시트)</span><span class="sheet-hint">행을 클릭하면 상세 전표가 풀사이즈로 열립니다</span>
         </div>
         <div class="master-toolbar">
           <div class="master-title-group">
@@ -189,6 +189,7 @@
       <!-- 하단/메인 전표 상세 검수 및 확정 그리드 -->
       <section class="detail-pane card erp-sheet-box" aria-label="전표 상세 검수 및 확정">
         <div class="erp-sheet-titlebar erp-sheet-titlebar--detail">
+          <button class="btn-back-to-list" type="button" title="전표 목록으로 돌아가기">← 목록으로</button>
           <span class="sheet-tag">SHEET 2</span>
           <span class="sheet-title-text">선택 전표 상세 · 품목 내역 시트</span>
         </div>
@@ -472,5 +473,21 @@
 
   <script src="../mock-api.js"></script>
   <script src="./app.js?v=bonmyu1"></script>
+  <script>
+    // 본뮤 v3: 목록 풀화면 ↔ 상세 풀사이즈 화면 전환 (app.js·기존 id 무변경)
+    (function () {
+      function openDetail() { document.body.classList.add("detail-open"); window.scrollTo(0, 0); }
+      function closeDetail() { document.body.classList.remove("detail-open"); window.scrollTo(0, 0); }
+      var tbody = document.getElementById("orderTableBody");
+      if (tbody) tbody.addEventListener("click", function (e) { if (e.target.closest("tr")) openDetail(); });
+      document.querySelectorAll(".btn-back-to-list").forEach(function (b) { b.addEventListener("click", closeDetail); });
+      var btnNew = document.getElementById("btnNewManual");
+      if (btnNew) btnNew.addEventListener("click", function () { setTimeout(openDetail, 350); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && document.body.classList.contains("detail-open") &&
+            !document.querySelector(".modal-backdrop:not(.hidden)")) closeDetail();
+      });
+    })();
+  </script>
 </body>
 </html>

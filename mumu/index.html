@@ -472,5 +472,23 @@
 
   <script src="../mock-api.js"></script>
   <script src="./app.js?v=8"></script>
+<script>
+(function(){
+  var bar=document.querySelector('.erp-sheet-titlebar--detail');
+  if(bar && !bar.querySelector('.btn-back-list')){
+    var b=document.createElement('button');
+    b.type='button'; b.className='btn-back-list'; b.textContent='\u2190 목록으로';
+    b.addEventListener('click',function(){document.body.classList.remove('detail-open');});
+    bar.insertBefore(b,bar.firstChild);
+  }
+  var tbody=document.getElementById('orderTableBody');
+  if(tbody){tbody.addEventListener('click',function(e){
+    if(e.target.closest('tr')){document.body.classList.add('detail-open');}
+  });}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){document.body.classList.remove('detail-open');}
+  });
+})();
+</script>
 </body>
 </html>
