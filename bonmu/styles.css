@@ -1,5 +1,7 @@
 /* =========================================================
-   동진금속 X-ERP 프로토타입 — 본뮤 시안 v1
+   동진금속 X-ERP 프로토타입 — 본뮤 시안 v2
+   v2: 피클 미리보기 피드백 반영 — 상세 요청일 한 줄 고정,
+   삭제 열 잘림 해소, 전표번호·날짜 열 너비 확보, 단가 0 행 강조
    Steel & Copper · 모던 B2B SaaS · X-ERP 2단 시트
    app.js / 모든 id·기능 원본 100% 유지, 스타일만 전면 재작성
    실제 수주 입력 기준: 호기 칸 넓게, 공정별 전표·합계 한눈에,
@@ -127,15 +129,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 .master-grid tbody tr:hover td{background:var(--bg-hover)}
 .master-grid tbody tr.selected td{background:var(--bg-selected);font-weight:600}
 .master-grid tbody tr.selected td:first-child{box-shadow:inset 4px 0 0 var(--copper);color:var(--accent-text);font-weight:900}
+.master-grid{min-width:1380px}
+.master-grid th:nth-child(1),.master-grid td:nth-child(1){min-width:152px;white-space:nowrap;font-weight:700}
+.master-grid th:nth-child(4),.master-grid td:nth-child(4),
+.master-grid th:nth-child(5),.master-grid td:nth-child(5){min-width:112px;white-space:nowrap}
 .master-grid th:nth-child(7),.master-grid td:nth-child(7){min-width:170px}
 .master-grid th:nth-child(8),.master-grid td:nth-child(8){min-width:200px;white-space:nowrap;font-weight:700;color:var(--copper-text)}
 .master-grid td:nth-child(10){text-align:right;font-weight:800}
-.items-table{min-width:1180px}
+.items-table{min-width:1470px}
 .items-table tbody tr:hover td{background:var(--bg-hover)}
 .items-table td{padding:4px 6px}
+.items-table th:nth-child(2),.items-table td:nth-child(2){width:132px;min-width:132px;white-space:nowrap}
 .items-table th:nth-child(11),.items-table td:nth-child(11){min-width:220px}
 .items-table th:nth-child(4),.items-table td:nth-child(4){min-width:180px}
 .items-table th:nth-child(5),.items-table td:nth-child(5){min-width:240px}
+.items-table th:nth-child(12),.items-table td:nth-child(12){width:64px;min-width:64px;white-space:nowrap;text-align:center}
+.items-table tbody tr.row-needs-price td{background:var(--warn-soft);box-shadow:inset 0 0 0 1px var(--warn)}
+.items-table tbody tr.row-needs-price td:nth-child(9){color:var(--warn-text);font-weight:900}
 .cell-input{width:100%;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:6px;background:transparent}
 .cell-input:hover{border-color:var(--border-strong);background:var(--bg-surface)}
 .cell-input:focus{outline:none;border-color:var(--accent);background:var(--bg-surface);box-shadow:0 0 0 3px var(--accent-soft)}
