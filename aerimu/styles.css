@@ -1,5 +1,5 @@
 /* =========================================================
-   동진금속 X-ERP — 애리뮤 시안 v4 "실제 X-ERP 포털 복붙 재현 + 검수 보완"
+   동진금속 X-ERP — 애리뮤 시안 v5 "실제 X-ERP 로그인 검토 스펙 복붙 재현"
    다크 네이비 셸 + 좌측 메뉴 + MDI 탭(메인포털/업체별수주현황/견적서관리)
    + 파란 필터바/그리드. 상단 중복 알약 탭 없음(MDI로 통합).
    메인 포털은 화면 높이를 꽉 채우고, 행별 [작지번호]는 전표 즉시 오픈.
@@ -531,4 +531,194 @@ body[data-view="detail"] .detail-pane{
   .brand-title{font-size:15px}
   .btn-topbar{display:none}
   .filter-actions{margin-left:0}
+}
+
+/* =========================================================
+   v5 실제 X-ERP 스펙 오버라이드
+   팔레트: 상단바 #26394a / 필터바 #3e6da8 / 그리드 헤더 #5b9bd5
+   MDI #dbe9f6 / 폼 #d9e6f2 / 라벨 #bcd3ea, 본문 12px 레거시 밀도
+   ========================================================= */
+:root{
+  --shell-navy:#26394a; --shell-navy-2:#26394a;
+  --mdi-bg:#dbe9f6; --mdi-border:#a9c2dd; --mdi-active:#ffffff;
+  --filter-bg:#3e6da8; --filter-border:#2f578c;
+  --grid-head:#5b9bd5; --grid-line:#b4c6d8;
+  --bg-canvas:#eaf2f8; --bg-inset:#d9e6f2; --bg-subtle:#eef4fa;
+  --label-cell:#bcd3ea;
+  --cell-company:#fff9c4; --cell-amount-bg:#d9f6f2; --cell-part:#d7f3f7;
+  --cell-qty:#fbd7f3; --cell-price:#fff3b0;
+  --row-active:#5b4636;
+}
+body{font-size:12px;line-height:1.35;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.portal-topbar{flex-basis:40px;padding:0 8px;background:#26394a}
+.brand-title{font-size:14px;font-weight:700}
+.topbar-left{gap:18px}
+.topbar-icons{margin-left:26px;gap:8px}
+.topbar-icon-btn{min-width:26px;height:26px;font-size:14px}
+.btn{padding:3px 10px;font-size:12px;border-radius:3px;background:linear-gradient(180deg,#fdfdfd,#e3e9f0);border-color:#9db0c2}
+.btn-sm{padding:2px 8px;font-size:12px}
+.btn-primary{background:linear-gradient(180deg,#fdfdfd,#e3e9f0);border-color:#7d9cbd;color:#17365d}
+.btn-primary:hover{background:#fff;color:#0b5a53}
+.btn-topbar{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.status-pill{padding:2px 8px;font-size:11px;border-radius:3px}
+.btn-xerp,.btn-filter{background:linear-gradient(180deg,#fdfdfd,#e3e9f0);border:1px solid #8fa6ba;color:#17365d;min-width:58px;padding:3px 12px}
+.btn-row{background:#fff;border:1px solid #9db4cc;color:#1d4ed8;padding:1px 8px;font-size:12px;border-radius:3px;line-height:20px}
+.btn-row:hover{border-color:var(--accent);color:var(--accent-text)}
+
+/* 사이드바 195px + 검색 + 패널 + 트리 + 하단 고정 바 */
+.portal-sidebar{flex-basis:195px;overflow:hidden;background:#fff}
+.side-tabs{gap:2px;padding:4px 4px 0}
+.side-tab{padding:5px 2px;font-size:12px;border-color:#a9c2dd;background:#dbe9f6;border-radius:3px 3px 0 0}
+.side-tab.active{background:#fff;color:#17365d;font-weight:700;box-shadow:none}
+.side-search{padding:5px;border-bottom:1px solid var(--border)}
+.side-search input{width:100%;height:22px;border:1px solid #a9bccd;border-radius:2px;padding:2px 7px;font-size:12px}
+.side-menu-wrap{flex:1;min-height:0;overflow-y:auto;padding:3px 0 10px}
+.side-panel{display:none}
+.side-panel.active{display:block}
+.side-panel ul{list-style:none;margin:0;padding:0}
+.side-group{margin-bottom:2px}
+.side-group-title{padding:4px 8px 2px;font-weight:700;color:#40566b;background:#eef3f8;border-bottom:1px solid #d7e2ee}
+.side-menu-item{padding:3px 8px;font-size:12px;line-height:20px;gap:4px;border-left:3px solid transparent}
+.side-menu-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-menu-item.indent-1{padding-left:22px}
+.side-menu-item.indent-2{padding-left:36px}
+.side-menu-item.active{background:#fff9c4;border-left-color:var(--accent);font-weight:700}
+.fav-star{flex:0 0 auto;color:#b6c2cf;font-size:12px}
+.fav-star.filled{color:#65a30d}
+.side-tree-toggle{display:flex;align-items:center;gap:4px;width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:3px 8px;font-size:12px;line-height:20px;color:var(--text-primary)}
+.side-tree-toggle:hover{background:var(--bg-hover)}
+.side-tree-toggle.indent-1{padding-left:22px}
+.side-category-sales{font-weight:700;background:#fff9c4}
+.tree-arrow{flex:0 0 12px;color:#5b7a99;font-size:10px}
+.folder-icon{font-size:11px}
+.side-tree-children.tree-closed{display:none}
+.side-bottom{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:1px;border-top:1px solid #a9c2dd;background:#dbe9f6;padding:4px}
+.side-bottom button{flex:1 1 auto;border:1px solid #a9c2dd;background:linear-gradient(180deg,#fff,#e3edf7);color:#17365d;font-size:11px;font-weight:700;padding:3px 5px;cursor:pointer;white-space:nowrap}
+.side-bottom button:hover{border-color:var(--accent);color:var(--accent-text)}
+
+/* MDI 탭바 */
+.mdi-tabbar{flex-basis:32px;padding:4px 8px 0;background:#dbe9f6}
+.mdi-tab{height:27px;padding:0 12px;font-size:12px;border-radius:3px 3px 0 0}
+.mdi-tab.mdi-current{box-shadow:inset 0 2px 0 var(--accent)}
+.mdi-tool{align-self:center;border:0;background:transparent;cursor:pointer;font-size:15px;line-height:1;padding:3px 6px;color:#315b84}
+.mdi-tool-close{color:#1d6fd1;font-size:18px;font-weight:700}
+.mdi-tool:hover{background:rgba(255,255,255,.65)}
+
+/* 홈 대시보드 */
+.portal-home{background:#eaf2f8;gap:10px;padding:10px}
+.home-col{gap:10px}
+.portal-card{border-color:#a9c2dd;background:#fff}
+.portal-card-head{padding:5px 9px;font-size:13px;color:#17365d;background:linear-gradient(180deg,#f2f7fc,#dbe9f6);border-bottom-color:#bcd3ea}
+.weather-table,.portal-table,.calendar-table{font-size:12px}
+.portal-table th{padding:4px 7px}
+.portal-table td{padding:3px 7px}
+.calendar-table tbody td{height:38px;font-size:12px;padding:5px 2px}
+.my-info{padding:10px}
+.meal-line{padding:10px;font-size:12px}
+.kpi-btn{font-size:14px;padding:10px 18px}
+
+/* 필터바 / 툴바 */
+.filter-bar{background:#3e6da8;padding:6px 8px;gap:5px}
+.filter-row{gap:10px}
+.filter-field{font-size:12px;gap:5px}
+.filter-bar input,.filter-bar select{height:22px;padding:1px 6px;font-size:12px;border-radius:2px}
+.btn-filter{padding:2px 12px;font-size:12px}
+.master-toolbar{padding:4px 10px;background:#eef4fa}
+.master-toolbar h2{font-size:13px}
+body[data-screen="quote"] .order-only-filter{display:none!important}
+.quote-head-row{display:none}
+body[data-screen="quote"] .order-head-row{display:none}
+body[data-screen="quote"] .quote-head-row{display:table-row}
+
+/* 그리드 레거시 밀도 + 선택 행 갈색 반전 */
+.erp-grid{font-size:12px}
+.erp-grid thead th{background:#5b9bd5;border-color:#7aa7cf;padding:4px 6px;font-size:12px}
+.erp-grid tbody td{padding:2px 6px;height:34px;border-color:#c3d2e0}
+.master-grid tbody tr.active-row{background:#5b4636;box-shadow:none}
+.master-grid tbody tr.active-row td{background:#5b4636!important;color:#fff}
+.master-grid tbody tr.active-row .badge{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.items-table tbody td{padding:1px 4px;height:34px}
+.items-table td input{padding:2px 5px;font-size:12px;height:22px}
+.items-table tr.item-selected td{box-shadow:inset 0 1px 0 var(--accent),inset 0 -1px 0 var(--accent)}
+.master-sumbar{background:#5b9bd5;padding:4px 14px;font-size:12px}
+#masterSumAmount{font-size:14px}
+.badge{border-radius:3px;padding:0 7px;font-size:11px}
+
+/* 하단 헤더폼: #d9e6f2 + 라벨 셀 #bcd3ea, 2열 */
+.header-form-panel{background:#d9e6f2;padding:8px 10px}
+.header-form-grid{grid-template-columns:1fr 1fr;gap:0;border:1px solid #a9c2dd;background:#d9e6f2;padding:0}
+.hdr-field{gap:0;font-size:12px;border-bottom:1px solid #c3d6ea;min-height:27px}
+.hdr-field>span:first-child{flex:0 0 92px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;background:#bcd3ea;color:#17365d;padding:2px 8px;font-weight:700}
+.hdr-field input,.hdr-field select{height:22px;margin:2px 6px;border-radius:2px;font-size:12px}
+.hdr-inline{padding-right:6px}
+.hdr-inline input,.hdr-inline select{margin-right:0}
+.header-form-actions{padding-top:7px}
+.quote-only-form{display:none!important}
+body[data-screen="quote"] .quote-only-form{display:flex!important}
+body[data-screen="quote"] .order-only-form{display:none!important}
+body[data-screen="quote"] .hdr-order-no{order:1} body[data-screen="quote"] .hdr-doc-date{order:2}
+body[data-screen="quote"] .hdr-company{order:3} body[data-screen="quote"] .hdr-valid{order:4}
+body[data-screen="quote"] .hdr-manager{order:5} body[data-screen="quote"] .hdr-deliver-terms{order:6}
+body[data-screen="quote"] .hdr-pay-terms{order:7} body[data-screen="quote"] .hdr-memo{order:8}
+
+/* 상세보기 창: 상단 그리드 55% + 하단 1열 입력 폼 */
+.detail-window{border-radius:3px}
+.detail-window-titlebar{padding:6px 10px;background:linear-gradient(180deg,#f2f7fc,#dbe9f6)}
+.detail-window-title{font-size:13px}
+.detail-topbar{padding:6px 10px}
+.detail-title-group h2{font-size:14px}
+.table-toolbar{padding:5px 10px 3px}
+.detail-content .table-wrap{flex:0 0 55%;min-height:150px;background:#e8e8e8}
+.summary-bar{padding:5px 12px;background:#5b9bd5}
+#summaryTotalAmount{font-size:15px}
+.detail-form-panel{flex:1;min-height:0;max-height:none;background:#d9e6f2;padding:8px 10px;display:grid;grid-template-columns:minmax(330px,1fr) minmax(330px,1fr);gap:10px;align-content:start}
+.erp-header-grid,.erp-header-grid.quote-mode{display:flex;flex-direction:column;gap:0;border:1px solid #a9c2dd;background:#d9e6f2;padding:0}
+.erp-header-grid .form-field{flex-direction:row;align-items:stretch;gap:0;border-bottom:1px solid #c3d6ea;min-height:27px}
+.erp-header-grid .form-field label{flex:0 0 118px;display:flex;align-items:center;justify-content:flex-end;background:#bcd3ea;color:#17365d;padding:2px 8px;font-size:12px}
+.erp-header-grid .form-field>input,.erp-header-grid .form-field>select{flex:1;margin:2px 6px;height:22px}
+.erp-header-grid .form-field>div{flex:1;padding:2px 6px;align-items:center}
+.detail-item-form{border:1px solid #a9c2dd;background:#d9e6f2;display:flex;flex-direction:column}
+.detail-form-caption{background:#bcd3ea;color:#17365d;font-weight:700;padding:5px 9px;border-bottom:1px solid #a9c2dd}
+.detail-item-form .hdr-field{border-bottom:1px solid #c3d6ea}
+.detail-item-form .hdr-field>span:first-child{flex-basis:92px}
+.detail-form-extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:0;padding:0;border:1px solid #a9c2dd;background:#d9e6f2}
+.detail-form-panel .header-form-actions{grid-column:1/-1;padding-top:2px}
+.form-field input,.form-field select,.form-field textarea{height:22px;font-size:12px;border-radius:2px;padding:1px 6px}
+
+/* 작업내역 창 */
+.work-history-window{width:min(1280px,97vw);height:min(92vh,900px);display:flex;flex-direction:column;background:#fff;border:1px solid #8fa6ba;border-radius:3px;box-shadow:var(--shadow-lg);overflow:hidden}
+.work-history-grid-wrap{flex:0 0 55%;min-height:150px;overflow:auto;background:#e8e8e8;border-bottom:1px solid var(--border)}
+.work-history-grid tbody tr{cursor:pointer}
+.work-history-grid tbody tr.active-row td{background:#5b4636!important;color:#fff}
+.work-history-form{flex:1;min-height:0;overflow:auto;background:#d9e6f2;padding:8px 10px;display:grid;grid-template-columns:minmax(330px,560px);align-content:start}
+.work-history-form .hdr-field{border:1px solid #c3d6ea;border-bottom:0;background:#d9e6f2}
+.work-history-form .hdr-field>span:first-child{flex-basis:92px}
+.work-history-form .header-form-actions{justify-content:flex-end;padding-top:8px}
+
+/* 모달 공통 레거시화 */
+.modal-card{border-radius:3px;border-top:3px solid #3e6da8}
+.modal-header{padding:8px 12px;background:linear-gradient(180deg,#f2f7fc,#dbe9f6)}
+.modal-header h3,.modal-header h2{font-size:13px}
+.modal-body{gap:10px;padding:12px}
+.drop-zone{border-radius:3px;padding:22px 14px}
+.toast{border-radius:3px;font-size:12px}
+
+/* 작업지시서 A4 */
+.wo-sheet{font-family:"Malgun Gothic","맑은 고딕","Gulim","굴림",sans-serif}
+.wo-main-title{font-size:24px;letter-spacing:3px}
+.wo-meta-table th{background:#eeeeee}
+.wo-grid-table th{background:#eeeeee;height:26px}
+.wo-grid-table td{height:42px}
+.wo-sign-row{border-top:0}
+@media (max-width:1100px){
+  .detail-form-panel{grid-template-columns:1fr}
+  .detail-form-extra{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .portal-sidebar{flex-basis:195px}
+  .header-form-grid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  body.sidebar-collapsed .portal-sidebar{top:40px;width:220px}
 }

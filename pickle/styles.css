@@ -1225,3 +1225,123 @@ html, body {
   z-index: 890;
 }
 .xerp-popup-backdrop.hidden { display: none; }
+
+/* ==================== 피클 v12: 2026년형 고급 B2B SaaS 폴리싱 ==================== */
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  background: #0f172a !important;
+  border-bottom: 1px solid #1e293b !important;
+  padding: 0 18px !important;
+  height: 52px !important;
+}
+.module-tabs { display: none !important; }
+.xerp-sidebar {
+  width: 208px;
+  flex: 0 0 208px;
+  background: #1e293b;
+  border-right: 1px solid #334155;
+}
+.xerp-side-tabs {
+  background: #0f172a;
+  padding: 6px;
+  gap: 4px;
+  border-bottom: 1px solid #334155;
+}
+.xerp-side-tab {
+  border-radius: 6px;
+  padding: 6px 2px;
+  color: #94a3b8;
+  transition: all .15s;
+}
+.xerp-side-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-bottom: 0;
+}
+.xerp-side-item {
+  padding: 8px 11px;
+  border-radius: 7px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  transition: background .15s;
+}
+.xerp-side-item.active {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border-left: 3px solid #3b82f6;
+}
+.xerp-mdi-bar {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 7px 16px 0;
+  gap: 6px;
+}
+.xerp-mdi-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #64748b;
+  padding: 7px 15px;
+  border-radius: 8px 8px 0 0;
+  font-size: 12.5px;
+}
+.xerp-mdi-tab.active {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+  border-top: 2px solid #2563eb;
+  box-shadow: 0 -2px 6px rgba(15,23,42,0.03);
+}
+.xerp-shell { background: #f8fafc; }
+.erp-sheet-box {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.05) !important;
+}
+.erp-sheet-titlebar {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  padding: 10px 16px !important;
+}
+.erp-grid.master-grid th {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  padding: 10px 10px !important;
+}
+.erp-grid.master-grid td {
+  padding: 10px 10px !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+.erp-grid.master-grid tbody tr:hover {
+  background: #f8fafc !important;
+}
+.erp-grid.master-grid tbody tr.active-row {
+  background: #eff6ff !important;
+}
+.xerp-popup-backdrop {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px);
+}
+.detail-pane.xerp-detail-popup {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 25px 65px rgba(15, 23, 42, 0.28) !important;
+}
+.xerp-portal-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+}
+.xerp-portal-card-head {
+  background: #f8fafc;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 14px;
+}
